@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文憑試模擬卷精研站 · DSE Mock Fighter</title>
+<meta name="description" content="文憑試模擬卷精研站：各校 mock 卷逐題檢討，每題一頁，題目英文、題解中英對照，一鍵切換。">
+<link rel="preload" as="font" type="font/woff2" href="vendor/fonts/stix-two-text-normal-latin.woff2" crossorigin>
+<link rel="stylesheet" href="vendor/fonts/stix-two-text.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css?v=5caf6b31">
+</head>
+<body data-page="index">
+
+<div class="topbar">
+  <div class="inner">
+    <div class="brand">文憑試模擬卷精研站<small>DSE Mock Fighter</small></div>
+    <div class="spacer"></div>
+    <span id="lang-slot"></span>
+  </div>
+</div>
+
+<div class="ka-band">
+  <span class="doodle d-spark" aria-hidden="true"></span>
+  <span class="doodle d-ring" aria-hidden="true"></span>
+  <span class="doodle d-bolt" aria-hidden="true"></span>
+  <span class="doodle d-tri" aria-hidden="true"></span>
+  <span class="doodle d-star" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="hero">
+      <h1><span class="l-zh">文憑試模擬卷精研站</span><span class="l-en">DSE Mock Fighter</span></h1>
+      <p class="hero-tagline"><span class="l-zh">公開試備戰 · 完成 mock 卷後逐題精研</span><span class="l-en">For HKDSE candidates · study every question after the mock</span></p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div id="start-panel" class="start-panel" aria-live="polite"></div>
+
+  <div class="card safety-note">
+    <!-- 中英兩語各自成行（同 app.js 產生的 .bi 一致）：中英並列時唔會黏成一大段 -->
+    <div class="bi safety-lead">
+      <div class="l-zh"><b>這裡沒有分數，也沒有排名。</b> 先試後明白，錯了也可以再試。</div>
+      <div class="l-en"><b>No scores here, and no ranking.</b> Try first, understand later — you can always try again.</div>
+    </div>
+    <details class="safety-more">
+      <summary><span class="l-zh">為甚麼要自己先做一次？</span><span class="l-en">Why try it yourself first?</span></summary>
+      <div class="bi">
+        <div class="l-zh">答錯只代表「還未學到」，不代表你不行；「已掌握」的記錄只存在你自己的瀏覽器裡，隨時可以重新開始。
+        本站的讀法是「<b>先試後明白</b>」，如果你在測驗中做錯了，可以先再試一試，再逐步了解答案，最後是跟著答案再寫一次加深記憶。<b>只看答案，是最快忘記的方法，一般都不能幫助你。</b></div>
+        <div class="l-en">Getting one wrong only means "not yet" — not that you can't. Your "mastered" marks stay in your own browser and you can start over any time.
+        This site's approach is <b>"try first, understand later"</b>. If you get a question wrong in the quiz, try it again first, then work through the solution step by step, and finally write it out once following the solution to fix it in your memory. <b>Only looking at the answer is the fastest way to forget it, and usually it doesn't help you at all.</b></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="section-title"><span class="l-zh">模擬卷檢討</span><span class="l-en">Mock paper reviews</span></div>
+  <div class="part-grid" id="parts"></div>
+
+  <div id="classwork-wrap">
+    <div class="section-title"><span class="l-zh">課本練習</span><span class="l-en">Classwork</span></div>
+    <div class="small muted" id="classwork-lead" style="margin:-6px 0 12px"></div>
+    <div class="part-grid" id="classwork"></div>
+  </div>
+
+  <div class="section-title"><span class="l-zh">用法</span><span class="l-en">How to use</span></div>
+  <div class="card">
+    <div class="how">
+      <div class="how-row">
+        <div class="how-n">1</div>
+        <div class="how-t">
+          <span class="l-zh"><b>選一份檢討或練習</b>：按下面「<b>測驗檢討</b>」或「<b>課本練習</b>」其中一項進入（之後會陸續加入新章節）。課本練習要先選<b>章</b>（例如第 17 章），再選<b>節</b>（17.1／17.2／17.3）。進入後最上面那條是題號（A1…B1…Bonus，或 1、2、3…），按任何一個可以直接跳去那一題；<b>每題一頁</b>。</span>
+          <span class="l-en"><b>Open a review or an exercise set</b>: tap an item under <b>Quiz reviews</b> or <b>Classwork</b> below (more will be added over time). For classwork, pick a <b>chapter</b> (e.g. Chapter 17) first, then a <b>section</b> (17.1 / 17.2 / 17.3). The top strip lists the question numbers (A1, B1, ... Bonus, or 1, 2, 3...) — tap one to jump straight to it. One question per page.</span>
+        </div>
+      </div>
+      <div class="how-row">
+        <div class="how-n">2</div>
+        <div class="how-t">
+          <span class="l-zh"><b>題解預設收起</b>：先只看題目，像考試一樣自己作答；完成後按右上角「顯示題解」核對。如果之前選了顯示題解，先按「收起題解」即可。</span>
+          <span class="l-en"><b>Solutions are hidden by default</b>: try the question first, as you would in an exam, then press "Show solutions" at the top right to check your work. If you previously chose to show solutions, press "Hide solutions" first.</span>
+        </div>
+      </div>
+      <div class="how-row">
+        <div class="how-n">3</div>
+        <div class="how-t">
+          <span class="l-zh"><b>先自己做一次</b>：<br>
+          · 選擇題：揀好選項 → 按「提交答案」；第一次錯只會顯示「再試一次」，同一題第二次錯才把正確答案標成綠色。<br>
+          · 長題目：把每小題的答案填在輸入格 → 按「提交答案」核對（✓ 對、✗ 可以再試）。填數字可以寫分數 a/b，或者寫準確至 3 位有效數字的小數。<br>
+          · 唔想打字也可以在紙上寫你自己的步驟，才去對答案。</span>
+          <span class="l-en"><b>Try it yourself first</b>:<br>
+          · Multiple choice: pick an option, then press "Submit answer". One wrong attempt just says "Try again"; a second wrong attempt marks the correct answer in green.<br>
+          · Long questions: type each part's answer in the input box, then press "Submit answer" to check (✓ right, ✗ try again). Write a fraction as a/b, or a decimal correct to 3 significant figures.<br>
+          · You can also work it out on paper first and then compare.</span>
+        </div>
+      </div>
+      <div class="how-row">
+        <div class="how-n">4</div>
+        <div class="how-t">
+          <span class="l-zh"><b>卡住了？用提示鍵（hint key）</b>：在「已收起題解」的狀態下會見到「顯示提示（第 n / N 步）」；<b>每按一次只揭曉下一步</b>，是「給方向」而不是直接給答案。揭到最後一步會出現「顯示全部題解」。用過幾多提示，網站會按題目記住。</span>
+          <span class="l-en"><b>Stuck? Use the hint key</b>: while solutions are hidden you will see "Show hint (step n / N)". <b>Each press reveals only the next step</b> — a nudge rather than the whole solution. Once you reach the last hint, "Show all steps" appears. How many hints you have opened is remembered per question.</span>
+        </div>
+      </div>
+      <div class="how-row">
+        <div class="how-n">5</div>
+        <div class="how-t">
+          <span class="l-zh"><b>做完（或提示用完）才看題解</b>：按右上角「顯示題解」或下面的「顯示全部題解」，一次過看到全部步驟（連 <b>(1M)</b> 方法分、<b>(1A)</b> 答案分）、圖、「為甚麼會選錯」的陷阱分析，以及「帶得走的技巧」。</span>
+          <span class="l-en"><b>Read the explanation after you finish</b>: press "Show solutions" at the top right, or "Show all steps" below it, to see every step at once (with <b>(1M)</b> method and <b>(1A)</b> accuracy marks), the figures, "why the other options are wrong", and the take-away tip.</span>
+        </div>
+      </div>
+      <div class="how-row">
+        <div class="how-n">6</div>
+        <div class="how-t">
+          <span class="l-zh"><b>覺得掌握了？</b>按題目下方的「標記為已掌握」，該題號會變成綠色 ✓。記錄只存在你自己的瀏覽器（既不上載，也不計分）：再按一次可取消，主目錄底部有「清除本機『已掌握』記錄」。</span>
+          <span class="l-en"><b>Got it?</b> Press "Mark as mastered" below the question and that question number turns green ✓. The record lives in your own browser only (nothing is uploaded and nothing is scored): press again to undo, or use "Clear my 'mastered' records" at the bottom of this page.</span>
+        </div>
+      </div>
+      <div class="how-row">
+        <div class="how-n">7</div>
+        <div class="how-t">
+          <span class="l-zh"><b>仍有唔明白？交給 AI 追問</b>：按題目下方的「複製提問 Prompt（整題）」，或每個步驟旁邊的「問 AI」—— 網站會自動幫你寫好題目、你的疑問和該步驟，<b>貼去任何 AI 都可以繼續追問</b>。</span>
+          <span class="l-en"><b>Still unsure? Hand it to an AI</b>: press "Copy prompt (whole question)" under the question, or "Ask AI" next to any step — the site writes the question, your doubt and that step into a prompt; <b>paste it into any AI and keep asking until it clicks</b>.</span>
+        </div>
+      </div>
+      <div class="how-row">
+        <div class="how-n">8</div>
+        <div class="how-t">
+          <span class="l-zh"><b>語言</b>：右上角「中文／EN／中英」一鍵切換。<b>題目與選項固定用英文</b>（與考試卷一致），詳解則中英並列。<br>
+          <b>← 上一題／下一題 →</b> 在每題最底；<b>「總覽」</b>可以看整份卷的題目一覽。</span>
+          <span class="l-en"><b>Language</b>: "中文／EN／中英" at the top right switches the whole site. <b>Questions and options stay in English</b> (as in the exam); explanations are bilingual.<br>
+          <b>← Previous / Next →</b> sit at the bottom of each page; <b>"Overview"</b> lists every question in the paper.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title"><span class="l-zh">之後會加</span><span class="l-en">Coming up</span></div>
+  <div class="card">
+    <div id="coming-soon" class="small muted l-zh"></div>
+    <div id="coming-soon-en" class="small muted l-en" style="margin-top:6px"></div>
+  </div>
+
+  <div class="section-title"><span class="l-zh">其他網站</span><span class="l-en">Other sites</span></div>
+  <nav class="site-links" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+    <span class="btn btn-sm btn-ghost" aria-current="page">
+      <span class="l-zh">文憑試模擬卷精研站（本站）</span><span class="l-en">DSE Mock Fighter (this site)</span></span>
+    <a class="btn btn-sm btn-ghost" href="https://math-lov.github.io/dse-pass/">
+      <span class="l-zh">自學追上站</span><span class="l-en">DSE Pass</span></a>
+    <a class="btn btn-sm btn-ghost" href="https://math-lov.github.io/endeavour/">
+      <span class="l-zh">課後研習</span><span class="l-en">Endeavour</span></a>
+  </nav>
+
+  <div class="section-title"><span class="l-zh">設定</span><span class="l-en">Settings</span></div>
+  <div class="card">
+    <div class="row">
+      <button id="reset" class="btn btn-sm btn-ghost">
+        <span class="l-zh">清除本機「已掌握」記錄</span>
+        <span class="l-en">Clear my 'mastered' records</span>
+      </button>
+    </div>
+  </div>
+
+  <p class="small muted center" style="margin:18px 0 0">
+    <span class="l-zh">題目取自各校 mock 卷（School B 等）。僅供公開試備戰溫習使用。</span>
+    <span class="l-en">Questions come from school mock papers (School B and others). For HKDSE revision only.</span>
+  </p>
+
+  <p class="small muted center" style="margin:6px 0 0">
+    版本 / Version: <span id="build-stamp">—</span>
+  </p>
+</div>
+
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/auto-render.min.js"></script>
+<script>
+  // 快取戳：由 tools/build.py 依「內容」自動寫入（內容一變，?v= 就變 → 不會再取到舊檔）
+  window.__V = "5caf6b31";
+  document.write('<script src="data/index.js?v=' + window.__V + '"><\/script>');
+  document.write('<script src="assets/parts.js?v=' + window.__V + '"><\/script>');
+  document.write('<script src="assets/demos.js?v=' + window.__V + '"><\/script>');
+  document.write('<script src="assets/app.js?v=' + window.__V + '"><\/script>');
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# 原始 mock 卷（版權，不入庫、不發佈）
+/School A/
+/School B/
+/School C/
+/School E/
+/School I/
+
+# 工作暫存（渲染／轉錄中間檔）
+/_work/
+
+# 依賴與快取
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,72 @@
+{
+  "site": {
+    "name": {
+      "zh": "文憑試模擬卷精研站",
+      "en": "DSE Mock Fighter"
+    },
+    "llmPrompt": false,
+    "tagline": {
+      "zh": "公開試備戰 · 完成 mock 卷後逐題精研",
+      "en": "For HKDSE candidates · study every question after the mock"
+    },
+    "school": "HKDSE 模擬試卷",
+    "class": {
+      "zh": "F.6 公開試備戰",
+      "en": "F.6 · HKDSE preparation"
+    },
+    "note": {
+      "zh": "把各校 mock 卷的每一題連題解一頁一頁展示：題目跟原卷英文，詳解中英對照，可按「中／EN／中英」切換。",
+      "en": "Every question from school mock papers is shown on its own page with a full worked solution. Questions are in English; explanations are bilingual."
+    },
+    "parts": [
+      {
+        "id": "school-b-p1",
+        "answerInput": true,
+        "group": "quiz",
+        "kind": {
+          "zh": "模擬卷檢討",
+          "en": "Mock paper review"
+        },
+        "unit": {
+          "zh": "F.6 數學必修 · Paper 1",
+          "en": "F.6 Mathematics Compulsory Part · Paper 1"
+        },
+        "title": {
+          "zh": "School B · Paper 1 逐題檢討",
+          "en": "School B Paper 1 Review"
+        },
+        "meta": {
+          "paper": "F.6 Mathematics Compulsory Part · Paper 1",
+          "date": "15 / 1 / 2026",
+          "marks": 35,
+          "sections": [
+            {
+              "id": "A1",
+              "marks": 35,
+              "title": {
+                "zh": "甲(一)部 · 35 分",
+                "en": "Section A(1) · 35 marks"
+              }
+            }
+          ]
+        },
+        "stats": {
+          "questions": 9,
+          "marks": 35,
+          "mc": 0,
+          "long": 9,
+          "bonus": 0
+        },
+        "status": "ready",
+        "source": {
+          "zh": "School B 2025–26 F.6 Mock Exam Paper 1 · Section A(1)（全卷 105 分、19 題；甲(二)部／乙部待上線）",
+          "en": "School B 2025–26 F.6 Mock Exam Paper 1, Section A(1) (full paper 105 marks, 19 questions; A(2) and Section B to follow)"
+        }
+      }
+    ],
+    "comingSoon": {
+      "zh": "陸續加入 School B Paper 1 的甲(二)部、乙部，以及其他學校的 mock 卷。",
+      "en": "More sections of School B Paper 1, and papers from other schools, will be added."
+    }
+  }
+}
