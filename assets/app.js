@@ -2642,7 +2642,7 @@
     }
     var stepsHost = el("div", "steps sol-body");
     var lastPart = null;
-    all.slice(0, shown).forEach(function (st, i) {
+    (solHidden() ? [] : all).forEach(function (st, i) {
       var box = el("div", "step");
       var h = el("h4");
       if (st.part && st.part !== lastPart) {
@@ -2694,68 +2694,6 @@
       }
       stepsHost.appendChild(box);
     });
-    card.appendChild(stepsHost);
-
-    /* 圖／陷阱／技巧：收起題解時一併收起（提示揭曉完才出現） */
-    var extra = el("div", "sol-extra");
-    card.appendChild(extra);
-
-    (sol.figures || []).forEach(function (fid) {
-      var f = figureNode(fid);
-      if (f) extra.appendChild(f);
-    });
-
-    if ((sol.traps || []).length) {
-      var isMc = q.type === "mc";
-      var th = el("div", "trap-head");
-      th.appendChild(pairSpan(isMc ? UI.whyWrong : UI.commonErr));
-      extra.appendChild(th);
-      var traps = el("div", "traps");
-      (sol.traps || []).forEach(function (tr) {
-        var t = el("div", "trap");
-        if (isMc && tr.opt) {
-          var bt = el("b");
-          bt.appendChild(pairSpan({ zh: "選 " + tr.opt + " 的話：", en: "If you chose " + tr.opt + ": " }));
-          t.appendChild(bt);
-        } else if (tr.label) {
-          var bl = el("b");
-          bl.appendChild(pairSpan({ zh: tr.label + "：", en: (tr.labelEn || tr.label) + ": " }));
-          t.appendChild(bl);
-        }
-        t.appendChild(pair({ zh: tr.zh, en: tr.en || tr.zh }, "div", "bi"));
-        traps.appendChild(t);
-      });
-      extra.appendChild(traps);
-    }
-
-    if (sol.tip && (sol.tip.zh || sol.tip.en)) {
-      var tip = el("div", "tip");
-      var tb = el("b");
-      tb.appendChild(pairSpan(UI.tip));
-      tip.appendChild(tb);
-      tip.appendChild(pair(sol.tip, "div", "bi"));
-      extra.appendChild(tip);
-    }
-
-    /* 另一個做法（參考）：用 <details> 收起，不搶第一解法的位置 */
-    if ((sol.alt || []).length) {
-      var ad = el("details", "alt-box");
-      var sm = el("summary");
-      sm.appendChild(pairSpan(UI.altMore));
-      ad.appendChild(sm);
-      (sol.alt || []).forEach(function (a) {
-        a = a || {};
-        var it = el("div", "alt-item");
-        var nm = el("div", "alt-name");
-        if (a.name && typeof a.name === "object") nm.appendChild(pairSpan(a.name));
-        else nm.textContent = a.name || "";
-        it.appendChild(nm);
-        it.appendChild(pair({ zh: a.zh, en: a.en }, "div", "bi"));
-        ad.appendChild(it);
-      });
-      extra.appendChild(ad);
-    }
-
     /* 收起題解時：提示、答案、全部步驟收在同一個 sol-gate。
        唔再另放虛線「下一步」卡：同一個動作只留一個入口。 */
     if (solHidden()) {
@@ -2784,6 +2722,35 @@
       prog.appendChild(pfill);
       gate.appendChild(prog);
 
+      /* 播放器主體：左＝圖／公式，右＝當前步驟 */
+      var pbody = el("div", "sol-player-body");
+      var pleft = el("div", "sol-player-left");
+      var cur = shown > 0 ? all[shown - 1] : null;
+      if (cur && cur.figure) {
+        var fg = figureNode(cur.figure);
+        if (fg) pleft.appendChild(fg);
+      } else if (cur && cur.math) {
+        var bf = el("div", "formula formula-display");
+        formulaBlock(bf, cur.math, true);
+        pleft.appendChild(bf);
+      } else {
+        var ph = el("div", "sol-player-empty");
+        ph.appendChild(pairSpan({ zh: "按「下一步」或「自動播放」開始", en: "Press Next or Auto play to begin" }));
+        pleft.appendChild(ph);
+      }
+      pbody.appendChild(pleft);
+      var pright = el("div", "sol-player-right");
+      if (cur) {
+        var ptt = el("div", "sol-player-title");
+        ptt.appendChild(pairSpan(cur.title || {}));
+        pright.appendChild(ptt);
+        pright.appendChild(pair({ zh: cur.zh, en: cur.en }, "div", "why bi"));
+        if (cur.marking) pright.appendChild(el("span", "marking", cur.marking));
+      } else {
+        pright.appendChild(pair({ zh: "逐步播放：每一步揭曉數學式子同解釋。", en: "Step by step: each step reveals the working and the explanation." }, "div", "bi"));
+      }
+      pbody.appendChild(pright);
+      gate.appendChild(pbody);
       /* 播放控制：自動播放／上一步／重播 */
       var pc = el("div", "hint-row");
       var apb = el("button", "btn btn-sm btn-ghost");
@@ -2853,6 +2820,68 @@
         stopAuto(); labelAuto();
       }
     }
+    card.appendChild(stepsHost);
+
+    /* 圖／陷阱／技巧：收起題解時一併收起（提示揭曉完才出現） */
+    var extra = el("div", "sol-extra");
+    card.appendChild(extra);
+
+    (sol.figures || []).forEach(function (fid) {
+      var f = figureNode(fid);
+      if (f) extra.appendChild(f);
+    });
+
+    if ((sol.traps || []).length) {
+      var isMc = q.type === "mc";
+      var th = el("div", "trap-head");
+      th.appendChild(pairSpan(isMc ? UI.whyWrong : UI.commonErr));
+      extra.appendChild(th);
+      var traps = el("div", "traps");
+      (sol.traps || []).forEach(function (tr) {
+        var t = el("div", "trap");
+        if (isMc && tr.opt) {
+          var bt = el("b");
+          bt.appendChild(pairSpan({ zh: "選 " + tr.opt + " 的話：", en: "If you chose " + tr.opt + ": " }));
+          t.appendChild(bt);
+        } else if (tr.label) {
+          var bl = el("b");
+          bl.appendChild(pairSpan({ zh: tr.label + "：", en: (tr.labelEn || tr.label) + ": " }));
+          t.appendChild(bl);
+        }
+        t.appendChild(pair({ zh: tr.zh, en: tr.en || tr.zh }, "div", "bi"));
+        traps.appendChild(t);
+      });
+      extra.appendChild(traps);
+    }
+
+    if (sol.tip && (sol.tip.zh || sol.tip.en)) {
+      var tip = el("div", "tip");
+      var tb = el("b");
+      tb.appendChild(pairSpan(UI.tip));
+      tip.appendChild(tb);
+      tip.appendChild(pair(sol.tip, "div", "bi"));
+      extra.appendChild(tip);
+    }
+
+    /* 另一個做法（參考）：用 <details> 收起，不搶第一解法的位置 */
+    if ((sol.alt || []).length) {
+      var ad = el("details", "alt-box");
+      var sm = el("summary");
+      sm.appendChild(pairSpan(UI.altMore));
+      ad.appendChild(sm);
+      (sol.alt || []).forEach(function (a) {
+        a = a || {};
+        var it = el("div", "alt-item");
+        var nm = el("div", "alt-name");
+        if (a.name && typeof a.name === "object") nm.appendChild(pairSpan(a.name));
+        else nm.textContent = a.name || "";
+        it.appendChild(nm);
+        it.appendChild(pair({ zh: a.zh, en: a.en }, "div", "bi"));
+        ad.appendChild(it);
+      });
+      extra.appendChild(ad);
+    }
+
     /* 鍵盤 Enter 用：還有未顯示的步驟時才生效 */
     STEP_REVEAL = (solHidden() && shown < total) ? revealNext : null;
     return card;

@@ -2118,3 +2118,12 @@ body[data-lang="zh"] .iq-svg .iq-bi-sep { display: none; }
 .inequality-question .q-parts li > .bi > div,
 .inequality-question .q-stem > div { max-width: 100%; overflow-x: auto; padding-block: 3px; }
 .inequality-question .q-parts li > .mk .l-en { margin-left: 6px; }
+
+/* 逐步播放器：左右分欄（圖／公式 ＋ 當前步驟） */
+.sol-player-body { display: flex; gap: 14px; align-items: flex-start; margin: 4px 0 8px; }
+.sol-player-left { flex: 1 1 48%; min-width: 0; }
+.sol-player-right { flex: 1 1 52%; min-width: 0; }
+.sol-player-title { font-weight: 700; margin-bottom: 6px; color: #3f3f46; }
+.sol-player-empty { color: #8b8b98; padding: 22px 14px; border: 1px dashed #d6d3e1; border-radius: 10px; text-align: center; font-size: 14px; }
+.formula-display { font-size: 1.15em; }
+@media (max-width: 720px) { .sol-player-body { flex-direction: column; } }
