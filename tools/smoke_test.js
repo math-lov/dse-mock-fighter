@@ -338,6 +338,13 @@ ok(ov.$$("#pagenav .pg-sec").length === 3, "分頁列有 A1 / A2 / B 三個分�
 const ovCur = ov.$("#pagenav .pg.current");
 ok(!!ovCur && ovCur.getAttribute("aria-current") === "page", "總覽頁標有 aria-current=page");
 ok(!!ov.$(".mark-legend") && /method mark/.test(ov.$(".mark-legend").textContent), "總覽有評分代號圖例");
+const ovHow = ov.$(".how-paper");
+ok(!!ovHow && ovHow.tagName === "DETAILS" && ovHow.open === false,
+  "總覽頁「點做這份卷」預設收起於 <details class=\"how-paper\">");
+ok(ov.$$(".how-paper .how-row").length >= 3 && ov.$$(".how-paper .how-row").length <= 5 &&
+  ov.$$(".how-paper .how-row .l-zh").length === ov.$$(".how-paper .how-row").length &&
+  ov.$$(".how-paper .how-row .l-en").length === ov.$$(".how-paper .how-row").length,
+  "總覽頁顯示 3–5 條中英 introSteps 溫習指引");
 ok(ov.$$(".katex-error").length === 0, "總覽頁 KaTeX 零錯誤");
 ov.dom.window.close();
 
@@ -543,6 +550,86 @@ ok(pk.$$(".sol-card .steps .step").length === 8 && cssDisp(pk, ".sol-card .sol-e
   !!pk.$(".sol-extra .traps") && !!pk.$(".sol-extra .tip") && !!pk.$(".sol-extra .alt-box"),
   "按 [data-all-steps] 展開全部步驟與 .sol-extra（陷阱、技巧、另一解法）");
 pk.dom.window.close();
+
+/* ── 8. Q7 互動不等式圖解（inequalityAnim） ─────────────────────────────── */
+section("Q7 互動不等式圖解（inequalityAnim）");
+const q7Spec = findQ("Q7").inequalityAnim;
+ok(!!q7Spec && q7Spec.layout === "side-by-side" && Array.isArray(q7Spec.steps) && q7Spec.steps.length >= 4,
+  "Q7 具備 side-by-side inequalityAnim 規格與步驟");
+const q7Page = bootCss("quiz.html", "?c=school-b-p1&p=7");
+const q7AnimCard = q7Page.$(".anim-card");
+const q7Player = q7Page.$(".anim-card .iq-player");
+ok(!!q7AnimCard && !!q7Player, "Q7 掛載 .anim-card 與 .iq-player");
+ok(q7Page.$$(".anim-card .katex-error").length === 0 &&
+  !!q7Player && q7Player.dataset.step === "0" &&
+  q7Page.$(".iq-player .cg-back").disabled === true,
+  "Q7 Step 0 初始狀態 KaTeX 零錯誤且 Back 按鈕停用");
+if (q7Player && q7Spec && Array.isArray(q7Spec.steps)) {
+  const sig = () => JSON.stringify([
+    q7Page.$(".iq-svg").innerHTML,
+    q7Page.$(".cg-say").textContent,
+    q7Player.dataset.step,
+  ]);
+  const states = [sig()];
+  let stepsOk = true;
+  let sawFlip = false;
+  for (let i = 0; i < q7Spec.steps.length; i++) {
+    q7Page.$(".iq-player .cg-next").click();
+    if (Number(q7Player.dataset.step) !== i + 1 || q7Page.$$(".anim-card .katex-error").length > 0) {
+      stepsOk = false;
+    }
+    const rendered = q7Page.$$(".iq-player .cg-zh .cg-equation").map((n) => n.dataset.formula);
+    if (JSON.stringify(rendered) !== JSON.stringify(q7Spec.steps[i].mathLines)) {
+      stepsOk = false;
+    }
+    if (q7Page.$(".iq-callout-flip")) sawFlip = true;
+    states.push(sig());
+  }
+  ok(stepsOk && q7Page.$(".iq-player .cg-next").disabled === true,
+    "Q7 Next 逐步推進至最後一步，每步公式與步驟計數正確且 KaTeX 零錯誤");
+  ok(sawFlip, "Q7 除以負數步驟顯示 .iq-callout-flip 轉向提示");
+  ok(!!q7Page.$('.iq-svg .iq-endpoint[data-value="-1"][data-closed="true"]'),
+    "Q7 最後一步數線顯示實心端點 -1（x >= -1 並集）");
+  let backOk = true;
+  for (let i = q7Spec.steps.length - 1; i >= 0; i--) {
+    q7Page.$(".iq-player .cg-back").click();
+    if (sig() !== states[i]) backOk = false;
+  }
+  ok(backOk && q7Player.dataset.step === "0" && q7Page.$(".iq-player .cg-back").disabled === true,
+    "Q7 Back 逐步退回皆還原前一步狀態");
+  q7Page.$(".iq-player .cg-next").click();
+  q7Page.$(".iq-player .cg-restart").click();
+  ok(q7Player.dataset.step === "0" && sig() === states[0],
+    "Q7 Restart 重設回 Step 0");
+}
+q7Page.dom.window.close();
+
+/* ── 9. 甲(一)部 Q1–Q9 關鍵字眼、陷阱、拆句與 Q8 另一解法 ─────────────── */
+section("甲(一)部 Q1–Q9 內容品質與 Sentence Breakdown");
+const a1Questions = part.sections[0].questions || [];
+ok(a1Questions.length === 9, "甲(一)部共 9 題（Q1–Q9）");
+ok(a1Questions.every((q) => Array.isArray(q.keywords) && q.keywords.length >= 1),
+  "Q1–Q9 全部具備 keywords（100% 覆蓋）");
+ok(a1Questions.every((q) => q.solution && Array.isArray(q.solution.traps) && q.solution.traps.length >= 2),
+  "Q1–Q9 全部至少有 2 條常見錯誤（traps）");
+
+[5, 6, 8, 9].forEach((qNum) => {
+  const pPage = bootCss("quiz.html", "?c=school-b-p1&p=" + qNum, null, "show");
+  const pBox = pPage.$(".parse-card .parse-box");
+  const pRows = pPage.$$(".parse-card .parse-row");
+  ok(!!pBox && pBox.tagName === "DETAILS" && pBox.open === false && pRows.length >= 2 &&
+    pRows.every((r) => r.querySelector(".parse-src") && r.querySelector(".parse-zh") && r.querySelector(".parse-move")) &&
+    pPage.$$(".parse-card .katex-error").length === 0,
+    "Q" + qNum + " 掛載預設收起之 .parse-box（含 ≥ 2 句英文原句、中文意思與數學動作，KaTeX 零錯誤）");
+  pPage.dom.window.close();
+});
+
+const q8Page = bootCss("quiz.html", "?c=school-b-p1&p=8", null, "show");
+const q8AltText = (q8Page.$(".sol-extra .alt-box") || {}).textContent || "";
+ok(!/[\t\b\f\r]/.test(q8AltText) && q8Page.$$(".sol-extra .alt-box .katex-error").length === 0 &&
+  /8\.64/.test(q8AltText),
+  "Q8 另一解法（.alt-box）無控制字元損壞且 KaTeX 渲染正常");
+q8Page.dom.window.close();
 
 console.log("\n──────────────────────────────");
 if (failures) {

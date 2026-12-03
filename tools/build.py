@@ -648,7 +648,7 @@ def check_parse(q: dict, tag: str) -> None:
             continue
         groups[src].append(row)
         check_text(r_tag + ".en", row.get("en", ""))
-        if row.get("en", "").count("$") % 2:
+        if row.get("en", "").replace("\\$", "").count("$") % 2:
             err("S17 %s：en 的 `$` 不成對（唔可以喺一條數式中間切開）" % r_tag)
         check_text(r_tag + ".zh", row.get("zh", ""), min_len=2, need_zh=True)
         mv = row.get("move") or {}
