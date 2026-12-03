@@ -10,6 +10,7 @@
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
+const { spawnSync } = require("child_process");
 
 function need(name) {
   try {
@@ -185,6 +186,9 @@ ok(!quizHtmlSrc.includes("demos.js") && !quizHtmlSrc.includes("parts.js"),
   "quiz.html 不再載入 demos.js 與 parts.js");
 ok(quizHtmlSrc.includes("circle.js") && quizHtmlSrc.includes("inequalities.js"),
   "quiz.html 仍載入 circle.js 與 inequalities.js");
+ok(!/^(<<<<<<<|=======|>>>>>>>)/m.test(indexHtmlSrc) &&
+  !/^(<<<<<<<|=======|>>>>>>>)/m.test(quizHtmlSrc),
+  "index.html 與 quiz.html 無 git 合併衝突標記");
 
 const siteSrc = JSON.parse(read("data/src/site.json"));
 ok(siteSrc.site && siteSrc.site.llmPrompt === true, "data/src/site.json 已啟用 llmPrompt: true");
@@ -738,6 +742,53 @@ const alt19 = pg19.$(".sol-extra .alt-box");
 ok(!!alt19 && !alt19.open, "Q19 全展開模式 .alt-box 預設摺疊");
 ok(!!pg19.$(".sol-card .steps .step .fig svg"), "Q19 全展開模式步驟內嵌圖 graph-q19 正常渲染");
 pg19.dom.window.close();
+
+/* ── 12. 建置閘門：build.py --check 0 錯 0 警 + S4 keywords / traps 硬閘門 ─── */
+section("建置內容完整度閘門（build.py S4 hard gates）");
+const buildCheckRes = spawnSync("python3", ["tools/build.py", "--check"], {
+  cwd: root,
+  encoding: "utf8",
+});
+ok(buildCheckRes.status === 0, "python3 tools/build.py --check 以 exit 0 通過");
+ok(/0 個錯誤、0 個警告/.test((buildCheckRes.stdout || "") + (buildCheckRes.stderr || "")),
+  "python3 tools/build.py --check 輸出 0 個錯誤、0 個警告");
+
+function runBuildGateFixture(mutatePy) {
+  const py = [
+    "import json, os, shutil, sys, tempfile",
+    "sys.path.insert(0, os.path.join(os.getcwd(), 'tools'))",
+    "import build",
+    "with tempfile.TemporaryDirectory() as tmp:",
+    "    for fn in os.listdir(build.SRC):",
+    "        src_p = os.path.join(build.SRC, fn)",
+    "        dst_p = os.path.join(tmp, fn)",
+    "        if os.path.isfile(src_p): shutil.copy2(src_p, dst_p)",
+    "    p_path = os.path.join(tmp, 'school-b-p1.json')",
+    "    with open(p_path, encoding='utf-8') as f: data = json.load(f)",
+    "    q0 = data['sections'][0]['questions'][0]",
+    "    " + mutatePy,
+    "    with open(p_path, 'w', encoding='utf-8') as f: json.dump(data, f, ensure_ascii=False)",
+    "    build.SRC = tmp",
+    "    build.ERRORS.clear()",
+    "    build.WARNINGS.clear()",
+    "    sys.argv = ['tools/build.py', '--check']",
+    "    rc = build.main()",
+    "    sys.exit(rc)",
+  ].join("\n");
+  return spawnSync("python3", ["-c", py], { cwd: root, encoding: "utf8" });
+}
+
+const missingKw = runBuildGateFixture("q0.pop('keywords', None)");
+ok(missingKw.status !== 0 && /S4.*keywords/.test((missingKw.stdout || "") + (missingKw.stderr || "")),
+  "build.py S4 拒絕缺少 keywords 的題目（non-zero exit）");
+
+const emptyKw = runBuildGateFixture("q0['keywords'] = []");
+ok(emptyKw.status !== 0 && /S4.*keywords/.test((emptyKw.stdout || "") + (emptyKw.stderr || "")),
+  "build.py S4 拒絕空陣列 keywords 的題目（non-zero exit）");
+
+const oneTrap = runBuildGateFixture("q0['solution']['traps'] = q0['solution']['traps'][:1]");
+ok(oneTrap.status !== 0 && /S4.*traps/.test((oneTrap.stdout || "") + (oneTrap.stderr || "")),
+  "build.py S4 拒絕少於 2 條 traps 的題目（non-zero exit）");
 
 console.log("\n──────────────────────────────");
 if (failures) {

@@ -9,7 +9,7 @@
   S1  每個課題（part）的 id、檔案、section／question 結構
   S2  長題 parts[].marks 加總 = question.marks；steps[].marking 加總 = marks
   S3  MC 一定有 A–D 四個選項、answer 是其中之一、每個選項不可空
-  S4  MC 的 traps 指向真實選項、而且不可指向正確答案；長題 traps 用 label
+  S4  每題要有非空 keywords 及 ≥ 2 條 traps；MC 的 traps 指向真實選項、而且不可指向正確答案；長題 traps 用 label
   S5  每個 step 有 title.zh / title.en、zh / en 詳解（zh ≥ 8 字）
   S6  文字欄位不可有裸 `$`（$ 要成對）、不可有 Markdown `**`
   S7  角度一律用「度」：不可出現 rad／\\frac{\\pi}{}（本章無角度，仍保留閘門）
@@ -360,10 +360,10 @@ def check_question(q: dict, where: str, fig_ids: set, need_input: bool = False) 
                 err("S6 %s.highlight：不可有 `$`" % s_tag)
 
     if not q.get("keywords"):
-        warn("S4 %s：缺少 keywords（題目關鍵字眼）" % tag)
+        err("S4 %s：缺少 keywords（題目關鍵字眼）" % tag)
     traps = sol.get("traps") or []
     if len(traps) < 2:
-        warn("S4 %s：traps 少於 2 條（現時 %d 條）" % (tag, len(traps)))
+        err("S4 %s：traps 少於 2 條（現時 %d 條）" % (tag, len(traps)))
     ans_set = set(q.get("answer")) if isinstance(q.get("answer"), list) else {q.get("answer")}
     last_key, last_lab = None, ""
     for tr in traps:
