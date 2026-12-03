@@ -4,14 +4,14 @@
 
   var SVG_NS = "http://www.w3.org/2000/svg";
   var VARIANTS = [
-    { id: "A", zh: "雙畫布並列：3D 亮面 ＋ 2D 真比例抽出", en: "Side-by-Side 3D + 2D Plane" },
-    { id: "B", zh: "s5a 雙欄＋畫中畫 2D 切換", en: "Split Panel + PiP 2D Swap" },
+    { id: "A", zh: "大 3D 主圖 ＋ 下方 2D 抽出與步驟", en: "Large 3D Hero + 2D & Steps Below" },
+    { id: "B", zh: "大 3D 主圖 ＋ 2D 畫中畫對調", en: "Large 3D Hero + PiP 2D Swap" },
     { id: "C", zh: "按 3 塊平面分頁導覽", en: "3-Plane Tab Navigator" }
   ];
 
   /* ── Exact Q18 3D Geometry (cm, ground z = 0) ─────────────────────────── */
   var Q18_SPEC = {
-    defaultView: { az: -58, el: 22 },
+    defaultView: { az: -58, el: 22, zoom: 1.05 },
     points: {
       Q:  [0, 0, 0],
       P:  [-26, 0, 0],
@@ -21,19 +21,42 @@
       Mp: [-38.81095, 33.4950, 0]
     },
     labels: {
-      Q:  "Q", P: "P", R: "R", Rp: "R'", M: "M", Mp: "M'"
+      Q: "Q", P: "P", R: "R", Rp: "R'", M: "M", Mp: "M'"
     },
-    ground: [[-66, -12, 0], [16, -12, 0], [16, 82, 0], [-66, 82, 0]],
+    ground: [[-58, -6, 0], [8, -6, 0], [8, 74, 0], [-58, 74, 0]],
     baseEdges: [
       { a: "P", b: "Q" },
       { a: "Q", b: "R" },
       { a: "P", b: "R" }
     ],
     planes: [
-      { id: "all",   zh: "整體立體",           en: "Full 3D",             steps: [0] },
-      { id: "pqr",   zh: "平面 ① △PQR",        en: "Plane 1: △PQR",       steps: [1, 2, 3, 4, 6] },
-      { id: "vert",  zh: "平面 ② △QRR' & △PRR'", en: "Plane 2: Vertical", steps: [5] },
-      { id: "cross", zh: "平面 ③ △QMM'",       en: "Plane 3: △QMM'",      steps: [7] }
+      { id: "all",   zh: "整體立體",             en: "Full 3D",             steps: [0] },
+      { id: "pqr",   zh: "平面 ① △PQR",          en: "Plane 1: △PQR",       steps: [1, 2, 3, 4, 6] },
+      { id: "vert",  zh: "平面 ② △QRR' & △PRR'", en: "Plane 2: Vertical",   steps: [5] },
+      { id: "cross", zh: "平面 ③ △QMM'",         en: "Plane 3: △QMM'",      steps: [7] }
+    ],
+    roadmapItems: [
+      {
+        step: 1,
+        code: "① △PQR",
+        tone: "primary",
+        zh: "餘弦與正弦定理 → 求 PR、∠QPR、QM",
+        en: "Cosine & Sine Rules → PR, ∠QPR, QM"
+      },
+      {
+        step: 5,
+        code: "② △QRR' & △PRR'",
+        tone: "primaryDark",
+        zh: "垂直面與相似三角形 → 求高度 MM'",
+        en: "Vertical planes & similar △ → height MM'"
+      },
+      {
+        step: 7,
+        code: "③ △QMM'",
+        tone: "accent",
+        zh: "垂直截面直角三角形 → 求夾角 θ",
+        en: "Vertical right △ → inclination θ"
+      }
     ],
     steps: [
       {
@@ -41,8 +64,8 @@
         part: "",
         planeBadge: { zh: "立體全圖（地面 + 紙卡 △PQR）", en: "3D Overview (Ground + △PQR)" },
         title: { zh: "讀題：先認清邊喺地面、邊喺半空", en: "Overview: ground vs. tilted card" },
-        zh: "PQ 貼在水平地面；R 點被托起，令 QR 與地面成 20°。立體題每次只抽出「一塊平面」嚟計——拖動左圖可轉動視角，或按「下一步」開始。",
-        en: "PQ lies on the horizontal ground while R is lifted so QR makes 20° with the ground. Drag the 3D view to inspect depth, or press Next step to spotlight one flat plane at a time.",
+        zh: "PQ 貼在水平地面；R 點被托起，令 QR 與地面成 20°。立體題每次只抽出「一塊平面」嚟計——拖動大圖可轉動視角，點選平面路線卡或按「下一步」開始。",
+        en: "PQ lies on the horizontal ground while R is lifted so QR makes 20° with the ground. Drag the 3D view to inspect depth, click any plane card to jump straight to it, or press Next step.",
         math: "PQ = 26\\text{ cm},\\quad QR = 90\\text{ cm},\\quad \\angle PQR = 55^\\circ",
         activeTris: [["P", "Q", "R"]],
         visiblePts: ["P", "Q", "R"],
@@ -340,15 +363,15 @@
 
   function render3DSvg(svg, spec, stepIdx, camState, compact) {
     while (svg.firstChild) svg.removeChild(svg.firstChild);
-    var W = 460, H = compact ? 300 : 320;
+    var W = 640, H = compact ? 290 : 380;
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     var step = spec.steps[stepIdx];
     var cam = makeCamera(camState.az, camState.el);
+    var zoom = camState.zoom || 1.05;
 
     function projRaw(pt3) {
       return { x: dot(pt3, cam.u), y: -dot(pt3, cam.v), z: dot(pt3, cam.fwd) };
     }
-    /* Fit projection based on default camera scale so dragging orbits smoothly without jumping scale */
     var refCam = makeCamera(spec.defaultView.az, spec.defaultView.el);
     var ptsKeys = Object.keys(spec.points);
     var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
@@ -359,7 +382,7 @@
       if (y < minY) minY = y; if (y > maxY) maxY = y;
     });
     var spanX = maxX - minX || 1, spanY = maxY - minY || 1;
-    var sc = Math.min((W - 76) / spanX, (H - 64) / spanY);
+    var sc = Math.min((W - 44) / spanX, (H - 42) / spanY) * zoom;
     var cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
     function to2D(pt3) {
       var r = projRaw(pt3);
@@ -376,13 +399,13 @@
       fill: "var(--band)",
       "fill-opacity": "0.75",
       stroke: "var(--line)",
-      "stroke-width": "1.2",
-      "stroke-dasharray": "5 4"
+      "stroke-width": "1.3",
+      "stroke-dasharray": "6 4"
     }));
-    var gLabel = to2D([11, 74, 0]);
+    var gLabel = to2D([4, 68, 0]);
     svg.appendChild(svgEl("text", {
       x: gLabel.x.toFixed(1), y: gLabel.y.toFixed(1),
-      "text-anchor": "end", fill: "var(--muted)", "font-size": "11", "font-style": "italic"
+      "text-anchor": "end", fill: "var(--muted)", "font-size": "12.5", "font-style": "italic"
     }, "ground"));
 
     /* 2. Dim base card △PQR when another plane is active */
@@ -401,8 +424,8 @@
       svg.appendChild(svgEl("line", {
         x1: a.x.toFixed(1), y1: a.y.toFixed(1), x2: b.x.toFixed(1), y2: b.y.toFixed(1),
         stroke: cardDim ? "#c5beb4" : "var(--text)",
-        "stroke-width": cardDim ? "1.3" : "1.8",
-        "stroke-opacity": cardDim ? "0.65" : "0.45"
+        "stroke-width": cardDim ? "1.5" : "2.1",
+        "stroke-opacity": cardDim ? "0.65" : "0.48"
       }));
     });
 
@@ -412,10 +435,10 @@
       svg.appendChild(svgEl("polygon", {
         points: ptsStr,
         fill: idx === 0 ? "var(--primary)" : "var(--accent)",
-        "fill-opacity": isOverview ? "0.08" : (idx === 0 ? "0.16" : "0.12"),
+        "fill-opacity": isOverview ? "0.08" : (idx === 0 ? "0.17" : "0.12"),
         stroke: isOverview ? "none" : (idx === 0 ? "var(--primary)" : "var(--accent)"),
-        "stroke-width": isOverview ? "0" : "1.2",
-        "stroke-opacity": "0.4"
+        "stroke-width": isOverview ? "0" : "1.4",
+        "stroke-opacity": "0.42"
       }));
     });
 
@@ -424,7 +447,7 @@
       var a = P2[e.a], b = P2[e.b];
       svg.appendChild(svgEl("line", {
         x1: a.x.toFixed(1), y1: a.y.toFixed(1), x2: b.x.toFixed(1), y2: b.y.toFixed(1),
-        stroke: "var(--muted)", "stroke-width": "1.5", "stroke-dasharray": "4 4"
+        stroke: "var(--muted)", "stroke-width": "1.8", "stroke-dasharray": "5 4"
       }));
     });
 
@@ -438,7 +461,7 @@
       var p3 = to2D(add(V, scale(u2, sz)));
       svg.appendChild(svgEl("polyline", {
         points: [p1, p2, p3].map(function (p) { return p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" "),
-        fill: "none", stroke: "var(--primary)", "stroke-width": "1.6"
+        fill: "none", stroke: "var(--primary)", "stroke-width": "1.9"
       }));
     });
 
@@ -450,7 +473,7 @@
       var perp = norm(sub(d2, scale(u1, dot(d2, u1))));
       var cosAng = Math.max(-1, Math.min(1, dot(u1, norm(d2))));
       var ang = Math.acos(cosAng);
-      var rad = arc.v === "Q" && arc.b === "Mp" ? 19 : 13;
+      var rad = arc.v === "Q" && arc.b === "Mp" ? 20 : 14;
       var dPts = [];
       for (var i = 0; i <= 18; i++) {
         var t = ang * (i / 18);
@@ -461,7 +484,7 @@
       var col = arc.kind === "target" ? "var(--accent)" : "var(--primary)";
       svg.appendChild(svgEl("path", {
         d: dPts.join(" "), fill: "none", stroke: col,
-        "stroke-width": arc.kind === "target" ? "2.6" : "2.1"
+        "stroke-width": arc.kind === "target" ? "3" : "2.4"
       }));
       if (arc.text) {
         var midT = ang * 0.52;
@@ -469,7 +492,7 @@
         var lp = to2D(l3);
         svg.appendChild(svgEl("text", {
           x: lp.x.toFixed(1), y: (lp.y + 4).toFixed(1),
-          "text-anchor": "middle", fill: col, "font-size": "11.5", "font-weight": "800"
+          "text-anchor": "middle", fill: col, "font-size": "13", "font-weight": "800"
         }, arc.text));
       }
     });
@@ -486,47 +509,48 @@
         var dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
         var nx = -dy / len, ny = dx / len;
         if (ny > 0.3) { nx = -nx; ny = -ny; }
-        var lx = mx + nx * 12, ly = my + ny * 12;
+        var lx = mx + nx * 14, ly = my + ny * 14;
+        var bw = Math.max(38, e.label.length * 8 + 12);
         svg.appendChild(svgEl("rect", {
-          x: (lx - 22).toFixed(1), y: (ly - 9).toFixed(1), width: "44", height: "15",
-          rx: "4", fill: "var(--card)", "fill-opacity": "0.86"
+          x: (lx - bw / 2).toFixed(1), y: (ly - 10).toFixed(1), width: bw.toFixed(1), height: "18",
+          rx: "5", fill: "var(--card)", "fill-opacity": "0.9"
         }));
         svg.appendChild(svgEl("text", {
-          x: lx.toFixed(1), y: (ly + 2).toFixed(1),
-          "text-anchor": "middle", fill: col, "font-size": "11", "font-weight": "800"
+          x: lx.toFixed(1), y: (ly + 3).toFixed(1),
+          "text-anchor": "middle", fill: col, "font-size": "13", "font-weight": "800"
         }, e.label));
       }
     }
-    (step.knownEdges || []).forEach(function (e) { drawEdge(e, "var(--primary)", 2.8); });
-    (step.targetEdges || []).forEach(function (e) { drawEdge(e, "var(--accent)", 3.4); });
+    (step.knownEdges || []).forEach(function (e) { drawEdge(e, "var(--primary)", 3.2); });
+    (step.targetEdges || []).forEach(function (e) { drawEdge(e, "var(--accent)", 3.8); });
 
     /* Midpoint ticks */
     (step.ticks || []).forEach(function (tk) {
       var a = P2[tk.a], b = P2[tk.b];
       var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
       var dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
-      var nx = (-dy / len) * 5, ny = (dx / len) * 5;
+      var nx = (-dy / len) * 6, ny = (dx / len) * 6;
       svg.appendChild(svgEl("line", {
         x1: (mx - nx).toFixed(1), y1: (my - ny).toFixed(1),
         x2: (mx + nx).toFixed(1), y2: (my + ny).toFixed(1),
-        stroke: "var(--primary-dark)", "stroke-width": "2"
+        stroke: "var(--primary-dark)", "stroke-width": "2.2"
       }));
     });
 
     /* 8. Vertices & crisp labels */
     var offsets = {
-      P: [-13, 6], Q: [13, 12], R: [0, -11], Rp: [13, 4], M: [-15, -6], Mp: [-14, 12]
+      P: [-16, 7], Q: [16, 13], R: [0, -13], Rp: [15, 5], M: [-18, -7], Mp: [-16, 14]
     };
     (step.visiblePts || ["P", "Q", "R"]).forEach(function (k) {
       var p = P2[k];
       svg.appendChild(svgEl("circle", {
-        cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: "4",
-        fill: "var(--card)", stroke: "var(--text)", "stroke-width": "2"
+        cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: "4.6",
+        fill: "var(--card)", stroke: "var(--text)", "stroke-width": "2.2"
       }));
-      var off = offsets[k] || [0, -10];
+      var off = offsets[k] || [0, -12];
       svg.appendChild(svgEl("text", {
         x: (p.x + off[0]).toFixed(1), y: (p.y + off[1]).toFixed(1),
-        "text-anchor": "middle", fill: "var(--text)", "font-size": "13", "font-weight": "800"
+        "text-anchor": "middle", fill: "var(--text)", "font-size": "15", "font-weight": "800"
       }, spec.labels[k]));
     });
   }
@@ -564,36 +588,33 @@
       };
     });
 
-    /* Title badge */
     if (cfg.title) {
       svg.appendChild(svgEl("text", {
         x: (box.x + box.w / 2).toFixed(1), y: (box.y + 16).toFixed(1),
-        "text-anchor": "middle", fill: "var(--primary-ink)", "font-size": "11.5", "font-weight": "800"
+        "text-anchor": "middle", fill: "var(--primary-ink)", "font-size": "12", "font-weight": "800"
       }, cfg.title));
     }
 
     var triStr = cfg.verts.map(function (k) { return P[k].x.toFixed(1) + "," + P[k].y.toFixed(1); }).join(" ");
     svg.appendChild(svgEl("polygon", {
-      points: triStr, fill: "var(--primary-soft)", stroke: "var(--line)", "stroke-width": "1.5"
+      points: triStr, fill: "var(--primary-soft)", stroke: "var(--line)", "stroke-width": "1.6"
     }));
 
-    /* Extra internal lines (for similar triangle PRR' -> MM') */
     (cfg.extraLines || []).forEach(function (e) {
       var a = P[e.a], b = P[e.b];
       svg.appendChild(svgEl("line", {
         x1: a.x.toFixed(1), y1: a.y.toFixed(1), x2: b.x.toFixed(1), y2: b.y.toFixed(1),
-        stroke: e.col || "var(--accent)", "stroke-width": "2.6", "stroke-dasharray": e.dash || ""
+        stroke: e.col || "var(--accent)", "stroke-width": "2.8", "stroke-dasharray": e.dash || ""
       }));
       if (e.label) {
         svg.appendChild(svgEl("text", {
           x: ((a.x + b.x) / 2 + (e.dx || 14)).toFixed(1),
           y: ((a.y + b.y) / 2 + (e.dy || 0)).toFixed(1),
-          "text-anchor": "middle", fill: e.col || "var(--accent)", "font-size": "11", "font-weight": "800"
+          "text-anchor": "middle", fill: e.col || "var(--accent)", "font-size": "11.5", "font-weight": "800"
         }, e.label));
       }
     });
 
-    /* Right angles */
     (cfg.rightAngles || []).forEach(function (ra) {
       var v = P[ra.v], a = P[ra.a], b = P[ra.b];
       var d1 = Math.hypot(a.x - v.x, a.y - v.y) || 1, d2 = Math.hypot(b.x - v.x, b.y - v.y) || 1;
@@ -608,7 +629,6 @@
       }));
     });
 
-    /* Angle arcs in 2D */
     (cfg.arcs || []).forEach(function (arc) {
       var v = P[arc.v], a = P[arc.a], b = P[arc.b];
       var th1 = Math.atan2(a.y - v.y, a.x - v.x);
@@ -623,16 +643,15 @@
         pts.push((i === 0 ? "M" : "L") + (v.x + r * Math.cos(t)).toFixed(1) + " " + (v.y + r * Math.sin(t)).toFixed(1));
       }
       var col = arc.kind === "target" ? "var(--accent)" : "var(--primary)";
-      svg.appendChild(svgEl("path", { d: pts.join(" "), fill: "none", stroke: col, "stroke-width": "2.4" }));
+      svg.appendChild(svgEl("path", { d: pts.join(" "), fill: "none", stroke: col, "stroke-width": "2.5" }));
       var mt = th1 + diff * 0.5;
       svg.appendChild(svgEl("text", {
         x: (v.x + (r + 16) * Math.cos(mt)).toFixed(1),
         y: (v.y + (r + 16) * Math.sin(mt) + 4).toFixed(1),
-        "text-anchor": "middle", fill: col, "font-size": "11.5", "font-weight": "800"
+        "text-anchor": "middle", fill: col, "font-size": "12", "font-weight": "800"
       }, arc.text));
     });
 
-    /* Centroid to push edge labels outward */
     var centX = (P[cfg.verts[0]].x + P[cfg.verts[1]].x + P[cfg.verts[2]].x) / 3;
     var centY = (P[cfg.verts[0]].y + P[cfg.verts[1]].y + P[cfg.verts[2]].y) / 3;
     function draw2DEdge(e, col, w) {
@@ -652,24 +671,23 @@
         var lx = mx + nx * 14, ly = my + ny * 14;
         svg.appendChild(svgEl("text", {
           x: lx.toFixed(1), y: (ly + 4).toFixed(1),
-          "text-anchor": "middle", fill: col, "font-size": "11.5", "font-weight": "800"
+          "text-anchor": "middle", fill: col, "font-size": "12", "font-weight": "800"
         }, e.label));
       }
     }
     (cfg.knownEdges || []).forEach(function (e) { draw2DEdge(e, "var(--primary)", 2.8); });
     (cfg.targetEdges || []).forEach(function (e) { draw2DEdge(e, "var(--accent)", 3.4); });
 
-    /* Vertex dots + labels pushed outward from centroid */
     (cfg.showVerts || cfg.verts).forEach(function (k) {
       var p = P[k];
       var vx = p.x - centX, vy = p.y - centY, vd = Math.hypot(vx, vy) || 1;
       svg.appendChild(svgEl("circle", {
-        cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: "3.8",
+        cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: "4",
         fill: "var(--card)", stroke: "var(--text)", "stroke-width": "2"
       }));
       svg.appendChild(svgEl("text", {
         x: (p.x + (vx / vd) * 14).toFixed(1), y: (p.y + (vy / vd) * 14 + 4).toFixed(1),
-        "text-anchor": "middle", fill: "var(--text)", "font-size": "12.5", "font-weight": "800"
+        "text-anchor": "middle", fill: "var(--text)", "font-size": "13", "font-weight": "800"
       }, spec.labels[k]));
     });
   }
@@ -679,33 +697,7 @@
     var W = 380, H = 260;
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     var step = spec.steps[stepIdx];
-    var p2d = step.plane2D || { mode: "roadmap" };
-
-    if (p2d.mode === "roadmap") {
-      var boxes = [
-        { t: "① △PQR", s: "Cosine & Sine Rules", col: "var(--primary)" },
-        { t: "② △QRR' & △PRR'", s: "Height RR' & MM'", col: "var(--primary-dark)" },
-        { t: "③ △QMM'", s: "Right △ → sin θ", col: "var(--accent-dark)" }
-      ];
-      svg.appendChild(svgEl("text", {
-        x: "190", y: "34", "text-anchor": "middle", fill: "var(--primary-ink)",
-        "font-size": "13", "font-weight": "800"
-      }, "3 Flat Planes Roadmap"));
-      boxes.forEach(function (bx, i) {
-        var y = 54 + i * 62;
-        svg.appendChild(svgEl("rect", {
-          x: "26", y: String(y), width: "328", height: "48", rx: "10",
-          fill: "var(--bg)", stroke: "var(--line)", "stroke-width": "1.2"
-        }));
-        svg.appendChild(svgEl("text", {
-          x: "44", y: String(y + 21), fill: bx.col, "font-size": "13.5", "font-weight": "800"
-        }, bx.t));
-        svg.appendChild(svgEl("text", {
-          x: "44", y: String(y + 39), fill: "var(--muted)", "font-size": "11.5"
-        }, bx.s));
-      });
-      return;
-    }
+    var p2d = step.plane2D || { mode: "tri" };
 
     if (p2d.mode === "vertPair") {
       draw2DTriangleInto(svg, spec, {
@@ -726,11 +718,39 @@
       return;
     }
 
-    draw2DTriangleInto(svg, spec, p2d, { x: 10, y: 8, w: W - 20, h: H - 16 });
+    if (p2d.mode === "tri") {
+      draw2DTriangleInto(svg, spec, p2d, { x: 10, y: 8, w: W - 20, h: H - 16 });
+    }
   }
 
-  /* ── Shared Interactive 3D Orbit Attachment ────────────────────────────── */
-  function attachOrbit(svg, spec, camState, onRedraw) {
+  /* ── Clickable Bilingual 3-Plane Roadmap (Step 0) ──────────────────────── */
+  function buildRoadmap(spec, onJump) {
+    var wrap = dom("div", "t3d-roadmap");
+    var hdr = dom("div", "t3d-roadmap-hdr");
+    hdr.appendChild(biSpan("三塊平面路線圖（點擊即跳去該平面）", "3 Flat Planes Roadmap (click to jump)"));
+    wrap.appendChild(hdr);
+
+    spec.roadmapItems.forEach(function (item) {
+      var btn = dom("button", "t3d-roadmap-btn");
+      btn.type = "button";
+      btn.setAttribute("data-jump-step", String(item.step));
+      var main = dom("div", "t3d-roadmap-main");
+      var code = dom("div", "t3d-roadmap-code t3d-tone-" + item.tone, item.code);
+      var desc = biDiv(item.zh, item.en, "t3d-roadmap-desc");
+      main.appendChild(code);
+      main.appendChild(desc);
+      var arw = dom("span", "arw t3d-roadmap-arw", "→");
+      arw.setAttribute("aria-hidden", "true");
+      btn.appendChild(main);
+      btn.appendChild(arw);
+      btn.onclick = function () { onJump(item.step); };
+      wrap.appendChild(btn);
+    });
+    return wrap;
+  }
+
+  /* ── Shared Interactive 3D Orbit + Zoom Bar ────────────────────────────── */
+  function attachOrbit(svg, camState, onRedraw) {
     var drag = null;
     svg.style.touchAction = "none";
     svg.style.cursor = "grab";
@@ -764,55 +784,69 @@
     setBtnArrow(right, "轉右", "Right", "⟳", "end");
     right.onclick = function () { camState.az += 18; onRedraw(); };
 
+    var zoomIn = dom("button", "btn btn-sm btn-ghost", "＋");
+    zoomIn.type = "button";
+    zoomIn.title = "Zoom in";
+    zoomIn.onclick = function () { camState.zoom = Math.min(1.4, camState.zoom + 0.12); onRedraw(); };
+
+    var zoomOut = dom("button", "btn btn-sm btn-ghost", "－");
+    zoomOut.type = "button";
+    zoomOut.title = "Zoom out";
+    zoomOut.onclick = function () { camState.zoom = Math.max(0.8, camState.zoom - 0.12); onRedraw(); };
+
     var reset = dom("button", "btn btn-sm btn-ghost");
     reset.type = "button";
     reset.appendChild(biSpan("重設視角", "Reset view"));
     reset.onclick = function () {
       camState.az = spec.defaultView.az;
       camState.el = spec.defaultView.el;
+      camState.zoom = spec.defaultView.zoom;
       onRedraw();
     };
     bar.appendChild(left);
     bar.appendChild(right);
+    bar.appendChild(zoomIn);
+    bar.appendChild(zoomOut);
     bar.appendChild(reset);
     return bar;
   }
 
-  /* ── Variant A: Dual Side-by-Side Stages + Horizontal Step Strip ──────── */
+  /* ── Variant A: Full-Width Large 3D Hero + 2-Column (2D/Roadmap + Steps) ── */
   function renderVariantA(host, spec) {
     var stepIdx = 0;
-    var cam = { az: spec.defaultView.az, el: spec.defaultView.el };
+    var cam = { az: spec.defaultView.az, el: spec.defaultView.el, zoom: spec.defaultView.zoom };
 
-    var top = dom("div", "t3d-a-grid");
-    var box3 = dom("div", "t3d-stage-card");
+    var hero = dom("div", "t3d-stage-card t3d-hero-card");
     var lbl3 = dom("div", "t3d-stage-lbl");
-    lbl3.appendChild(biSpan("3D 立體亮面（可拖動旋轉）", "3D Spotlight (drag to orbit)"));
-    var svg3 = svgEl("svg", { class: "t3d-svg" });
-    box3.appendChild(lbl3);
-    box3.appendChild(svg3);
+    lbl3.appendChild(biSpan("3D 立體亮面主圖（可拖動旋轉）", "3D Spotlight (drag to orbit)"));
+    var badgeHero = dom("span", "t3d-badge");
+    lbl3.appendChild(badgeHero);
+    var svg3 = svgEl("svg", { class: "t3d-svg t3d-svg-hero" });
+    hero.appendChild(lbl3);
+    hero.appendChild(svg3);
+    hero.appendChild(makeOrbitBar(spec, cam, function () { render3DSvg(svg3, spec, stepIdx, cam, false); }));
+    host.appendChild(hero);
 
+    var bottom = dom("div", "t3d-a-bottom");
     var box2 = dom("div", "t3d-stage-card t3d-stage-2d");
     var lbl2 = dom("div", "t3d-stage-lbl");
     var badge2 = dom("span", "t3d-badge");
     lbl2.appendChild(badge2);
+    var body2 = dom("div", "t3d-2d-body");
     var svg2 = svgEl("svg", { class: "t3d-svg" });
+    var roadmapEl = buildRoadmap(spec, function (targetStep) { stepIdx = targetStep; paint(); });
     box2.appendChild(lbl2);
-    box2.appendChild(svg2);
+    box2.appendChild(body2);
 
-    top.appendChild(box3);
-    top.appendChild(box2);
-    host.appendChild(top);
-
+    var rightCol = dom("div", "t3d-a-steps");
     var strip = dom("div", "t3d-a-strip");
     var pills = spec.steps.map(function (st, idx) {
-      var p = dom("button", "t3d-pill", idx === 0 ? "0" : String(idx));
+      var p = dom("button", "t3d-pill", String(idx));
       p.type = "button";
       p.onclick = function () { stepIdx = idx; paint(); };
       strip.appendChild(p);
       return p;
     });
-    host.appendChild(strip);
-
     var info = dom("div", "t3d-readout");
     var titleEl = dom("div", "t3d-title");
     var capEl = dom("div", "t3d-cap");
@@ -820,11 +854,8 @@
     info.appendChild(titleEl);
     info.appendChild(capEl);
     info.appendChild(mathEl);
-    host.appendChild(info);
 
     var foot = dom("div", "t3d-ctrl-row");
-    var orbit = makeOrbitBar(spec, cam, function () { render3DSvg(svg3, spec, stepIdx, cam, false); });
-    box3.appendChild(orbit);
     var prev = dom("button", "btn btn-sm btn-ghost"); prev.type = "button";
     setBtnArrow(prev, "上一步", "Back", "←", "start");
     prev.onclick = function () { if (stepIdx > 0) { stepIdx--; paint(); } };
@@ -833,16 +864,29 @@
     next.onclick = function () { if (stepIdx < spec.steps.length - 1) { stepIdx++; paint(); } };
     foot.appendChild(prev);
     foot.appendChild(next);
-    host.appendChild(foot);
 
-    attachOrbit(svg3, spec, cam, function () { render3DSvg(svg3, spec, stepIdx, cam, false); });
+    rightCol.appendChild(strip);
+    rightCol.appendChild(info);
+    rightCol.appendChild(foot);
+
+    bottom.appendChild(box2);
+    bottom.appendChild(rightCol);
+    host.appendChild(bottom);
+
+    attachOrbit(svg3, cam, function () { render3DSvg(svg3, spec, stepIdx, cam, false); });
 
     function paint() {
       var st = spec.steps[stepIdx];
       render3DSvg(svg3, spec, stepIdx, cam, false);
-      render2DSvg(svg2, spec, stepIdx);
-      badge2.innerHTML = "";
-      badge2.appendChild(biSpan(st.planeBadge.zh, st.planeBadge.en));
+      badgeHero.innerHTML = ""; badgeHero.appendChild(biSpan(st.planeBadge.zh, st.planeBadge.en));
+      badge2.innerHTML = ""; badge2.appendChild(biSpan(st.planeBadge.zh, st.planeBadge.en));
+      body2.innerHTML = "";
+      if (st.plane2D && st.plane2D.mode === "roadmap") {
+        body2.appendChild(roadmapEl);
+      } else {
+        body2.appendChild(svg2);
+        render2DSvg(svg2, spec, stepIdx);
+      }
       titleEl.innerHTML = ""; titleEl.appendChild(biDiv(st.title.zh, st.title.en));
       capEl.innerHTML = ""; capEl.appendChild(biDiv(st.zh, st.en));
       mathEl.innerHTML = ""; renderTex(mathEl, st.math);
@@ -853,82 +897,103 @@
     paint();
   }
 
-  /* ── Variant B: s5a Split Layout + Swappable 2D PiP Inset ─────────────── */
+  /* ── Variant B: Full-Width Large 3D Hero + Overlay Swappable 2D PiP ─────── */
   function renderVariantB(host, spec) {
     var stepIdx = 0;
     var swapped = false;
-    var cam = { az: spec.defaultView.az, el: spec.defaultView.el };
+    var cam = { az: spec.defaultView.az, el: spec.defaultView.el, zoom: spec.defaultView.zoom };
 
-    var split = dom("div", "cg cg-split t3d-b-split");
-    var left = dom("div", "cg-stage t3d-b-stage");
-    var mainSvg = svgEl("svg", { class: "t3d-svg" });
-    var pipWrap = dom("button", "t3d-pip");
-    pipWrap.type = "button";
+    var hero = dom("div", "t3d-stage-card t3d-hero-card t3d-b-hero");
+    var lbl3 = dom("div", "t3d-stage-lbl");
+    lbl3.appendChild(biSpan("3D 立體亮面主圖（可拖動旋轉）", "3D Spotlight (drag to orbit)"));
+    var badge = dom("span", "t3d-badge");
+    lbl3.appendChild(badge);
+    hero.appendChild(lbl3);
+
+    var stageWrap = dom("div", "t3d-b-canvas-wrap");
+    var mainSvg = svgEl("svg", { class: "t3d-svg t3d-svg-hero" });
+    var pipBtn = dom("button", "t3d-pip-float");
+    pipBtn.type = "button";
     var pipLbl = dom("div", "t3d-pip-lbl");
     var pipSvg = svgEl("svg", { class: "t3d-svg" });
-    pipWrap.appendChild(pipLbl);
-    pipWrap.appendChild(pipSvg);
-    pipWrap.onclick = function () { swapped = !swapped; paintCanvases(); };
+    pipBtn.appendChild(pipLbl);
+    pipBtn.appendChild(pipSvg);
+    pipBtn.onclick = function () { swapped = !swapped; paintCanvases(); };
 
-    left.appendChild(mainSvg);
-    left.appendChild(pipWrap);
-    left.appendChild(makeOrbitBar(spec, cam, function () {
+    stageWrap.appendChild(mainSvg);
+    stageWrap.appendChild(pipBtn);
+    hero.appendChild(stageWrap);
+    hero.appendChild(makeOrbitBar(spec, cam, function () {
       if (!swapped) render3DSvg(mainSvg, spec, stepIdx, cam, false);
       else render3DSvg(pipSvg, spec, stepIdx, cam, true);
     }));
+    host.appendChild(hero);
 
-    var right = dom("div", "cg-side");
-    var badge = dom("div", "t3d-badge");
-    var prog = dom("div", "cg-prog");
+    var roadmapHost = dom("div", "t3d-b-roadmap-wrap");
+    var roadmapEl = buildRoadmap(spec, function (targetStep) { stepIdx = targetStep; paint(); });
+    roadmapHost.appendChild(roadmapEl);
+    host.appendChild(roadmapHost);
+
+    var panel = dom("div", "t3d-b-panel");
+    var topRow = dom("div", "t3d-b-toprow");
+    var counter = dom("div", "cg-count");
+    var prog = dom("div", "cg-prog t3d-b-prog");
     var progFill = dom("div", "cg-prog-fill");
     prog.appendChild(progFill);
-    var counter = dom("div", "cg-count");
+    topRow.appendChild(counter);
+    topRow.appendChild(prog);
+
     var titleEl = dom("div", "t3d-title");
     var capEl = dom("div", "cg-cap");
     var mathEl = dom("div", "t3d-math");
-    var ctrl = dom("div", "cg-ctrl");
-    var nextBtn = dom("button", "btn cg-next"); nextBtn.type = "button";
-    var subRow = dom("div", "cg-sub");
-    var backBtn = dom("button", "btn btn-ghost cg-back"); backBtn.type = "button";
+    var ctrl = dom("div", "t3d-ctrl-row");
+    var leftBtns = dom("div", "t3d-b-leftbtns");
+    var backBtn = dom("button", "btn btn-ghost"); backBtn.type = "button";
     setBtnArrow(backBtn, "上一步", "Back", "←", "start");
-    var restartBtn = dom("button", "btn btn-ghost cg-restart"); restartBtn.type = "button";
+    var restartBtn = dom("button", "btn btn-ghost"); restartBtn.type = "button";
     setBtnArrow(restartBtn, "重設", "Restart", "↻", "start");
-    subRow.appendChild(backBtn);
-    subRow.appendChild(restartBtn);
+    leftBtns.appendChild(backBtn);
+    leftBtns.appendChild(restartBtn);
+    var nextBtn = dom("button", "btn btn-primary"); nextBtn.type = "button";
+    ctrl.appendChild(leftBtns);
     ctrl.appendChild(nextBtn);
-    ctrl.appendChild(subRow);
 
-    right.appendChild(badge);
-    right.appendChild(counter);
-    right.appendChild(prog);
-    right.appendChild(titleEl);
-    right.appendChild(capEl);
-    right.appendChild(mathEl);
-    right.appendChild(ctrl);
+    panel.appendChild(topRow);
+    panel.appendChild(titleEl);
+    panel.appendChild(capEl);
+    panel.appendChild(mathEl);
+    panel.appendChild(ctrl);
+    host.appendChild(panel);
 
-    split.appendChild(left);
-    split.appendChild(right);
-    host.appendChild(split);
-
-    attachOrbit(mainSvg, spec, cam, function () {
+    attachOrbit(mainSvg, cam, function () {
       if (!swapped) render3DSvg(mainSvg, spec, stepIdx, cam, false);
     });
 
     nextBtn.onclick = function () { if (stepIdx < spec.steps.length - 1) { stepIdx++; paint(); } };
     backBtn.onclick = function () { if (stepIdx > 0) { stepIdx--; paint(); } };
-    restartBtn.onclick = function () { stepIdx = 0; paint(); };
+    restartBtn.onclick = function () { stepIdx = 0; swapped = false; paint(); };
 
     function paintCanvases() {
+      var st = spec.steps[stepIdx];
+      var isRoadmap = st.plane2D && st.plane2D.mode === "roadmap";
+      if (isRoadmap) {
+        pipBtn.style.display = "none";
+        roadmapHost.style.display = "";
+        render3DSvg(mainSvg, spec, stepIdx, cam, false);
+        return;
+      }
+      pipBtn.style.display = "";
+      roadmapHost.style.display = "none";
       if (!swapped) {
         render3DSvg(mainSvg, spec, stepIdx, cam, false);
         render2DSvg(pipSvg, spec, stepIdx);
         pipLbl.innerHTML = "";
-        pipLbl.appendChild(biSpan("抽出 2D（按大圖對調）", "2D Plane (tap to swap)"));
+        pipLbl.appendChild(biSpan("2D 真比例（點擊對調）", "2D Plane (click to swap)"));
       } else {
         render2DSvg(mainSvg, spec, stepIdx);
         render3DSvg(pipSvg, spec, stepIdx, cam, true);
         pipLbl.innerHTML = "";
-        pipLbl.appendChild(biSpan("3D 原圖（按大圖對調）", "3D View (tap to swap)"));
+        pipLbl.appendChild(biSpan("3D 原圖（點擊對調）", "3D View (click to swap)"));
       }
     }
 
@@ -950,10 +1015,10 @@
     paint();
   }
 
-  /* ── Variant C: 3-Plane Tab Navigator (Plane-first Mental Model) ──────── */
+  /* ── Variant C: 3-Plane Tab Navigator ──────────────────────────────────── */
   function renderVariantC(host, spec) {
     var stepIdx = 0;
-    var cam = { az: spec.defaultView.az, el: spec.defaultView.el };
+    var cam = { az: spec.defaultView.az, el: spec.defaultView.el, zoom: spec.defaultView.zoom };
 
     var tabs = dom("div", "t3d-c-tabs");
     var tabBtns = spec.planes.map(function (pl) {
@@ -966,17 +1031,21 @@
     });
     host.appendChild(tabs);
 
-    var body = dom("div", "t3d-c-grid");
-    var left = dom("div", "t3d-stage-card");
-    var svg3 = svgEl("svg", { class: "t3d-svg" });
+    var left = dom("div", "t3d-stage-card t3d-hero-card");
+    var svg3 = svgEl("svg", { class: "t3d-svg t3d-svg-hero" });
     left.appendChild(svg3);
     left.appendChild(makeOrbitBar(spec, cam, function () { render3DSvg(svg3, spec, stepIdx, cam, false); }));
+    host.appendChild(left);
+
+    var body = dom("div", "t3d-a-bottom");
+    var box2 = dom("div", "t3d-stage-card t3d-stage-2d");
+    var body2 = dom("div", "t3d-2d-body");
+    var svg2 = svgEl("svg", { class: "t3d-svg" });
+    var roadmapEl = buildRoadmap(spec, function (targetStep) { stepIdx = targetStep; paint(); });
+    box2.appendChild(body2);
 
     var right = dom("div", "t3d-c-right");
     var subList = dom("div", "t3d-c-subs");
-    var box2 = dom("div", "t3d-stage-card t3d-stage-2d");
-    var svg2 = svgEl("svg", { class: "t3d-svg" });
-    box2.appendChild(svg2);
     var info = dom("div", "t3d-readout");
     var capEl = dom("div", "t3d-cap");
     var mathEl = dom("div", "t3d-math");
@@ -984,13 +1053,12 @@
     info.appendChild(mathEl);
 
     right.appendChild(subList);
-    right.appendChild(box2);
     right.appendChild(info);
-    body.appendChild(left);
+    body.appendChild(box2);
     body.appendChild(right);
     host.appendChild(body);
 
-    attachOrbit(svg3, spec, cam, function () { render3DSvg(svg3, spec, stepIdx, cam, false); });
+    attachOrbit(svg3, cam, function () { render3DSvg(svg3, spec, stepIdx, cam, false); });
 
     function paint() {
       var st = spec.steps[stepIdx];
@@ -1010,7 +1078,13 @@
       });
 
       render3DSvg(svg3, spec, stepIdx, cam, false);
-      render2DSvg(svg2, spec, stepIdx);
+      body2.innerHTML = "";
+      if (st.plane2D && st.plane2D.mode === "roadmap") {
+        body2.appendChild(roadmapEl);
+      } else {
+        body2.appendChild(svg2);
+        render2DSvg(svg2, spec, stepIdx);
+      }
       capEl.innerHTML = ""; capEl.appendChild(biDiv(st.zh, st.en));
       mathEl.innerHTML = ""; renderTex(mathEl, st.math);
     }
@@ -1024,32 +1098,51 @@
     s.id = "t3d-proto-css";
     s.textContent = [
       ".t3d-svg{width:100%;height:auto;display:block;user-select:none}",
-      ".t3d-stage-card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}",
+      ".t3d-svg-hero{max-height:420px}",
+      ".t3d-stage-card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}",
+      ".t3d-hero-card{margin-bottom:12px}",
       ".t3d-stage-2d{background:var(--card)}",
-      ".t3d-stage-lbl{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}",
-      ".t3d-badge{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--primary-soft);color:var(--primary-ink);font-size:12px;font-weight:800}",
+      ".t3d-stage-lbl{font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}",
+      ".t3d-badge{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--primary-soft);color:var(--primary-ink);font-size:12px;font-weight:800}",
       ".t3d-orbit{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}",
-      ".t3d-title{font-weight:800;font-size:15px;color:var(--text);margin:8px 0 4px}",
+      ".t3d-title{font-weight:800;font-size:15px;color:var(--text);margin:4px 0 6px}",
       ".t3d-cap{font-size:14px;line-height:1.55;color:var(--text)}",
-      ".t3d-math{margin-top:8px;padding:6px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line-soft);overflow-x:auto}",
+      ".t3d-math{margin-top:8px;padding:6px 10px;border-radius:8px;background:var(--card);border:1px solid var(--line-soft);overflow-x:auto}",
+      /* Clickable Roadmap */
+      ".t3d-roadmap{display:flex;flex-direction:column;gap:8px}",
+      ".t3d-roadmap-hdr{font-size:12.5px;font-weight:800;color:var(--primary-ink);margin-bottom:2px}",
+      ".t3d-roadmap-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;transition:border-color .15s,background .15s,transform .1s}",
+      ".t3d-roadmap-btn:hover{border-color:var(--primary);background:var(--primary-soft)}",
+      ".t3d-roadmap-btn:active{transform:translateY(1px)}",
+      ".t3d-roadmap-main{min-width:0;flex:1}",
+      ".t3d-roadmap-code{font-weight:800;font-size:13.5px;margin-bottom:2px}",
+      ".t3d-tone-primary{color:var(--primary)}",
+      ".t3d-tone-primaryDark{color:var(--primary-dark)}",
+      ".t3d-tone-accent{color:var(--accent-dark)}",
+      ".t3d-roadmap-desc{font-size:12.5px;color:var(--muted)}",
+      ".t3d-roadmap-arw{font-weight:800;font-size:16px;color:var(--primary);flex-shrink:0}",
       /* Variant A */
-      ".t3d-a-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:12px}",
-      ".t3d-a-strip{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 6px}",
+      ".t3d-a-bottom{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}",
+      ".t3d-a-steps{display:flex;flex-direction:column;gap:10px}",
+      ".t3d-a-strip{display:flex;gap:6px;flex-wrap:wrap}",
       ".t3d-pill{min-width:34px;height:32px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:800;cursor:pointer;color:var(--text)}",
       ".t3d-pill.on{background:var(--primary);border-color:var(--primary);color:#fff}",
-      ".t3d-readout{padding:10px 12px;border-radius:12px;background:var(--primary-soft);border:1px solid var(--primary-line)}",
-      ".t3d-ctrl-row{display:flex;justify-content:space-between;gap:10px;margin-top:10px}",
+      ".t3d-readout{padding:12px;border-radius:12px;background:var(--primary-soft);border:1px solid var(--primary-line)}",
+      ".t3d-ctrl-row{display:flex;justify-content:space-between;gap:10px;margin-top:4px;align-items:center}",
       /* Variant B */
-      ".t3d-b-split{align-items:stretch}",
-      ".t3d-b-stage{position:relative;display:flex;flex-direction:column;justify-content:space-between}",
-      ".t3d-pip{position:relative;align-self:flex-end;width:54%;max-width:240px;margin-top:8px;padding:6px;border-radius:10px;border:1.5px solid var(--primary-line);background:var(--card);cursor:pointer;text-align:left;box-shadow:0 4px 14px rgba(34,31,28,.08)}",
-      ".t3d-pip:hover{border-color:var(--primary)}",
+      ".t3d-b-canvas-wrap{position:relative}",
+      ".t3d-pip-float{position:absolute;right:10px;bottom:10px;width:230px;padding:7px;border-radius:11px;border:1.5px solid var(--primary-line);background:rgba(255,255,255,.95);cursor:pointer;text-align:left;box-shadow:0 6px 18px rgba(34,31,28,.14)}",
+      ".t3d-pip-float:hover{border-color:var(--primary)}",
       ".t3d-pip-lbl{font-size:11px;font-weight:800;color:var(--primary-ink);margin-bottom:2px}",
+      ".t3d-b-roadmap-wrap{margin-bottom:12px}",
+      ".t3d-b-panel{padding:14px;border-radius:12px;background:var(--primary-soft);border:1px solid var(--primary-line);display:flex;flex-direction:column;gap:8px}",
+      ".t3d-b-toprow{display:flex;align-items:center;gap:12px}",
+      ".t3d-b-prog{flex:1;margin:0}",
+      ".t3d-b-leftbtns{display:flex;gap:8px}",
       /* Variant C */
       ".t3d-c-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}",
       ".t3d-c-tab{padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:13px;cursor:pointer;color:var(--text)}",
       ".t3d-c-tab.on{background:var(--primary);border-color:var(--primary);color:#fff}",
-      ".t3d-c-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;align-items:start}",
       ".t3d-c-right{display:flex;flex-direction:column;gap:8px}",
       ".t3d-c-subs{display:flex;flex-direction:column;gap:5px}",
       ".t3d-c-sub{text-align:left;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:12.5px;font-weight:700;cursor:pointer;color:var(--text)}",
@@ -1059,7 +1152,7 @@
       ".t3d-proto-bar button{border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:999px;width:28px;height:28px;cursor:pointer;font-weight:800}",
       ".t3d-proto-bar button:hover{background:rgba(255,255,255,.15)}",
       ".t3d-proto-tag{background:var(--accent);color:#fff;padding:2px 7px;border-radius:999px;font-size:10.5px;letter-spacing:.05em}",
-      "@media(max-width:720px){.t3d-a-grid,.t3d-c-grid{grid-template-columns:1fr}.t3d-pip{width:75%}}"
+      "@media(max-width:720px){.t3d-a-bottom{grid-template-columns:1fr}.t3d-pip-float{position:relative;right:auto;bottom:auto;width:100%;margin-top:8px}}"
     ].join("\n");
     document.head.appendChild(s);
   }
