@@ -503,11 +503,76 @@ ok(pr.$$(".sol-card .steps .step").length === 3 && enterEv.defaultPrevented,
   "按 Enter 鍵可累積揭曉第 3 步並 preventDefault");
 pr.dom.window.close();
 
-// 驗證含 step.figure 的題目（Q18 第 7 步有 q18b-cross）在累積模式能渲染步驟附圖
-const prFig = bootCss("quiz.html", "?c=school-b-p1&p=18", JSON.stringify({ hints: { "sb-p1-q18": 7 } }), "hide");
-ok(prFig.$$(".sol-card .steps .step").length === 7 && !!prFig.$(".sol-card .steps .step .fig svg"),
-  "累積揭曉含 figure 的步驟時，步驟內嵌圖表正常渲染");
+// 驗證含 step.figure 的題目（Q18 q18b-cross 與 Q19 graph-q19）在累積模式能渲染步驟附圖
+const q18FigIdx = findQ("Q18").solution.steps.findIndex((st) => st.figure === "q18b-cross") + 1;
+ok(q18FigIdx > 0, "Q18 步驟包含內嵌圖表 q18b-cross");
+const prFig = bootCss("quiz.html", "?c=school-b-p1&p=18", JSON.stringify({ hints: { "sb-p1-q18": q18FigIdx } }), "hide");
+ok(prFig.$$(".sol-card .steps .step").length === q18FigIdx && !!prFig.$(".sol-card .steps .step .fig svg"),
+  "Q18 累積揭曉含 q18b-cross 的步驟時，步驟內嵌圖表正常渲染");
 prFig.dom.window.close();
+
+const q19FigIdx = findQ("Q19").solution.steps.findIndex((st) => st.figure === "graph-q19") + 1;
+ok(q19FigIdx > 0, "Q19 步驟包含內嵌圖表 graph-q19");
+const prFig19 = bootCss("quiz.html", "?c=school-b-p1&p=19", JSON.stringify({ hints: { "sb-p1-q19": q19FigIdx } }), "hide");
+ok(prFig19.$$(".sol-card .steps .step").length === q19FigIdx && !!prFig19.$(".sol-card .steps .step .fig svg"),
+  "Q19 累積揭曉含 graph-q19 的步驟時，步驟內嵌圖表正常渲染");
+prFig19.dom.window.close();
+
+/* ── 8. 乙部（Q15–Q19）HKDSE Compulsory 升級與拆句驗證 ────────────────────── */
+section("乙部（Q15–Q19）HKDSE Compulsory 與拆句升級");
+for (const [pNum, code] of [[15, "Q15"], [16, "Q16"], [17, "Q17"], [18, "Q18"], [19, "Q19"]]) {
+  const q = findQ(code);
+  ok(Array.isArray(q.keywords) && q.keywords.length >= 1, code + " 有 keywords");
+  ok(Array.isArray(q.parse) && q.parse.length >= 2, code + " 有拆句 parse");
+  ok(q.solution && Array.isArray(q.solution.traps) && q.solution.traps.length >= 2,
+    code + " 有至少 2 條常見錯誤 traps");
+  const pg = bootCss("quiz.html", "?c=school-b-p1&p=" + pNum, null, "show", "both");
+  ok(pg.$$(".q-card .kw .k").length >= 1, code + " DOM 渲染 keywords chips");
+  const pb = pg.$(".parse-card .parse-box");
+  ok(!!pb && !pb.open && pg.$$(".parse-card .parse-row").length === (q.parse || []).length,
+    code + " DOM 渲染預設收起的拆句卡（parse-box）");
+  ok(pg.$$(".sol-extra .traps .trap").length >= 2, code + " DOM 渲染 ≥ 2 條 traps");
+  pg.dom.window.close();
+}
+
+// Q18: 無過早 3 s.f. 代入、主要步驟用 Cosine Rule、Apollonius 放進 alt、保留 q18b-cross
+const q18 = findQ("Q18");
+const q18LaterSteps = q18.solution.steps.filter((st) => {
+  const t = ((st.title && st.title.en) || "") + " " + (st.part || "");
+  return /\(a\)\(ii\)|\(b\)/.test(t);
+});
+const q18LaterText = q18LaterSteps.map((st) => [st.math, st.zh, st.en].join(" ")).join("\n");
+ok(q18LaterSteps.length >= 4 && !/\b(?:78\.0|53\.6|53\.58)\b/.test(q18LaterText),
+  "Q18(a)(ii) 與 (b) 主要步驟不使用過早捨入的 78.0 / 53.6 或錯誤數值 53.58");
+ok(/cosine rule|餘弦定理/i.test(q18LaterText) && /PQM/.test(q18LaterText) && !/Apollonius|中線公式/i.test(q18LaterText),
+  "Q18(b) 主要步驟使用 △PQM 餘弦定理，且不含 Apollonius 中線定理");
+ok(Array.isArray(q18.solution.alt) && q18.solution.alt.length >= 1 &&
+  q18.solution.alt.some((a) => /Apollonius|中線/i.test([a.name && a.name.zh, a.name && a.name.en, a.zh, a.en].join(" "))),
+  "Q18 有摺疊 Alternative Approach 收錄 Apollonius 中線定理");
+const pg18 = bootCss("quiz.html", "?c=school-b-p1&p=18", null, "show", "both");
+const alt18 = pg18.$(".sol-extra .alt-box");
+ok(!!alt18 && !alt18.open, "Q18 全展開模式 .alt-box 預設摺疊");
+ok(!!pg18.$(".sol-card .steps .step .fig svg"), "Q18 全展開模式步驟內嵌圖 q18b-cross 正常渲染");
+pg18.dom.window.close();
+
+// Q19: (b) 圖像變換、(d)(ii) HKDSE 幾何、加權平均內心放進 alt、保留 graph-q19
+const q19 = findQ("Q19");
+const q19bSteps = q19.solution.steps.filter((st) => /\(b\)/.test(((st.title && st.title.en) || "") + " " + (st.part || "")));
+const q19bText = q19bSteps.map((st) => [st.math, st.zh, st.en].join(" ")).join("\n");
+ok(q19bSteps.length === 1 && /reflect|compress|transform|反射|壓縮|變換/i.test(q19bText) && !/9x\^2\s*-\s*12k\^2x/.test(q19bText),
+  "Q19(b) 使用 1 步圖像變換法，不展開二次式重算頂點");
+const q19d2Steps = q19.solution.steps.filter((st) => /\(d\)\(ii\)/.test(((st.title && st.title.en) || "") + " " + (st.part || "")));
+const q19d2Text = q19d2Steps.map((st) => [st.math, st.zh, st.en].join(" ")).join("\n");
+ok(q19d2Steps.length >= 3 && !/8O\s*\+\s*4Q|加權平均|weighted/i.test(q19d2Text),
+  "Q19(d)(ii) 主要步驟使用 HKDSE 必修幾何方法，不含加權平均內心公式");
+ok(Array.isArray(q19.solution.alt) && q19.solution.alt.length >= 1 &&
+  q19.solution.alt.some((a) => /8O|加權平均|weighted/i.test([a.name && a.name.zh, a.name && a.name.en, a.zh, a.en].join(" "))),
+  "Q19 有摺疊 Alternative Approach 收錄加權平均內心公式");
+const pg19 = bootCss("quiz.html", "?c=school-b-p1&p=19", null, "show", "both");
+const alt19 = pg19.$(".sol-extra .alt-box");
+ok(!!alt19 && !alt19.open, "Q19 全展開模式 .alt-box 預設摺疊");
+ok(!!pg19.$(".sol-card .steps .step .fig svg"), "Q19 全展開模式步驟內嵌圖 graph-q19 正常渲染");
+pg19.dom.window.close();
 
 // 驗證 [data-peek]（偷睇答案）、hintsDone 與 [data-all-steps]（顯示全部題解）
 const pk = bootCss("quiz.html", "?c=school-b-p1&p=8", null, "hide");
