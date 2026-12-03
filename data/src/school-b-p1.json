@@ -2444,7 +2444,8 @@
                 "marking": "(1A)",
                 "highlight": [
                   "16.7^\\circ"
-                ]
+                ],
+                "figure": "q18b-cross"
               }
             ],
             "traps": [
@@ -2464,10 +2465,7 @@
             "tip": {
               "zh": "3D 三角題分兩步：先在「平面三角形」用餘弦/正弦定理求邊角，再用「離地高度」與長度求與地面的夾角。",
               "en": "For 3D trigonometry, work in the plane triangle first (cosine/sine rule), then use the height above the ground and a length to find the angle to the ground."
-            },
-            "figures": [
-              "q18b-cross"
-            ]
+            }
           },
           "figures": [
             "q18-triangle"
@@ -2629,7 +2627,8 @@
                 "math": "O=(0,0),\\ Q=(6,2\\sqrt3),\\ R=(2,-2\\sqrt3);\\quad OQ=4\\sqrt3,\\ OR=4,\\ QR=8",
                 "zh": "代 $k=\\\\sqrt3$：$Q=(6, 2\\\\sqrt3)$、$R=(2, -2\\\\sqrt3)$。邊長 $OQ=4\\\\sqrt3$、$OR=4$、$QR=8$，且 $8^2 = (4\\\\sqrt3)^2 + 4^2$，故 $\\\\triangle QRO$ 在 $O$ 處是直角。",
                 "en": "With k = √3: Q = (6, 2√3), R = (2, -2√3). The sides are OQ = 4√3, OR = 4, QR = 8, and 8² = (4√3)² + 4², so △QRO is right-angled at O.",
-                "marking": "(1M)"
+                "marking": "(1M)",
+                "figure": "graph-q19"
               },
               {
                 "title": {
@@ -2672,10 +2671,7 @@
             "tip": {
               "zh": "二次函數頂點用配方；$y=-f(3x)$ 是「$x$ 乘 3 再取負」，頂點 $x$ 坐標除以 3、$y$ 取負；直角三角形內切圓半徑 $r=\\frac{a+b-c}{2}$。",
               "en": "Find a quadratic's vertex by completing the square; y = -f(3x) divides the vertex x by 3 and negates y; a right triangle's inradius is r = (a+b-c)/2."
-            },
-            "figures": [
-              "graph-q19"
-            ]
+            }
           }
         }
       ]
