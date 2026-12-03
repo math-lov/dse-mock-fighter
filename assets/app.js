@@ -2622,8 +2622,21 @@
     var shown = solHidden() ? Math.min(store.hints[q.id] || 0, total) : total;
     /* 顯示下一步：佔位卡、提示按鈕與 Enter 鍵共用同一個動作（重畫一次） */
     function revealNext() {
-      if (!solHidden() || shown >= total) return;
+      if (!solHidden() || shown >= total) { stopAuto(); return; }
       store.hints[q.id] = shown + 1;
+      saveStore();
+      if (refresh) refresh();
+    }
+    function revealPrev() {
+      stopAuto();
+      if (!solHidden() || shown <= 0) return;
+      store.hints[q.id] = shown - 1;
+      saveStore();
+      if (refresh) refresh();
+    }
+    function restartSteps() {
+      stopAuto();
+      store.hints[q.id] = 0;
       saveStore();
       if (refresh) refresh();
     }
@@ -2763,6 +2776,37 @@
       gateHead.appendChild(gs);
       gate.appendChild(gateHead);
 
+      /* 進度條 */
+      var prog = el("div");
+      prog.style.cssText = "height:6px;background:#e9e5f3;border-radius:3px;margin:10px 0 4px;overflow:hidden;";
+      var pfill = el("div");
+      pfill.style.cssText = "height:100%;background:#4f46e5;border-radius:3px;transition:width .3s;width:" + (total ? Math.round(shown / total * 100) : 0) + "%;";
+      prog.appendChild(pfill);
+      gate.appendChild(prog);
+
+      /* 播放控制：自動播放／上一步／重播 */
+      var pc = el("div", "hint-row");
+      var apb = el("button", "btn btn-sm btn-ghost");
+      function labelAuto() { setPair(apb, AUTO_PLAYING ? { zh: "⏸ 暫停", en: "⏸ Pause" } : { zh: "▶ 自動播放", en: "▶ Auto play" }); }
+      labelAuto();
+      apb.onclick = function () {
+        if (AUTO_PLAYING) { stopAuto(); labelAuto(); return; }
+        AUTO_PLAYING = true;
+        revealNext();
+      };
+      pc.appendChild(apb);
+      var bkb = el("button", "btn btn-sm btn-ghost");
+      bkb.appendChild(pairSpan({ zh: "← 上一步", en: "← Back" }));
+      bkb.disabled = shown <= 0;
+      bkb.onclick = revealPrev;
+      pc.appendChild(bkb);
+      var rtb = el("button", "btn btn-sm btn-ghost");
+      rtb.appendChild(pairSpan({ zh: "↻ 重播", en: "↻ Restart" }));
+      rtb.disabled = shown <= 0;
+      rtb.onclick = restartSteps;
+      pc.appendChild(rtb);
+      gate.appendChild(pc);
+
       var hr = el("div", "hint-row");
       if (shown < total) {
         var hb = el("button", "btn btn-sm btn-primary");
@@ -2801,6 +2845,13 @@
       hr.appendChild(ab);
       gate.appendChild(hr);
       card.appendChild(gate);
+      /* 自動播放：清舊計時，再排定下一步 */
+      if (AUTO_TIMER) { clearTimeout(AUTO_TIMER); AUTO_TIMER = null; }
+      if (AUTO_PLAYING && shown < total) {
+        AUTO_TIMER = setTimeout(function () { revealNext(); }, 2200);
+      } else if (AUTO_PLAYING) {
+        stopAuto(); labelAuto();
+      }
     }
     /* 鍵盤 Enter 用：還有未顯示的步驟時才生效 */
     STEP_REVEAL = (solHidden() && shown < total) ? revealNext : null;
@@ -3010,6 +3061,9 @@
   var META = null;                                   // 目前這份測驗的 meta
   var refreshCurrent = null;                         // 重畫目前這一題（提示／顯示題解用）
   var NO_SCROLL = false;                              // in-place 刷新（提示／切換題解）時不捲頂
+  var AUTO_PLAYING = false;                           // 逐步提示自動播放
+  var AUTO_TIMER = null;                              // 自動播放計時器
+  function stopAuto() { AUTO_PLAYING = false; if (AUTO_TIMER) { clearTimeout(AUTO_TIMER); AUTO_TIMER = null; } }
   var STICKY_SUBMIT = null;                          // 手機固定列要同步的原始提交按鈕
   var STICKY_BTN = null;                             // 手機固定列的提交按鈕
   var STICKY_MO = null;                              // 同步 disabled 狀態的 observer
