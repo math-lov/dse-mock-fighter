@@ -34,6 +34,7 @@ const autoRenderJs = read("vendor/katex/auto-render.min.js");
 const appJs = read("assets/app.js");
 const circleJs = read("assets/circle.js");
 const inequalitiesJs = read("assets/inequalities.js");
+const trig3dJs = read("assets/trig3d.js");
 const indexJs = read("data/index.js");
 const figuresJs = read("data/figures.js");
 const cssText = read("assets/style.css");
@@ -126,6 +127,7 @@ function boot(page, search, storage, solPreference, langPreference) {
 
   vm.runInContext(circleJs, ctx, { filename: "circle.js" });
   vm.runInContext(inequalitiesJs, ctx, { filename: "inequalities.js" });
+  vm.runInContext(trig3dJs, ctx, { filename: "trig3d.js" });
   vm.runInContext(appJs, ctx, { filename: "app.js" });
   if (typeof ctx.window.__S5A_START === "function") ctx.window.__S5A_START();
   const doc = dom.window.document;
@@ -184,8 +186,8 @@ ok(!/課本練習|第 17 章|測驗檢討|Classwork/.test(indexHtmlSrc),
 const quizHtmlSrc = read("quiz.html");
 ok(!quizHtmlSrc.includes("demos.js") && !quizHtmlSrc.includes("parts.js"),
   "quiz.html 不再載入 demos.js 與 parts.js");
-ok(quizHtmlSrc.includes("circle.js") && quizHtmlSrc.includes("inequalities.js"),
-  "quiz.html 仍載入 circle.js 與 inequalities.js");
+ok(quizHtmlSrc.includes("circle.js") && quizHtmlSrc.includes("inequalities.js") && quizHtmlSrc.includes("trig3d.js"),
+  "quiz.html 仍載入 circle.js、inequalities.js 與 trig3d.js");
 ok(!/^(<<<<<<<|=======|>>>>>>>)/m.test(indexHtmlSrc) &&
   !/^(<<<<<<<|=======|>>>>>>>)/m.test(quizHtmlSrc),
   "index.html 與 quiz.html 無 git 合併衝突標記");
@@ -732,6 +734,67 @@ const alt18 = pg18.$(".sol-extra .alt-box");
 ok(!!alt18 && !alt18.open, "Q18 全展開模式 .alt-box 預設摺疊");
 ok(!!pg18.$(".sol-card .steps .step .fig svg"), "Q18 全展開模式步驟內嵌圖 q18b-cross 正常渲染");
 pg18.dom.window.close();
+
+/* ── 11b. Q18 3D 平面拆解互動圖解（trig3dAnim） ───────────────────────── */
+section("Q18 3D 平面拆解互動圖解（trig3dAnim）");
+for (const langMode of ["both", "zh", "en"]) {
+  const t3Pg = bootCss("quiz.html", "?c=school-b-p1&p=18", null, "hide", langMode);
+  const split = t3Pg.$(".anim-card .t3d-split");
+  ok(!!split, "Q18（" + langMode + "）掛載 .anim-card .t3d-split 3D 平面拆解卡");
+  ok(!!t3Pg.$(".t3d-panel-3d svg.t3d-svg-3d") && !!t3Pg.$(".t3d-panel-2d"),
+    "Q18（" + langMode + "）左右並列渲染 3D 主圖與 2D 拆解面板");
+  const roadBtns = t3Pg.$$(".t3d-roadmap-btn");
+  ok(roadBtns.length === 3, "Q18（" + langMode + "）Step 0 顯示 3 個可點擊平面路線按鈕");
+
+  // 點擊第 1 塊平面卡跳至 Step 1（渲染 2D 抽出三角形 SVG）
+  roadBtns[0].click();
+  ok(t3Pg.$(".t3d-counter").textContent === "Step 1 / 7" && !!t3Pg.$(".t3d-2d-slot svg.t3d-svg-2d"),
+    "Q18（" + langMode + "）點擊路線 1 跳至 Step 1 並渲染 2D 抽出三角形");
+
+  // 回到 Step 0 再點擊第 2 塊平面卡跳至 Step 5（渲染兩塊並列 2D 垂直三角形）
+  t3Pg.$('[data-t3d-step="0"]').click();
+  t3Pg.$$(".t3d-roadmap-btn")[1].click();
+  ok(t3Pg.$(".t3d-counter").textContent === "Step 5 / 7" &&
+    t3Pg.$$(".t3d-2d-slot svg.t3d-svg-2d polygon").length >= 2,
+    "Q18（" + langMode + "）點擊路線 2 跳至 Step 5 並渲染並列鉛垂三角形");
+
+  // 回到 Step 0 再點擊第 3 塊平面卡跳至 Step 7（顯示 16.7°）
+  t3Pg.$('[data-t3d-step="0"]').click();
+  t3Pg.$$(".t3d-roadmap-btn")[2].click();
+  ok(t3Pg.$(".t3d-counter").textContent === "Step 7 / 7" &&
+    /16\.7/.test(t3Pg.$(".t3d-svg-3d").textContent) &&
+    /16\.7/.test(t3Pg.$(".t3d-2d-slot svg.t3d-svg-2d").textContent),
+    "Q18（" + langMode + "）點擊路線 3 跳至 Step 7 並於 3D/2D 標註 θ ≈ 16.7°");
+
+  // 重設、逐步推進 0..7、上一步、旋轉與縮放控制、檢查無 KaTeX 錯誤與雙重箭頭
+  t3Pg.$("[data-t3d-restart]").click();
+  ok(t3Pg.$(".t3d-counter").textContent === "Step 0 / 7", "Q18（" + langMode + "）Restart 回到 Step 0");
+  for (let s = 1; s <= 7; s++) {
+    t3Pg.$("[data-t3d-next]").click();
+    ok(t3Pg.$(".t3d-counter").textContent === "Step " + s + " / 7",
+      "Q18（" + langMode + "）Next step 推進至 Step " + s);
+  }
+  ok(t3Pg.$("[data-t3d-next]").disabled, "Q18（" + langMode + "）最後一步時 Next 按鈕停用");
+  t3Pg.$("[data-t3d-back]").click();
+  ok(t3Pg.$(".t3d-counter").textContent === "Step 6 / 7", "Q18（" + langMode + "）Back 退回 Step 6");
+
+  const beforeRot = t3Pg.$(".t3d-svg-3d").innerHTML;
+  t3Pg.$('[data-t3d-rot="left"]').click();
+  ok(t3Pg.$(".t3d-svg-3d").innerHTML !== beforeRot, "Q18（" + langMode + "）旋轉按鈕即時重繪 3D 投影");
+  t3Pg.$('[data-t3d-rot="right"]').click();
+  t3Pg.$('[data-t3d-zoom="in"]').click();
+  t3Pg.$('[data-t3d-zoom="out"]').click();
+  t3Pg.$("[data-t3d-reset-view]").click();
+  ok(t3Pg.$(".t3d-svg-3d").innerHTML === beforeRot, "Q18（" + langMode + "）重設視角恢復預設投影");
+
+  ok(t3Pg.$$(".katex-error").length === 0, "Q18（" + langMode + "）3D 拆解器零 KaTeX 錯誤");
+  t3Pg.$$(".t3d-split button").forEach((b) => {
+    const txt = b.textContent || "";
+    ok(!/→.*→|←.*←|↻.*↻|⟲.*⟲|⟳.*⟳/.test(txt),
+      "Q18（" + langMode + "）3D 按鈕無重複符號：" + txt);
+  });
+  t3Pg.dom.window.close();
+}
 
 // Q19: (b) 圖像變換、(d)(ii) HKDSE 幾何、加權平均內心放進 alt、保留 graph-q19
 const q19 = findQ("Q19");

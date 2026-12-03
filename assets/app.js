@@ -2896,6 +2896,16 @@
       });
       window.S5A_INEQUALITIES.mount(iqHolder, q.inequalityAnim, { stepParts: stepParts });
     }
+    if (q.trig3dAnim && window.DMF_TRIG3D) {
+      var t3Card = el("div", "card anim-card");
+      var t3Head = el("div", "section-title");
+      t3Head.appendChild(pairSpan({ zh: "逐步圖解（3D 平面拆解）", en: "Figure, step by step (3D Plane Spotlight)" }));
+      t3Card.appendChild(t3Head);
+      var t3Holder = el("div", "anim-host");
+      t3Card.appendChild(t3Holder);
+      body.appendChild(t3Card);
+      window.DMF_TRIG3D.mount(t3Holder, q.trig3dAnim);
+    }
     var ac = answerInputCard(q);
     if (ac) body.appendChild(ac);
     var pc = parseCard(q);

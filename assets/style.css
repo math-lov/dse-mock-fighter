@@ -2118,3 +2118,108 @@ body[data-lang="zh"] .iq-svg .iq-bi-sep { display: none; }
 .inequality-question .q-parts li > .bi > div,
 .inequality-question .q-stem > div { max-width: 100%; overflow-x: auto; padding-block: 3px; }
 .inequality-question .q-parts li > .mk .l-en { margin-left: 6px; }
+
+/* 3D 立體三角學平面拆解引擎（assets/trig3d.js，全數使用 :root token） */
+.anim-card:has(.t3d-split) {
+  width: min(1040px, calc(100vw - 32px));
+  margin-left: 50%;
+  translate: -50% 0;
+}
+.t3d-split { display: flex; flex-direction: column; gap: var(--sp-3); }
+.t3d-visuals { display: grid; grid-template-columns: 1fr; gap: var(--sp-3); align-items: stretch; }
+@media (min-width: 800px) {
+  .t3d-visuals { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+}
+.t3d-panel {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+.t3d-panel-2d { background: var(--card); }
+.t3d-panel-head {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: var(--sp-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+.t3d-svg { width: 100%; height: auto; display: block; user-select: none; }
+.t3d-2d-slot { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.t3d-orbit { display: flex; gap: 6px; flex-wrap: wrap; margin-top: var(--sp-2); align-items: center; }
+.t3d-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+  font-size: 12px;
+  font-weight: 800;
+}
+.t3d-roadmap { display: flex; flex-direction: column; gap: var(--sp-2); }
+.t3d-roadmap-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.t3d-roadmap-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+.t3d-roadmap-main { min-width: 0; flex: 1; }
+.t3d-roadmap-title { font-size: 14px; font-weight: 800; color: var(--primary-dark); margin-bottom: 2px; }
+.t3d-roadmap-num { color: var(--accent-dark); }
+.t3d-roadmap-sub { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+.t3d-roadmap-arw { font-size: 16px; font-weight: 800; color: var(--primary); flex: none; }
+.t3d-panel-read {
+  padding: var(--sp-4);
+  border: 1px solid var(--primary-line);
+  border-radius: var(--radius-sm);
+  background: var(--primary-soft);
+}
+.t3d-meta { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; margin-bottom: var(--sp-2); }
+.t3d-counter { font-size: 12.5px; font-weight: 800; color: var(--primary-ink); }
+.t3d-prog { flex: 1; min-width: 80px; height: 6px; background: var(--card); border-radius: 999px; overflow: hidden; }
+.t3d-prog-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width .25s ease; }
+.t3d-strip { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: var(--sp-2); }
+.t3d-pill {
+  min-width: 32px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--text);
+}
+.t3d-pill.on { background: var(--primary); border-color: var(--primary); color: var(--card); }
+.t3d-title { font-weight: 800; font-size: 15.5px; color: var(--text); margin: 4px 0; }
+.t3d-cap { font-size: 14.5px; line-height: 1.6; color: var(--text); }
+.t3d-math {
+  margin-top: var(--sp-2);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--card);
+  border: 1px solid var(--line-soft);
+  overflow-x: auto;
+}
+.t3d-ctrl { display: flex; gap: var(--sp-2); flex-wrap: wrap; align-items: center; margin-top: var(--sp-3); }
+.t3d-ctrl .t3d-next { margin-left: auto; min-width: 130px; }
+@media (prefers-reduced-motion: reduce) {
+  .t3d-prog-fill, .t3d-roadmap-btn { transition: none !important; }
+}

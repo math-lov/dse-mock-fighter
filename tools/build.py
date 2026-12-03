@@ -291,6 +291,118 @@ def check_inequality(spec, tag):
         view_check(step.get("view", {}))
 
 
+def check_trig3d(spec, tag: str) -> None:
+    """S23: data-driven 3D trigonometry plane-spotlight figure spec."""
+    if not isinstance(spec, dict):
+        err("S23 %s: trig3dAnim must be an object" % tag)
+        return
+    pts = spec.get("points")
+    if not isinstance(pts, dict) or not pts:
+        err("S23 %s: trig3dAnim.points must be a nonempty object" % tag)
+        return
+    for pid, coords in pts.items():
+        if (not isinstance(coords, list) or len(coords) != 3
+                or not all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in coords)):
+            err("S23 %s: point %s must be [x, y, z] numeric coordinates" % (tag, pid))
+    if not isinstance(spec.get("labels"), dict):
+        err("S23 %s: trig3dAnim.labels must be an object" % tag)
+    if spec.get("ground") is not None:
+        gr = spec["ground"]
+        if not isinstance(gr, list) or len(gr) < 3 or any(
+                not isinstance(p, list) or len(p) != 3
+                or not all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in p)
+                for p in gr):
+            err("S23 %s: trig3dAnim.ground must be >= 3 [x, y, z] coordinates" % tag)
+    for i, e in enumerate(spec.get("baseEdges") or []):
+        if not isinstance(e, dict) or e.get("a") not in pts or e.get("b") not in pts:
+            err("S23 %s: baseEdges[%d] references unknown point" % (tag, i))
+
+    steps = spec.get("steps")
+    if not isinstance(steps, list) or not steps:
+        err("S23 %s: trig3dAnim.steps must be a nonempty list" % tag)
+        return
+
+    def check_edge_list(items, label):
+        for idx, e in enumerate(items or []):
+            if not isinstance(e, dict) or e.get("a") not in pts or e.get("b") not in pts:
+                err("S23 %s %s[%d]: edge references unknown point" % (tag, label, idx))
+
+    def check_triple_list(items, label):
+        for idx, item in enumerate(items or []):
+            if (not isinstance(item, dict) or item.get("v") not in pts
+                    or item.get("a") not in pts or item.get("b") not in pts):
+                err("S23 %s %s[%d]: angle/rightAngle references unknown point" % (tag, label, idx))
+
+    def check_tri_cfg(cfg, label):
+        if not isinstance(cfg, dict):
+            err("S23 %s %s: expected object" % (tag, label))
+            return
+        verts = cfg.get("verts") or []
+        if len(verts) < 3 or any(v not in pts for v in verts):
+            err("S23 %s %s: verts must list >= 3 valid points" % (tag, label))
+        for k in cfg.get("showVerts") or []:
+            if k not in pts:
+                err("S23 %s %s: showVerts references unknown point %s" % (tag, label, k))
+        check_edge_list(cfg.get("knownEdges"), label + ".knownEdges")
+        check_edge_list(cfg.get("targetEdges"), label + ".targetEdges")
+        check_edge_list(cfg.get("extraLines"), label + ".extraLines")
+        check_triple_list(cfg.get("arcs"), label + ".arcs")
+        check_triple_list(cfg.get("rightAngles"), label + ".rightAngles")
+
+    for i, item in enumerate(spec.get("roadmap") or []):
+        if not isinstance(item, dict):
+            err("S23 %s roadmap[%d]: must be an object" % (tag, i))
+            continue
+        st_idx = item.get("step")
+        if not isinstance(st_idx, int) or isinstance(st_idx, bool) or not 0 <= st_idx < len(steps):
+            err("S23 %s roadmap[%d]: step index out of range" % (tag, i))
+        check_text("%s trig3d roadmap[%d].name" % (tag, i), item.get("name", ""))
+        check_text("%s trig3d roadmap[%d].zh" % (tag, i), item.get("zh", ""), min_len=4, need_zh=True)
+        check_text("%s trig3d roadmap[%d].en" % (tag, i), item.get("en", ""))
+
+    for i, st in enumerate(steps):
+        s_tag = "%s trig3d step %d" % (tag, i)
+        if not isinstance(st, dict):
+            err("S23 %s: must be an object" % s_tag)
+            continue
+        for field in ("title", "planeBadge"):
+            obj = st.get(field) or {}
+            check_text("%s.%s.zh" % (s_tag, field), obj.get("zh", ""))
+            check_text("%s.%s.en" % (s_tag, field), obj.get("en", ""))
+        check_text("%s.zh" % s_tag, st.get("zh", ""), min_len=8, need_zh=True)
+        check_text("%s.en" % s_tag, st.get("en", ""))
+        math = st.get("math")
+        if math is not None:
+            if not isinstance(math, str) or "$" in math or CJK_RE.search(math):
+                err("S23 %s.math: must be pure LaTeX without $ or Chinese" % s_tag)
+            if re.search(r"\brad\b|\\frac\{\\pi\}", math):
+                err("S7 %s.math: angles must use degrees" % s_tag)
+        for ti, tri in enumerate(st.get("activeTris") or []):
+            if not isinstance(tri, list) or len(tri) < 3 or any(p not in pts for p in tri):
+                err("S23 %s.activeTris[%d]: invalid triangle points" % (s_tag, ti))
+        for p in st.get("visiblePts") or []:
+            if p not in pts:
+                err("S23 %s.visiblePts: unknown point %s" % (s_tag, p))
+        check_edge_list(st.get("knownEdges"), "step %d knownEdges" % i)
+        check_edge_list(st.get("targetEdges"), "step %d targetEdges" % i)
+        check_edge_list(st.get("dashedEdges"), "step %d dashedEdges" % i)
+        check_edge_list(st.get("ticks"), "step %d ticks" % i)
+        check_triple_list(st.get("arcs"), "step %d arcs" % i)
+        check_triple_list(st.get("rightAngles"), "step %d rightAngles" % i)
+        p2 = st.get("plane2D") or {}
+        mode = p2.get("mode")
+        if mode not in ("roadmap", "tri", "pair"):
+            err("S23 %s.plane2D.mode: must be roadmap, tri, or pair" % s_tag)
+        elif mode == "tri":
+            check_tri_cfg(p2, "step %d plane2D" % i)
+        elif mode == "pair":
+            tris = p2.get("tris") or []
+            if len(tris) < 2:
+                err("S23 %s.plane2D.tris: pair mode requires >= 2 triangles" % s_tag)
+            for ti, tcfg in enumerate(tris):
+                check_tri_cfg(tcfg, "step %d plane2D.tris[%d]" % (i, ti))
+
+
 def check_question(q: dict, where: str, fig_ids: set, need_input: bool = False) -> None:
     qid = q.get("id") or "?"
     tag = "%s / %s" % (where, qid)
@@ -332,6 +444,9 @@ def check_question(q: dict, where: str, fig_ids: set, need_input: bool = False) 
 
     if q.get("inequalityAnim") is not None:
         check_inequality(q["inequalityAnim"], tag)
+
+    if q.get("trig3dAnim") is not None:
+        check_trig3d(q["trig3dAnim"], tag)
 
     sol = q.get("solution") or {}
     steps = sol.get("steps") or []

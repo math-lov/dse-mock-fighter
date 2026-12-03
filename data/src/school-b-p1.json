@@ -3945,7 +3945,1020 @@
               },
               "step": 7
             }
-          ]
+          ],
+          "trig3dAnim": {
+            "defaultView": {
+              "az": -58,
+              "el": 22,
+              "zoom": 1.05
+            },
+            "points": {
+              "Q": [
+                0,
+                0,
+                0
+              ],
+              "P": [
+                -26,
+                0,
+                0
+              ],
+              "R": [
+                -51.6219,
+                66.99,
+                30.7818
+              ],
+              "Rp": [
+                -51.6219,
+                66.99,
+                0
+              ],
+              "M": [
+                -38.81095,
+                33.495,
+                15.3909
+              ],
+              "Mp": [
+                -38.81095,
+                33.495,
+                0
+              ]
+            },
+            "labels": {
+              "Q": "Q",
+              "P": "P",
+              "R": "R",
+              "Rp": "R'",
+              "M": "M",
+              "Mp": "M'"
+            },
+            "labelOffsets": {
+              "P": [
+                -16,
+                7
+              ],
+              "Q": [
+                16,
+                14
+              ],
+              "R": [
+                0,
+                -13
+              ],
+              "Rp": [
+                16,
+                5
+              ],
+              "M": [
+                -18,
+                -7
+              ],
+              "Mp": [
+                -17,
+                14
+              ]
+            },
+            "ground": [
+              [
+                -58,
+                -6,
+                0
+              ],
+              [
+                8,
+                -6,
+                0
+              ],
+              [
+                8,
+                74,
+                0
+              ],
+              [
+                -58,
+                74,
+                0
+              ]
+            ],
+            "groundLabelPos": [
+              5,
+              68,
+              0
+            ],
+            "basePoly": [
+              "P",
+              "Q",
+              "R"
+            ],
+            "baseEdges": [
+              {
+                "a": "P",
+                "b": "Q"
+              },
+              {
+                "a": "Q",
+                "b": "R"
+              },
+              {
+                "a": "P",
+                "b": "R"
+              }
+            ],
+            "roadmap": [
+              {
+                "step": 1,
+                "num": "①",
+                "name": "△PQR",
+                "zh": "斜紙卡平面：餘弦與正弦定理求 PR、∠QPR 及中線 QM",
+                "en": "Card plane: Cosine and Sine Rules for PR, angle QPR, and median QM"
+              },
+              {
+                "step": 5,
+                "num": "②",
+                "name": "△QRR' & △PRR'",
+                "zh": "鉛垂平面與相似三角形：求 R 及中點 M 的離地高度 MM'",
+                "en": "Vertical planes and similar triangles: heights RR' and MM'"
+              },
+              {
+                "step": 7,
+                "num": "③",
+                "name": "△QMM'",
+                "zh": "垂直截面直角三角形：直接計出 QM 與地面的夾角 θ",
+                "en": "Vertical right triangle: compute inclination θ via sine"
+              }
+            ],
+            "steps": [
+              {
+                "dimBase": false,
+                "planeBadge": {
+                  "zh": "立體全圖（地面 + 紙卡 △PQR）",
+                  "en": "3D Overview (Ground + △PQR)"
+                },
+                "title": {
+                  "zh": "讀題：先認清邊喺地面、邊喺半空",
+                  "en": "Overview: ground vs. tilted card"
+                },
+                "zh": "PQ 貼在水平地面；R 點被托起，令 QR 與地面成 20°。可直接點擊右方任意一塊平面卡，或按「下一步」逐塊平面抽出計算。",
+                "en": "PQ lies on the horizontal ground while R is lifted so QR makes 20° with the ground. Click any plane card on the right, or press Next step to isolate one flat plane at a time.",
+                "math": "PQ = 26\\text{ cm},\\quad QR = 90\\text{ cm},\\quad \\angle PQR = 55^\\circ",
+                "activeTris": [
+                  [
+                    "P",
+                    "Q",
+                    "R"
+                  ]
+                ],
+                "visiblePts": [
+                  "P",
+                  "Q",
+                  "R"
+                ],
+                "knownEdges": [
+                  {
+                    "a": "P",
+                    "b": "Q",
+                    "label": "26"
+                  },
+                  {
+                    "a": "Q",
+                    "b": "R",
+                    "label": "90"
+                  }
+                ],
+                "targetEdges": [],
+                "dashedEdges": [
+                  {
+                    "a": "R",
+                    "b": "Rp"
+                  },
+                  {
+                    "a": "Q",
+                    "b": "Rp"
+                  }
+                ],
+                "arcs": [
+                  {
+                    "v": "Q",
+                    "a": "P",
+                    "b": "R",
+                    "text": "55°",
+                    "kind": "known"
+                  },
+                  {
+                    "v": "Q",
+                    "a": "R",
+                    "b": "Rp",
+                    "text": "20°",
+                    "kind": "known"
+                  }
+                ],
+                "rightAngles": [
+                  {
+                    "v": "Rp",
+                    "a": "Q",
+                    "b": "R"
+                  }
+                ],
+                "plane2D": {
+                  "mode": "roadmap"
+                }
+              },
+              {
+                "dimBase": false,
+                "planeBadge": {
+                  "zh": "抽出平面 ①：△PQR",
+                  "en": "Active Plane 1: △PQR"
+                },
+                "title": {
+                  "zh": "(a)(i) 鎖定紙卡平面 △PQR：準備餘弦定理",
+                  "en": "(a)(i) Spotlight △PQR: Cosine Rule setup"
+                },
+                "zh": "只望紙卡本身 △PQR：已知兩邊 PQ = 26、QR = 90 同夾角 55°（藍），待求對邊 PR（橙）。",
+                "en": "Focus solely on the flat card △PQR: two sides PQ = 26, QR = 90 and included angle 55° (blue) give the opposite side PR (orange).",
+                "math": "PR^2 = 90^2 + 26^2 - 2(90)(26)\\cos 55^\\circ",
+                "activeTris": [
+                  [
+                    "P",
+                    "Q",
+                    "R"
+                  ]
+                ],
+                "visiblePts": [
+                  "P",
+                  "Q",
+                  "R"
+                ],
+                "knownEdges": [
+                  {
+                    "a": "P",
+                    "b": "Q",
+                    "label": "26"
+                  },
+                  {
+                    "a": "Q",
+                    "b": "R",
+                    "label": "90"
+                  }
+                ],
+                "targetEdges": [
+                  {
+                    "a": "P",
+                    "b": "R",
+                    "label": "PR = ?"
+                  }
+                ],
+                "dashedEdges": [],
+                "arcs": [
+                  {
+                    "v": "Q",
+                    "a": "P",
+                    "b": "R",
+                    "text": "55°",
+                    "kind": "known"
+                  }
+                ],
+                "rightAngles": [],
+                "plane2D": {
+                  "mode": "tri",
+                  "verts": [
+                    "P",
+                    "Q",
+                    "R"
+                  ],
+                  "knownEdges": [
+                    {
+                      "a": "P",
+                      "b": "Q",
+                      "label": "26"
+                    },
+                    {
+                      "a": "Q",
+                      "b": "R",
+                      "label": "90"
+                    }
+                  ],
+                  "targetEdges": [
+                    {
+                      "a": "P",
+                      "b": "R",
+                      "label": "PR = ?"
+                    }
+                  ],
+                  "arcs": [
+                    {
+                      "v": "Q",
+                      "a": "P",
+                      "b": "R",
+                      "text": "55°",
+                      "kind": "known"
+                    }
+                  ]
+                }
+              },
+              {
+                "dimBase": false,
+                "planeBadge": {
+                  "zh": "抽出平面 ①：△PQR",
+                  "en": "Active Plane 1: △PQR"
+                },
+                "title": {
+                  "zh": "(a)(i) 計出 PR ≈ 78.049 cm（保留精確值）",
+                  "en": "(a)(i) PR ≈ 78.049 cm (keep unrounded)"
+                },
+                "zh": "計出 PR = 78.0491… cm（答題寫 78.0 cm），並記住保留精確數值留待下一步再代。",
+                "en": "PR = 78.0491… cm (3 s.f.: 78.0 cm). Keep the unrounded value stored for subsequent parts.",
+                "math": "PR = 78.0491\\ldots\\text{ cm} \\approx 78.0\\text{ cm}",
+                "activeTris": [
+                  [
+                    "P",
+                    "Q",
+                    "R"
+                  ]
+                ],
+                "visiblePts": [
+                  "P",
+                  "Q",
+                  "R"
+                ],
+                "knownEdges": [
+                  {
+                    "a": "P",
+                    "b": "Q",
+                    "label": "26"
+                  },
+                  {
+                    "a": "Q",
+                    "b": "R",
+                    "label": "90"
+                  },
+                  {
+                    "a": "P",
+                    "b": "R",
+                    "label": "78.05"
+                  }
+                ],
+                "targetEdges": [],
+                "dashedEdges": [],
+                "arcs": [
+                  {
+                    "v": "Q",
+                    "a": "P",
+                    "b": "R",
+                    "text": "55°",
+                    "kind": "known"
+                  }
+                ],
+                "rightAngles": [],
+                "plane2D": {
+                  "mode": "tri",
+                  "verts": [
+                    "P",
+                    "Q",
+                    "R"
+                  ],
+                  "knownEdges": [
+                    {
+                      "a": "P",
+                      "b": "Q",
+                      "label": "26"
+                    },
+                    {
+                      "a": "Q",
+                      "b": "R",
+                      "label": "90"
+                    },
+                    {
+                      "a": "P",
+                      "b": "R",
+                      "label": "78.05"
+                    }
+                  ],
+                  "targetEdges": [],
+                  "arcs": [
+                    {
+                      "v": "Q",
+                      "a": "P",
+                      "b": "R",
+                      "text": "55°",
+                      "kind": "known"
+                    }
+                  ]
+                }
+              },
+              {
+                "dimBase": false,
+                "planeBadge": {
+                  "zh": "抽出平面 ①：△PQR",
+                  "en": "Active Plane 1: △PQR"
+                },
+                "title": {
+                  "zh": "(a)(ii) 仍在 △PQR：正弦定理求 ∠QPR",
+                  "en": "(a)(ii) Still in △PQR: Sine Rule for ∠QPR"
+                },
+                "zh": "同一塊平面內，已知邊對角 (PR, 55°) 與邊 QR = 90（藍），正弦定理直指對角 ∠QPR（橙）。",
+                "en": "In the same plane, pair (PR, 55°) with QR = 90 (blue) to solve for the opposite angle ∠QPR (orange).",
+                "math": "\\frac{90}{\\sin\\angle QPR} = \\frac{PR}{\\sin 55^\\circ}",
+                "activeTris": [
+                  [
+                    "P",
+                    "Q",
+                    "R"
+                  ]
+                ],
+                "visiblePts": [
+                  "P",
+                  "Q",
+                  "R"
+                ],
+                "knownEdges": [
+                  {
+                    "a": "Q",
+                    "b": "R",
+                    "label": "90"
+                  },
+                  {
+                    "a": "P",
+                    "b": "R",
+                    "label": "78.05"
+                  }
+                ],
+                "targetEdges": [],
+                "dashedEdges": [],
+                "arcs": [
+                  {
+                    "v": "Q",
+                    "a": "P",
+                    "b": "R",
+                    "text": "55°",
+                    "kind": "known"
+                  },
+                  {
+                    "v": "P",
+                    "a": "Q",
+                    "b": "R",
+                    "text": "?",
+                    "kind": "target"
+                  }
+                ],
+                "rightAngles": [],
+                "plane2D": {
+                  "mode": "tri",
+                  "verts": [
+                    "P",
+                    "Q",
+                    "R"
+                  ],
+                  "knownEdges": [
+                    {
+                      "a": "Q",
+                      "b": "R",
+                      "label": "90"
+                    },
+                    {
+                      "a": "P",
+                      "b": "R",
+                      "label": "78.05"
+                    }
+                  ],
+                  "targetEdges": [],
+                  "arcs": [
+                    {
+                      "v": "Q",
+                      "a": "P",
+                      "b": "R",
+                      "text": "55°",
+                      "kind": "known"
+                    },
+                    {
+                      "v": "P",
+                      "a": "Q",
+                      "b": "R",
+                      "text": "?",
+                      "kind": "target"
+                    }
+                  ]
+                }
+              },
+              {
+                "dimBase": false,
+                "planeBadge": {
+                  "zh": "抽出平面 ①：△PQR",
+                  "en": "Active Plane 1: △PQR"
+                },
+                "title": {
+                  "zh": "(a)(ii) QR = 90 最長邊，取鈍角 109.16°",
+                  "en": "(a)(ii) Longest side QR gives obtuse 109.16°"
+                },
+                "zh": "因 QR = 90 大於 PR ≈ 78.05 且另兩角之和大於 90°，對住最長邊的 ∠QPR 必為鈍角 109.164° ≈ 109°。",
+                "en": "Since QR = 90 is the longest side and the opposite angle can be obtuse, choose ∠QPR = 109.164° ≈ 109°.",
+                "math": "\\angle QPR = 109.164^\\circ \\approx 109^\\circ",
+                "activeTris": [
+                  [
+                    "P",
+                    "Q",
+                    "R"
+                  ]
+                ],
+                "visiblePts": [
+                  "P",
+                  "Q",
+                  "R"
+                ],
+                "knownEdges": [
+                  {
+                    "a": "P",
+                    "b": "Q",
+                    "label": "26"
+                  },
+                  {
+                    "a": "Q",
+                    "b": "R",
+                    "label": "90"
+                  },
+                  {
+                    "a": "P",
+                    "b": "R",
+                    "label": "78.05"
+                  }
+                ],
+                "targetEdges": [],
+                "dashedEdges": [],
+                "arcs": [
+                  {
+                    "v": "Q",
+                    "a": "P",
+                    "b": "R",
+                    "text": "55°",
+                    "kind": "known"
+                  },
+                  {
+                    "v": "P",
+                    "a": "Q",
+                    "b": "R",
+                    "text": "109.2°",
+                    "kind": "known"
+                  }
+                ],
+                "rightAngles": [],
+                "plane2D": {
+                  "mode": "tri",
+                  "verts": [
+                    "P",
+                    "Q",
+                    "R"
+                  ],
+                  "knownEdges": [
+                    {
+                      "a": "P",
+                      "b": "Q",
+                      "label": "26"
+                    },
+                    {
+                      "a": "Q",
+                      "b": "R",
+                      "label": "90"
+                    },
+                    {
+                      "a": "P",
+                      "b": "R",
+                      "label": "78.05"
+                    }
+                  ],
+                  "targetEdges": [],
+                  "arcs": [
+                    {
+                      "v": "Q",
+                      "a": "P",
+                      "b": "R",
+                      "text": "55°",
+                      "kind": "known"
+                    },
+                    {
+                      "v": "P",
+                      "a": "Q",
+                      "b": "R",
+                      "text": "109.2°",
+                      "kind": "known"
+                    }
+                  ]
+                }
+              },
+              {
+                "dimBase": true,
+                "planeBadge": {
+                  "zh": "抽出平面 ②：鉛垂面 △QRR' & △PRR'",
+                  "en": "Active Plane 2: Vertical △QRR' & △PRR'"
+                },
+                "title": {
+                  "zh": "(b) 第 1 步 · 落垂線 RR'、相似三角形求中點高度 MM'",
+                  "en": "(b) Step 1 · Vertical drops RR' & midpoint height MM'"
+                },
+                "zh": "先睇鉛垂直角 △QRR'：RR' = 90 sin 20°。再睇鉛垂 △PRR'：P 在地面、M 是 PR 中點，相似三角形得出 MM' = ½ RR' = 45 sin 20°。",
+                "en": "In vertical △QRR', RR' = 90 sin 20°. Then in vertical △PRR', since M bisects PR and P is on the ground, similar triangles give MM' = ½ RR' = 45 sin 20°.",
+                "math": "MM' = \\frac{1}{2}RR' = 45\\sin 20^\\circ \\approx 15.391\\text{ cm}",
+                "activeTris": [
+                  [
+                    "Q",
+                    "R",
+                    "Rp"
+                  ],
+                  [
+                    "P",
+                    "R",
+                    "Rp"
+                  ]
+                ],
+                "visiblePts": [
+                  "P",
+                  "Q",
+                  "R",
+                  "Rp",
+                  "M",
+                  "Mp"
+                ],
+                "knownEdges": [
+                  {
+                    "a": "Q",
+                    "b": "R",
+                    "label": "90"
+                  },
+                  {
+                    "a": "R",
+                    "b": "Rp",
+                    "label": "RR'"
+                  },
+                  {
+                    "a": "Q",
+                    "b": "Rp",
+                    "label": ""
+                  },
+                  {
+                    "a": "P",
+                    "b": "Rp",
+                    "label": ""
+                  }
+                ],
+                "targetEdges": [
+                  {
+                    "a": "M",
+                    "b": "Mp",
+                    "label": "MM' = ?"
+                  }
+                ],
+                "dashedEdges": [],
+                "arcs": [
+                  {
+                    "v": "Q",
+                    "a": "R",
+                    "b": "Rp",
+                    "text": "20°",
+                    "kind": "known"
+                  }
+                ],
+                "rightAngles": [
+                  {
+                    "v": "Rp",
+                    "a": "Q",
+                    "b": "R"
+                  },
+                  {
+                    "v": "Mp",
+                    "a": "P",
+                    "b": "M"
+                  }
+                ],
+                "ticks": [
+                  {
+                    "a": "P",
+                    "b": "M"
+                  },
+                  {
+                    "a": "M",
+                    "b": "R"
+                  }
+                ],
+                "plane2D": {
+                  "mode": "pair",
+                  "tris": [
+                    {
+                      "title": "1) △QRR' (20°)",
+                      "verts": [
+                        "Q",
+                        "Rp",
+                        "R"
+                      ],
+                      "knownEdges": [
+                        {
+                          "a": "Q",
+                          "b": "R",
+                          "label": "90"
+                        },
+                        {
+                          "a": "R",
+                          "b": "Rp",
+                          "label": "RR'"
+                        },
+                        {
+                          "a": "Q",
+                          "b": "Rp",
+                          "label": ""
+                        }
+                      ],
+                      "arcs": [
+                        {
+                          "v": "Q",
+                          "a": "R",
+                          "b": "Rp",
+                          "text": "20°",
+                          "kind": "known"
+                        }
+                      ],
+                      "rightAngles": [
+                        {
+                          "v": "Rp",
+                          "a": "Q",
+                          "b": "R"
+                        }
+                      ]
+                    },
+                    {
+                      "title": "2) △PRR' (1:2)",
+                      "verts": [
+                        "P",
+                        "Rp",
+                        "R"
+                      ],
+                      "showVerts": [
+                        "P",
+                        "Rp",
+                        "R",
+                        "M",
+                        "Mp"
+                      ],
+                      "knownEdges": [
+                        {
+                          "a": "R",
+                          "b": "Rp",
+                          "label": "RR'"
+                        },
+                        {
+                          "a": "P",
+                          "b": "R",
+                          "label": ""
+                        },
+                        {
+                          "a": "P",
+                          "b": "Rp",
+                          "label": ""
+                        }
+                      ],
+                      "extraLines": [
+                        {
+                          "a": "M",
+                          "b": "Mp",
+                          "kind": "target",
+                          "label": "½ RR'",
+                          "dx": -22,
+                          "dy": 0
+                        }
+                      ],
+                      "rightAngles": [
+                        {
+                          "v": "Rp",
+                          "a": "P",
+                          "b": "R"
+                        },
+                        {
+                          "v": "Mp",
+                          "a": "P",
+                          "b": "M"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "dimBase": false,
+                "planeBadge": {
+                  "zh": "抽出平面 ① 左半：△PQM",
+                  "en": "Active Plane 1 (half): △PQM"
+                },
+                "title": {
+                  "zh": "(b) 第 2 步 · 返去紙卡左半 △PQM 用餘弦定理求中線 QM",
+                  "en": "(b) Step 2 · Back to △PQM on the card for median QM"
+                },
+                "zh": "只睇紙卡左半邊 △PQM：已知 PQ = 26、PM = ½ PR ≈ 39.02 同剛求得嘅夾角 109.164°（藍），立刻用餘弦定理求 QM（橙）。",
+                "en": "Focus on the half-card △PQM: PQ = 26, PM = ½ PR ≈ 39.02 and ∠QPM = 109.164° (blue) give median QM (orange) via Cosine Rule.",
+                "math": "QM^2 = 26^2 + \\left(\\tfrac{PR}{2}\\right)^2 - 2(26)\\left(\\tfrac{PR}{2}\\right)\\cos\\angle QPR",
+                "activeTris": [
+                  [
+                    "P",
+                    "Q",
+                    "M"
+                  ]
+                ],
+                "visiblePts": [
+                  "P",
+                  "Q",
+                  "R",
+                  "M"
+                ],
+                "knownEdges": [
+                  {
+                    "a": "P",
+                    "b": "Q",
+                    "label": "26"
+                  },
+                  {
+                    "a": "P",
+                    "b": "M",
+                    "label": "39.02"
+                  }
+                ],
+                "targetEdges": [
+                  {
+                    "a": "Q",
+                    "b": "M",
+                    "label": "QM ≈ 53.53"
+                  }
+                ],
+                "dashedEdges": [
+                  {
+                    "a": "M",
+                    "b": "Mp"
+                  }
+                ],
+                "arcs": [
+                  {
+                    "v": "P",
+                    "a": "Q",
+                    "b": "M",
+                    "text": "109.2°",
+                    "kind": "known"
+                  }
+                ],
+                "rightAngles": [],
+                "ticks": [
+                  {
+                    "a": "P",
+                    "b": "M"
+                  },
+                  {
+                    "a": "M",
+                    "b": "R"
+                  }
+                ],
+                "plane2D": {
+                  "mode": "tri",
+                  "verts": [
+                    "P",
+                    "Q",
+                    "M"
+                  ],
+                  "knownEdges": [
+                    {
+                      "a": "P",
+                      "b": "Q",
+                      "label": "26"
+                    },
+                    {
+                      "a": "P",
+                      "b": "M",
+                      "label": "39.02"
+                    }
+                  ],
+                  "targetEdges": [
+                    {
+                      "a": "Q",
+                      "b": "M",
+                      "label": "QM = ?"
+                    }
+                  ],
+                  "arcs": [
+                    {
+                      "v": "P",
+                      "a": "Q",
+                      "b": "M",
+                      "text": "109.2°",
+                      "kind": "known"
+                    }
+                  ]
+                }
+              },
+              {
+                "dimBase": true,
+                "planeBadge": {
+                  "zh": "抽出平面 ③：垂直截面直角 △QMM'",
+                  "en": "Active Plane 3: Right △QMM'"
+                },
+                "title": {
+                  "zh": "(b) 第 3 步 · 鎖定垂直直角 △QMM'，直接計夾角 θ",
+                  "en": "(b) Step 3 · Right △QMM' yields inclination θ"
+                },
+                "zh": "最後抽出由 QM、離地高 MM' 同地面投影 QM' 組成嘅直角三角形 △QMM'：對邊 MM'、斜邊 QM 齊備（藍），sin θ 得出 θ ≈ 16.7° > 16°！",
+                "en": "Finally extract the vertical right triangle △QMM': with opposite MM' and hypotenuse QM known (blue), sin θ gives θ ≈ 16.7° > 16°!",
+                "math": "\\sin\\theta = \\frac{MM'}{QM} \\approx 0.2875 \\Rightarrow \\theta \\approx 16.7^\\circ > 16^\\circ",
+                "activeTris": [
+                  [
+                    "Q",
+                    "M",
+                    "Mp"
+                  ]
+                ],
+                "visiblePts": [
+                  "P",
+                  "Q",
+                  "R",
+                  "M",
+                  "Mp"
+                ],
+                "knownEdges": [
+                  {
+                    "a": "M",
+                    "b": "Mp",
+                    "label": "15.39"
+                  },
+                  {
+                    "a": "Q",
+                    "b": "M",
+                    "label": "53.53"
+                  },
+                  {
+                    "a": "Q",
+                    "b": "Mp",
+                    "label": ""
+                  }
+                ],
+                "targetEdges": [],
+                "dashedEdges": [
+                  {
+                    "a": "M",
+                    "b": "Mp"
+                  }
+                ],
+                "arcs": [
+                  {
+                    "v": "Q",
+                    "a": "M",
+                    "b": "Mp",
+                    "r": 20,
+                    "text": "θ ≈ 16.7°",
+                    "kind": "target"
+                  }
+                ],
+                "rightAngles": [
+                  {
+                    "v": "Mp",
+                    "a": "Q",
+                    "b": "M"
+                  }
+                ],
+                "plane2D": {
+                  "mode": "tri",
+                  "verts": [
+                    "Q",
+                    "Mp",
+                    "M"
+                  ],
+                  "knownEdges": [
+                    {
+                      "a": "M",
+                      "b": "Mp",
+                      "label": "15.39"
+                    },
+                    {
+                      "a": "Q",
+                      "b": "M",
+                      "label": "53.53"
+                    },
+                    {
+                      "a": "Q",
+                      "b": "Mp",
+                      "label": "ground"
+                    }
+                  ],
+                  "targetEdges": [],
+                  "arcs": [
+                    {
+                      "v": "Q",
+                      "a": "M",
+                      "b": "Mp",
+                      "text": "θ ≈ 16.7°",
+                      "kind": "target"
+                    }
+                  ],
+                  "rightAngles": [
+                    {
+                      "v": "Mp",
+                      "a": "Q",
+                      "b": "M"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
         },
         {
           "id": "sb-p1-q19",
