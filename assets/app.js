@@ -2896,6 +2896,18 @@
       });
       window.S5A_INEQUALITIES.mount(iqHolder, q.inequalityAnim, { stepParts: stepParts });
     }
+    var oldProtoBar = document.getElementById("t3d-proto-bar");
+    if (oldProtoBar) oldProtoBar.remove();
+    if (q.code === "Q18" && window.DMF_TRIG3D_PROTO) {
+      var p3dCard = el("div", "card anim-card");
+      var p3dHead = el("div", "section-title");
+      p3dHead.appendChild(pairSpan({ zh: "逐步圖解（3D 平面亮點原型）", en: "Figure, step by step (3D Plane-Spotlight Prototype)" }));
+      p3dCard.appendChild(p3dHead);
+      var p3dHolder = el("div", "anim-host");
+      p3dCard.appendChild(p3dHolder);
+      body.appendChild(p3dCard);
+      window.DMF_TRIG3D_PROTO.mount(p3dHolder);
+    }
     var ac = answerInputCard(q);
     if (ac) body.appendChild(ac);
     var pc = parseCard(q);
