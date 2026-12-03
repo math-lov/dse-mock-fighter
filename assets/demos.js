@@ -74,7 +74,7 @@
   }
   function setLang(code) {
     document.body.setAttribute("data-lang", code);
-    try { localStorage.setItem("s5a-lang", code); } catch (e) { /* 私密模式 */ }
+    try { localStorage.setItem("dmf-lang", code); } catch (e) { /* 私密模式 */ }
     Array.prototype.slice.call(document.querySelectorAll(".langbar")).forEach(function (b) {
       if (b.__paint) b.__paint();
     });

@@ -4,7 +4,7 @@
       "zh": "文憑試模擬卷精研站",
       "en": "DSE Mock Fighter"
     },
-    "llmPrompt": false,
+    "llmPrompt": true,
     "tagline": {
       "zh": "公開試備戰 · 完成 mock 卷後逐題精研",
       "en": "For HKDSE candidates · study every question after the mock"
@@ -81,8 +81,8 @@
       }
     ],
     "comingSoon": {
-      "zh": "陸續加入 School B Paper 1 的甲(二)部、乙部，以及其他學校的 mock 卷。",
-      "en": "More sections of School B Paper 1, and papers from other schools, will be added."
+      "zh": "陸續加入其他學校的 HKDSE 模擬試卷（如 School A、C、E、I）及 Paper 2 多項選擇題。",
+      "en": "More HKDSE mock papers from other schools (such as Schools A, C, E, and I) and Paper 2 multiple-choice papers will be added."
     }
   }
 }

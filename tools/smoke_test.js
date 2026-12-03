@@ -31,19 +31,17 @@ const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
 const katexJs = read("vendor/katex/katex.min.js");
 const autoRenderJs = read("vendor/katex/auto-render.min.js");
 const appJs = read("assets/app.js");
-const demosJs = read("assets/demos.js");
 const circleJs = read("assets/circle.js");
 const inequalitiesJs = read("assets/inequalities.js");
-const partsJs = read("assets/parts.js");
 const indexJs = read("data/index.js");
 const figuresJs = read("data/figures.js");
 const cssText = read("assets/style.css");
 const dataFiles = fs.readdirSync(path.join(root, "data"))
   .filter((f) => /^[a-z0-9-]+\.js$/.test(f) && f !== "index.js" && f !== "figures.js");
 
-const LANG_KEY = "s5a-lang";
-const PROG_KEY = "s5a-progress:v1";
-const SOL_KEY = "s5a-sol:v2";
+const LANG_KEY = "dmf-lang";
+const PROG_KEY = "dmf-progress:v1";
+const SOL_KEY = "dmf-sol:v2";
 
 let failures = 0;
 let checks = 0;
@@ -126,8 +124,6 @@ function boot(page, search, storage, solPreference, langPreference) {
     .forEach((f) => vm.runInContext(read("data/" + f), ctx, { filename: f }));
 
   vm.runInContext(circleJs, ctx, { filename: "circle.js" });
-  vm.runInContext(partsJs, ctx, { filename: "parts.js" });
-  vm.runInContext(demosJs, ctx, { filename: "demos.js" });
   vm.runInContext(inequalitiesJs, ctx, { filename: "inequalities.js" });
   vm.runInContext(appJs, ctx, { filename: "app.js" });
   if (typeof ctx.window.__S5A_START === "function") ctx.window.__S5A_START();
@@ -162,6 +158,41 @@ function ansType(page, idx, val) {
 function ansSub(page) {
   return page.$("[data-ans-submit]");
 }
+function storageKeys(page) {
+  const ls = page.ctx.window.localStorage;
+  return Array.from({ length: ls.length }, (_, i) => ls.key(i));
+}
+
+/* ── 0. 站點殼層與設定檢查 ─────────────────────────────────────────────── */
+section("站點殼層與設定（shell & config）");
+ok(!fs.existsSync(path.join(root, "chapter.html")), "已刪除 chapter.html");
+const pkgJson = JSON.parse(read("package.json"));
+ok(pkgJson.name === "dse-mock-fighter", "package.json name 為 dse-mock-fighter");
+ok(pkgJson.description && !/s5a-maths|5A 數學溫習站/.test(pkgJson.description),
+  "package.json description 不再殘留 s5a-maths 文案");
+
+const indexHtmlSrc = read("index.html");
+ok(!indexHtmlSrc.includes('id="classwork-wrap"'), "index.html 已移除 #classwork-wrap");
+ok(!indexHtmlSrc.includes("demos.js") && !indexHtmlSrc.includes("parts.js"),
+  "index.html 不再載入 demos.js 與 parts.js");
+ok(indexHtmlSrc.includes("https://math-lov.github.io/s5a-maths/"),
+  "index.html「其他網站」列包含 s5a-maths 連結");
+ok(!/課本練習|第 17 章|測驗檢討|Classwork/.test(indexHtmlSrc),
+  "index.html 文案與用法已更新，無課本練習／測驗檢討殘留");
+
+const quizHtmlSrc = read("quiz.html");
+ok(!quizHtmlSrc.includes("demos.js") && !quizHtmlSrc.includes("parts.js"),
+  "quiz.html 不再載入 demos.js 與 parts.js");
+ok(quizHtmlSrc.includes("circle.js") && quizHtmlSrc.includes("inequalities.js"),
+  "quiz.html 仍載入 circle.js 與 inequalities.js");
+
+const siteSrc = JSON.parse(read("data/src/site.json"));
+ok(siteSrc.site && siteSrc.site.llmPrompt === true, "data/src/site.json 已啟用 llmPrompt: true");
+ok(siteSrc.site && siteSrc.site.comingSoon &&
+  !/甲\(二\)部|More sections of School B Paper 1/.test(
+    (siteSrc.site.comingSoon.zh || "") + " " + (siteSrc.site.comingSoon.en || "")
+  ),
+  "comingSoon 已更新，不再寫 School B Paper 1 甲(二)部／乙部即將推出");
 
 /* ── 1. CSS 語法與計算樣式 ─────────────────────────────────────────────── */
 section("CSS 語法與樣式（style.css）");
@@ -191,6 +222,7 @@ const figs = loadJsData("data/figures.js").S5A_FIGURES;
 
 section("站點（index）");
 ok(index && index.site, "index.site 存在");
+ok(index.site.llmPrompt === true, "編譯後 index.site.llmPrompt 為 true");
 ok(index.site.name && index.site.name.zh === "文憑試模擬卷精研站", "站名正確（中文）");
 ok(index.site.name.en === "DSE Mock Fighter", "站名正確（英文）");
 ok(Array.isArray(index.parts) && index.parts.length === 1, "有 1 份課題");
@@ -381,6 +413,37 @@ ok(katexErrors === 0, "全卷 19 題 × 3 模式 KaTeX 錯誤數 = 0（共渲染
 ok(rawDollarLeaks.length === 0, "無未渲染的裸 $ 洩漏（" + (rawDollarLeaks[0] || "0 處") + "）");
 ok(answerInputChecks >= 10 && answerInputPass, "answerInput 全部題目拒絕錯誤答案並接受正確輸入（檢查 " + answerInputChecks + " 題）");
 ok(footArrowOk, "both 模式下底欄導航箭頭無重複且具 aria-hidden");
+
+/* ── 6. localStorage 隔離與 AI Prompt 功能（ADR-0001 / llmPrompt） ───────── */
+section("localStorage 隔離與 AI Prompt（dmf-* / llmPrompt）");
+const isoPage = boot("quiz.html", "?c=school-b-p1&p=3");
+isoPage.$$(".langbar button")[1].click();
+isoPage.$("#sol-toggle").click();
+const markBtn = isoPage.$$(".foot-nav .row")[0].querySelectorAll("button")[1];
+markBtn.click();
+ansType(isoPage, 0, "126");
+ansSub(isoPage).click();
+const isoKeys = storageKeys(isoPage);
+ok(isoKeys.includes("dmf-lang") && isoKeys.includes("dmf-sol:v2") && isoKeys.includes("dmf-progress:v1"),
+  "語言／題解／掌握／作答均寫入 dmf-* keys（實際：" + isoKeys.join(", ") + "）");
+ok(isoKeys.length > 0 && isoKeys.every((k) => k.startsWith("dmf-")) && !isoKeys.some((k) => k.startsWith("s5a-")),
+  "localStorage 零 s5a-* 鍵值，全部為 dmf-*");
+isoPage.dom.window.close();
+
+const pmPage = boot("quiz.html", "?c=school-b-p1&p=1", null, "show", "both");
+const pmMain = pmPage.$("[data-pm-main]");
+ok(!!pmMain, "題目頁顯示 [data-pm-main]（複製提問 Prompt）按鈕");
+if (pmMain) {
+  pmMain.click();
+  const modal = pmPage.$(".prompt-modal");
+  const preview = pmPage.$("[data-pm-preview]");
+  ok(!!modal && !!preview && preview.value.trim().length > 50 && /Q1/.test(preview.value),
+    "點擊 [data-pm-main] 開啟 .prompt-modal 並生成非空 Prompt 內容");
+  const closeBtn = pmPage.$(".prompt-modal .pm-x");
+  if (closeBtn) closeBtn.click();
+  ok(!pmPage.$(".prompt-modal"), "關閉按鈕可正常關閉 .prompt-modal");
+}
+pmPage.dom.window.close();
 
 console.log("\n──────────────────────────────");
 if (failures) {

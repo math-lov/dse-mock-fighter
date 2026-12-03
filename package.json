@@ -1,8 +1,8 @@
 {
-  "name": "s5a-maths",
+  "name": "dse-mock-fighter",
   "version": "1.0.0",
   "private": true,
-  "description": "5A 數學溫習站 · 中五A班校內測驗逐題檢討（每題一頁，題目英文＋題解中英對照）",
+  "description": "文憑試模擬卷精研站 · DSE Mock Fighter — HKDSE mock paper review",
   "scripts": {
     "build": "python3 tools/build.py",
     "check": "python3 tools/build.py --check",

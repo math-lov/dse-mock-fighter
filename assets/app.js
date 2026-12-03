@@ -8,14 +8,14 @@
      data-tex        → katex.render（整串 LaTeX）
      data-tex-inline → renderMathInElement（文字中的 $...$）
    語言：body[data-lang] = zh | en | both，由 CSS 決定顯示哪一份文字。
-   進度：localStorage（s5a-progress:v1），只存在學生自己的瀏覽器。
+   進度：localStorage（dmf-progress:v1），只存在學生自己的瀏覽器。
    ========================================================================== */
 (function () {
   "use strict";
 
-  var LANG_KEY = "s5a-lang";
-  var PROG_KEY = "s5a-progress:v1";
-  var SOL_KEY = "s5a-sol:v2";
+  var LANG_KEY = "dmf-lang";
+  var PROG_KEY = "dmf-progress:v1";
+  var SOL_KEY = "dmf-sol:v2";
   var INDEX = window.S5A_INDEX || { site: { parts: [] }, parts: [] };
   var FIGS = window.S5A_FIGURES || {};
   var PART = null;
