@@ -854,7 +854,7 @@
           "marks": 5,
           "difficulty": 3,
           "stem": {
-            "en": "In the figure, $BC$ and $AD$ intersect at the point $E$. It is given that $AB \\mathbin{//} CD$ and $E$ is the mid-point of $BC$.",
+            "en": "In the figure, $BC$ and $AD$ intersects at the point $E$. It is given that $AB \\mathbin{//} CD$ and $E$ is the mid-point of $BC$.",
             "zh": "如圖，$BC$ 與 $AD$ 交於點 $E$。已知 $AB \\mathbin{//} CD$ 且 $E$ 是 $BC$ 的中點。"
           },
           "keywords": [
@@ -1036,8 +1036,8 @@
           "marks": 4,
           "difficulty": 3,
           "stem": {
-            "en": "The table below shows the distribution of the numbers of calculators owned by a group of students: 2 students own 0 calculator, 12 own 1, $s$ own 2, 4 own 3, and 1 owns 4. The median and the mode of the distribution are 2 and 1 respectively.",
-            "zh": "下表顯示一組學生所擁有的計算機數目的分佈：2 名學生擁有 0 部、12 名擁有 1 部、$s$ 名擁有 2 部、4 名擁有 3 部、1 名擁有 4 部。該分佈的中位數與眾數分別是 2 和 1。"
+            "en": "The table below shows the distribution of the numbers of calculators owned by a group of students. The median and the mode of the distribution are 2 and 1 respectively.",
+            "zh": "下表顯示一組學生所擁有的計算機數目的分佈。該分佈的中位數與眾數分別是 2 和 1。"
           },
           "keywords": [
             {
@@ -1198,7 +1198,10 @@
               "zh": "中位數＋眾數一齊限制分佈：眾數管「邊組人數唯一最多」，中位數管「排中間的值落在邊組」，兩者夾出未知人數。",
               "en": "The median and mode together constrain a distribution: the mode pins down which group is uniquely largest, while the median pins down where the middle value falls."
             }
-          }
+          },
+          "figures": [
+            "q9-table"
+          ]
         }
       ]
     },
@@ -1678,8 +1681,8 @@
           "marks": 7,
           "difficulty": 3,
           "stem": {
-            "en": "The distribution of the scores (in marks) of a Mathematics test of a group of Form 6 students is shown in the following stem-and-leaf diagram (stems are tens, leaves are units): stem 5 → 1, 7; stem 6 → 1, $a$, $b$, 3, 4, 5; stem 7 → 2, $c$, 6; stem 8 → 0, 3, 4, 7, 8, 9; stem 9 → 7. It is known that the inter-quartile range and the mode of the distribution are 22 and 61 respectively.",
-            "zh": "一組中六學生在一次數學測驗的分數（以分為單位）的分佈如下莖葉圖所示（莖是十位、葉是個位）：莖 5 → 1, 7；莖 6 → 1, $a$, $b$, 3, 4, 5；莖 7 → 2, $c$, 6；莖 8 → 0, 3, 4, 7, 8, 9；莖 9 → 7。已知該分佈的四分位數間距是 22，眾數是 61。"
+            "en": "The distribution of the scores (in marks) of a Mathematics test of a group of Form 6 students is shown in the following stem-and-leaf diagram. It is known that the inter-quartile range and the mode of the distribution are 22 and 61 respectively.",
+            "zh": "一組中六學生在一次數學測驗的分數（以分為單位）的分佈如下莖葉圖所示。已知該分佈的四分位數間距是 22，眾數是 61。"
           },
           "parts": [
             {

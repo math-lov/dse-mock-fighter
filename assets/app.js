@@ -1062,7 +1062,7 @@
     var g = meta && meta.globalName;
     if (g && window[g]) { cb(window[g]); return; }
     var s = document.createElement("script");
-    s.src = (meta && meta.dataFile) || ("data/" + partFromUrl() + ".js");
+    s.src = ((meta && meta.dataFile) || ("data/" + partFromUrl() + ".js")) + "?v=" + (window.__V || "");
     s.onload = function () { cb(g ? window[g] : null); };
     s.onerror = function () { cb(null); };
     document.head.appendChild(s);
