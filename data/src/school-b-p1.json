@@ -1943,11 +1943,11 @@
             "tip": {
               "zh": "等距點的軌跡＝線段的垂直平分線；含「第四象限」等位置限制時，解出數值後要回頭驗證是否符合限制。",
               "en": "The locus equidistant from two points is the perpendicular bisector of their segment; when a region restriction (e.g. quadrant IV) is given, verify the solved value against it."
-            }
-          },
-          "figures": [
-            "graph-q14"
-          ]
+            },
+            "figures": [
+              "graph-q14"
+            ]
+          }
         }
       ]
     },
@@ -2077,8 +2077,8 @@
           "marks": 4,
           "difficulty": 2,
           "stem": {
-            "en": "It is given that $\\log_x 343 + \\log_y 7 = \\dfrac{5}{2}$ and $\\log_7 x - \\log_7 y = 1$, where $1 < y < x$.",
-            "zh": "已知 $\\log_x 343 + \\log_y 7 = \\dfrac{5}{2}$ 及 $\\log_7 x - \\log_7 y = 1$，其中 $1 < y < x$。"
+            "en": "It is given that $\\begin{cases} \\log_x 343 + \\log_y 7 = \\dfrac{5}{2} \\\\ \\log_7 x - \\log_7 y = 1 \\end{cases}$, where $1 < y < x$.",
+            "zh": "已知 $\\begin{cases} \\log_x 343 + \\log_y 7 = \\dfrac{5}{2} \\\\ \\log_7 x - \\log_7 y = 1 \\end{cases}$，其中 $1 < y < x$。"
           },
           "parts": [
             {
@@ -2498,8 +2498,8 @@
             },
             {
               "label": "(d)(i)",
-              "en": "Find $k$.",
-              "zh": "求 $k$。",
+              "en": "Given that the circumcentre of $\\triangle QRO$ is at $(\\frac{4k^2}{3}, 0)$. Denote the inscribed circle of $\\triangle QRO$ by $C$. Find $k$.",
+              "zh": "已知 $\\triangle QRO$ 的外心在 $(\\frac{4k^2}{3}, 0)$。記 $\\triangle QRO$ 的內切圓為 $C$。求 $k$。",
               "marks": 3
             },
             {
