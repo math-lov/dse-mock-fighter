@@ -306,8 +306,8 @@
           "marks": 4,
           "difficulty": 2,
           "stem": {
-            "en": "Factorize the following expressions.",
-            "zh": "因式分解下列各式。"
+            "en": "Factorize",
+            "zh": "因式分解"
           },
           "parts": [
             {
