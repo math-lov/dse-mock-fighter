@@ -2119,8 +2119,6 @@ body[data-lang="zh"] .iq-svg .iq-bi-sep { display: none; }
 .inequality-question .q-stem > div { max-width: 100%; overflow-x: auto; padding-block: 3px; }
 .inequality-question .q-parts li > .mk .l-en { margin-left: 6px; }
 
-}
-
 /* 逐步播放器（仿 s5a-maths「Figure, step by step」） */
 .sol-player-hdr { font-weight: 800; letter-spacing: .04em; color: #4338ca; text-transform: uppercase; font-size: 13px; padding-bottom: 6px; border-bottom: 1px solid #e2def0; margin-bottom: 10px; }
 .sol-player-body { display: flex; gap: 14px; align-items: stretch; }

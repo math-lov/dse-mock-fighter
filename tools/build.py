@@ -66,6 +66,58 @@ def load(name: str):
 
 # ── 文字欄位檢查 ─────────────────────────────────────────────────────────────
 MARK_RE = re.compile(r"\(([^)]*)\)")
+CTRL_CHAR_RE = re.compile(r"[\t\b\f\r]")
+DOUBLE_BS_CMD_RE = re.compile(r"\\\\[A-Za-z]+")
+ENV_BLOCK_RE = re.compile(
+    r"\\begin\{(cases|aligned|align\*?|array|pmatrix|bmatrix|matrix|gathered)\}.*?\\end\{\1\}",
+    re.S,
+)
+INLINE_MATH_RE = re.compile(r"\$[^$]*\$")
+BIDI_BAD_SYM_RE = re.compile(r"[←✓✗]")
+EDGE_ARROW_RE = re.compile(r"^\s*→|→\s*$")
+STRICT_ARROW_KEYS = {"title", "name", "label", "short", "kind", "unit"}
+
+
+def check_string_safety(label: str, s: str) -> None:
+    """檢查字串不可含 JSON 控制字元（\\t/\\b/\\f/\\r）或雙反斜線 LaTeX 指令。"""
+    if not isinstance(s, str):
+        return
+    if CTRL_CHAR_RE.search(s):
+        err("S6 %s：字串含控制字元（\\t/\\b/\\f/\\r），請檢查是否少寫反斜線：%r" % (label, s[:60]))
+    if DOUBLE_BS_CMD_RE.search(s) or "\\\\" in ENV_BLOCK_RE.sub("", s):
+        err("S6 %s：LaTeX 指令多餘反斜線（\\\\ 應為 \\）：%s" % (label, s[:60]))
+
+
+def check_pair_symbols(label: str, zh: str, en: str, allow_mid_arrow: bool = True) -> None:
+    """檢查雙語 {zh, en} 字串不可混入介面方向／狀態符號（←/→/✓/✗）。"""
+    if not isinstance(zh, str) or not isinstance(en, str) or zh == en:
+        return
+    zh_prose = INLINE_MATH_RE.sub("", zh)
+    en_prose = INLINE_MATH_RE.sub("", en)
+    if (BIDI_BAD_SYM_RE.search(zh_prose) or BIDI_BAD_SYM_RE.search(en_prose)
+            or EDGE_ARROW_RE.search(zh) or EDGE_ARROW_RE.search(en)):
+        err("S6 %s：雙語文字不可含方向／狀態符號（←/→/✓/✗）" % label)
+    elif not allow_mid_arrow and ("→" in zh_prose or "→" in en_prose):
+        err("S6 %s：標題／介面雙語文字不可含箭頭（→）" % label)
+
+
+def check_tree_safety(node, where: str, strict_arrow: bool = False, key_name: str = "") -> None:
+    """遞迴檢查 JSON 內所有字串與 {zh, en} 雙語配對。"""
+    if isinstance(node, dict):
+        if "zh" in node and "en" in node:
+            check_pair_symbols(
+                where,
+                node.get("zh"),
+                node.get("en"),
+                allow_mid_arrow=not (strict_arrow or key_name in STRICT_ARROW_KEYS),
+            )
+        for k, v in node.items():
+            check_tree_safety(v, "%s.%s" % (where, k), strict_arrow=strict_arrow, key_name=k)
+    elif isinstance(node, list):
+        for i, v in enumerate(node):
+            check_tree_safety(v, "%s[%d]" % (where, i), strict_arrow=strict_arrow, key_name=key_name)
+    elif isinstance(node, str):
+        check_string_safety(where, node)
 
 
 def marking_count(marking: str) -> int:
@@ -85,7 +137,9 @@ def check_text(label: str, s: str, min_len: int = 0, need_zh: bool = False) -> N
         return
     if "**" in s:
         err("S6 %s：不可用 Markdown `**`（前端不支援）" % label)
-    # $ 要成對（貨幣寫 \\$ 不在此限）
+    # $ 要成對（貨幣寫 \\$ 不在此限；\$ 不可包在 $...$ 內，否則前端會先替換成 .cur 而截斷數式）
+    if any("\\$" in m.group(1) for m in re.finditer(r"(?<!\\)\$((?:\\\$|[^$])*)\$", s)):
+        err("S6 %s：`\\$` 貨幣符號不可寫在 `$...$` 裡面，請直接寫 \\$：%s" % (label, s[:60]))
     cleaned = s.replace("\\$", "")
     if cleaned.count("$") % 2:
         err("S6 %s：`$` 不成對，KaTeX 會渲染出錯：%s" % (label, s[:60]))
@@ -305,9 +359,11 @@ def check_question(q: dict, where: str, fig_ids: set, need_input: bool = False) 
             if "$" in h:
                 err("S6 %s.highlight：不可有 `$`" % s_tag)
 
+    if not q.get("keywords"):
+        warn("S4 %s：缺少 keywords（題目關鍵字眼）" % tag)
     traps = sol.get("traps") or []
-    if not traps:
-        warn("S4 %s：沒有 traps（可以接受，但弱生較難知道錯在哪一步）" % tag)
+    if len(traps) < 2:
+        warn("S4 %s：traps 少於 2 條（現時 %d 條）" % (tag, len(traps)))
     ans_set = set(q.get("answer")) if isinstance(q.get("answer"), list) else {q.get("answer")}
     last_key, last_lab = None, ""
     for tr in traps:
@@ -994,9 +1050,11 @@ def main() -> int:
     args = ap.parse_args()
 
     site = load("site.json")
+    check_tree_safety(site, "site.json", strict_arrow=True)
     figures = load("figures.json")
     fig_ids = set(figures.keys())
     templates = load("prompt-templates.json")
+    check_tree_safety(templates, "prompt-templates.json", strict_arrow=True)
     check_prompt_templates(templates)
     check_thinking(site)
     notes_files = build_notes(site, not args.check)
@@ -1017,6 +1075,7 @@ def main() -> int:
             err("S1 課題 %s 找不到資料檔 data/src/%s" % (pid, fname))
             continue
         data = load(fname)
+        check_tree_safety(data, pid, strict_arrow=False)
         check_cards(data.get("cards"), pid, fig_ids)
         check_intro(data, pid)
         check_class_perf(data, pid)

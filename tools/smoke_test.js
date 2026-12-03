@@ -1,12 +1,49 @@
 #!/usr/bin/env node
-/* DSE Mock Fighter · smoke test（資料層）
-   載入 data/*.js，驗證站點資料結構、題數、分數、題解、輸入答案與圖形。
-   用法：node tools/smoke_test.js   （要見到「all smoke tests passed」） */
+/* DSE Mock Fighter · 端對端 smoke test（jsdom + 真 KaTeX + 真 style.css）
+ *
+ * 用法：
+ *   NODE_PATH=/home/t073/CodeBuddy/mock/node_modules node --max-old-space-size=8192 tools/smoke_test.js
+ * （要見到「all smoke tests passed」）
+ */
 "use strict";
 
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
+
+function need(name) {
+  try {
+    return require(name);
+  } catch (e) {
+    const extra = (process.env.NODE_PATH || "").split(path.delimiter).filter(Boolean);
+    for (const dir of extra) {
+      const p = path.join(dir, name);
+      if (fs.existsSync(p)) return require(p);
+    }
+    throw e;
+  }
+}
+const { JSDOM } = need("jsdom");
+
+const root = path.join(__dirname, "..");
+const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
+
+const katexJs = read("vendor/katex/katex.min.js");
+const autoRenderJs = read("vendor/katex/auto-render.min.js");
+const appJs = read("assets/app.js");
+const demosJs = read("assets/demos.js");
+const circleJs = read("assets/circle.js");
+const inequalitiesJs = read("assets/inequalities.js");
+const partsJs = read("assets/parts.js");
+const indexJs = read("data/index.js");
+const figuresJs = read("data/figures.js");
+const cssText = read("assets/style.css");
+const dataFiles = fs.readdirSync(path.join(root, "data"))
+  .filter((f) => /^[a-z0-9-]+\.js$/.test(f) && f !== "index.js" && f !== "figures.js");
+
+const LANG_KEY = "s5a-lang";
+const PROG_KEY = "s5a-progress:v1";
+const SOL_KEY = "s5a-sol:v2";
 
 let failures = 0;
 let checks = 0;
@@ -18,12 +55,10 @@ function ok(cond, msg) {
 }
 function section(name) { console.log("\n== " + name + " =="); }
 
-function loadJs(rel) {
-  const p = path.join(__dirname, "..", rel);
-  if (!fs.existsSync(p)) throw new Error("找不到 " + rel);
+function loadJsData(rel) {
   const ctx = { window: {} };
   vm.createContext(ctx);
-  vm.runInContext(fs.readFileSync(p, "utf8"), ctx);
+  vm.runInContext(read(rel), ctx);
   return ctx.window;
 }
 
@@ -40,8 +75,119 @@ function markingCount(m) {
   return total;
 }
 
-const index = loadJs("data/index.js").S5A_INDEX;
-const figs = loadJs("data/figures.js").S5A_FIGURES;
+function cssBracesBalanced(css) {
+  const stripped = css
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/"(?:\\.|[^"\\])*"/g, '""')
+    .replace(/'(?:\\.|[^'\\])*'/g, "''");
+  let depth = 0;
+  let minDepth = 0;
+  for (let i = 0; i < stripped.length; i++) {
+    if (stripped[i] === "{") depth++;
+    else if (stripped[i] === "}") {
+      depth--;
+      if (depth < minDepth) minDepth = depth;
+    }
+  }
+  return minDepth === 0 && depth === 0;
+}
+
+function boot(page, search, storage, solPreference, langPreference) {
+  const html = read(page);
+  const dom = new JSDOM(html, {
+    url: "https://example.test/" + page + (search || ""),
+    pretendToBeVisual: true,
+    runScripts: "outside-only",
+  });
+  const ctx = dom.getInternalVMContext();
+  ctx.window.confirm = () => true;
+  try {
+    Object.defineProperty(ctx.window.navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: (t) => { ctx.__clip = t; return Promise.resolve(); } },
+    });
+  } catch (e) { /* ignore */ }
+  const scrolls = [];
+  ctx.window.scrollTo = (x, y) => { scrolls.push(y); };
+  if (storage) ctx.window.localStorage.setItem(PROG_KEY, storage);
+  if (solPreference != null) ctx.window.localStorage.setItem(SOL_KEY, solPreference);
+  if (langPreference != null) ctx.window.localStorage.setItem(LANG_KEY, langPreference);
+
+  vm.runInContext(katexJs, ctx, { filename: "katex.min.js" });
+  vm.runInContext(autoRenderJs, ctx, { filename: "auto-render.min.js" });
+  vm.runInContext(indexJs, ctx, { filename: "index.js" });
+  vm.runInContext(figuresJs, ctx, { filename: "figures.js" });
+
+  const needId = /[?&]c=([a-z0-9-]+)/.exec(search || "");
+  const defaultId = page === "quiz.html" ? ctx.window.S5A_INDEX.parts[0].id : null;
+  const wantFile = needId ? needId[1] + ".js" : (defaultId ? defaultId + ".js" : null);
+  dataFiles
+    .filter((f) => f === wantFile)
+    .forEach((f) => vm.runInContext(read("data/" + f), ctx, { filename: f }));
+
+  vm.runInContext(circleJs, ctx, { filename: "circle.js" });
+  vm.runInContext(partsJs, ctx, { filename: "parts.js" });
+  vm.runInContext(demosJs, ctx, { filename: "demos.js" });
+  vm.runInContext(inequalitiesJs, ctx, { filename: "inequalities.js" });
+  vm.runInContext(appJs, ctx, { filename: "app.js" });
+  if (typeof ctx.window.__S5A_START === "function") ctx.window.__S5A_START();
+  const doc = dom.window.document;
+  return {
+    dom, ctx, doc, scrolls,
+    $: (s) => doc.querySelector(s),
+    $$: (s) => Array.prototype.slice.call(doc.querySelectorAll(s)),
+    store: () => JSON.parse(ctx.window.localStorage.getItem(PROG_KEY) || "{}"),
+    lang: () => doc.body.getAttribute("data-lang"),
+  };
+}
+
+function bootCss(page, search, storage, solPreference, langPreference) {
+  const d = boot(page, search, storage, solPreference, langPreference);
+  const st = d.doc.createElement("style");
+  st.textContent = cssText;
+  d.doc.head.appendChild(st);
+  return d;
+}
+
+const cssDisp = (d, sel) => {
+  const n = d.$(sel);
+  return n ? d.ctx.window.getComputedStyle(n).display : "MISSING";
+};
+
+function ansType(page, idx, val) {
+  const inp = page.$$(".ans-input")[idx];
+  inp.value = val;
+  inp.dispatchEvent(new page.ctx.window.Event("input", { bubbles: true }));
+}
+function ansSub(page) {
+  return page.$("[data-ans-submit]");
+}
+
+/* ── 1. CSS 語法與計算樣式 ─────────────────────────────────────────────── */
+section("CSS 語法與樣式（style.css）");
+ok(cssBracesBalanced(cssText), "assets/style.css 大括號 { } 全程平衡且無多餘閉合");
+
+const cssQ1Hide = bootCss("quiz.html", "?c=school-b-p1&p=1", null, "hide");
+ok(cssDisp(cssQ1Hide, ".sol-card .sol-extra") === "none", "收起題解時 .sol-extra 計算樣式為 none");
+ok(cssDisp(cssQ1Hide, ".answer-box.sol-answer") === "none", "收起題解時 .answer-box.sol-answer 計算樣式為 none");
+ok(cssDisp(cssQ1Hide, ".q-stem .l-zh") !== "none" && cssDisp(cssQ1Hide, ".q-stem .l-en") !== "none",
+  "both 模式下 .l-zh 與 .l-en 皆可見");
+cssQ1Hide.$$(".langbar button")[0].click();
+ok(cssQ1Hide.lang() === "zh" && cssDisp(cssQ1Hide, ".q-stem .l-en") === "none" && cssDisp(cssQ1Hide, ".q-stem .l-zh") !== "none",
+  "zh 模式下只顯示 .l-zh、隱藏 .l-en");
+cssQ1Hide.$$(".langbar button")[1].click();
+ok(cssQ1Hide.lang() === "en" && cssDisp(cssQ1Hide, ".q-stem .l-zh") === "none" && cssDisp(cssQ1Hide, ".q-stem .l-en") !== "none",
+  "en 模式下只顯示 .l-en、隱藏 .l-zh");
+cssQ1Hide.dom.window.close();
+
+const cssQ1Show = bootCss("quiz.html", "?c=school-b-p1&p=1", null, "show");
+ok(cssDisp(cssQ1Show, ".sol-card .sol-extra") !== "none", "顯示題解時 .sol-extra 可見");
+ok(cssDisp(cssQ1Show, ".answer-box.sol-answer") !== "none", "顯示題解時 .answer-box.sol-answer 可見");
+cssQ1Show.dom.window.close();
+
+/* ── 2. 站點與資料結構檢查 ─────────────────────────────────────────────── */
+const index = loadJsData("data/index.js").S5A_INDEX;
+const figs = loadJsData("data/figures.js").S5A_FIGURES;
 
 section("站點（index）");
 ok(index && index.site, "index.site 存在");
@@ -55,11 +201,12 @@ ok(meta.answerInput === true, "開啟輸入答案核對");
 ok(Array.isArray(meta.qids) && meta.qids.length === 19, "qids 有 19 題");
 
 section("圖形（figures）");
-["numline-q7", "graph-q5", "q8-triangle"].forEach((k) => {
+["numline-q7", "graph-q5", "q8-triangle", "q9-table", "q13-stemleaf", "graph-q14",
+  "q15-tree", "q18-triangle", "q18b-cross", "graph-q19"].forEach((k) => {
   ok(figs && figs[k] && figs[k].svg, k + " 有 SVG");
 });
 
-const part = loadJs("data/school-b-p1.js").S5A_PART_SCHOOL_B_P1;
+const part = loadJsData("data/school-b-p1.js").S5A_PART_SCHOOL_B_P1;
 section("課題資料（school-b-p1）");
 ok(part && part.id === "school-b-p1", "part id 正確");
 ok(Array.isArray(part.sections) && part.sections.length === 3, "有 3 個 section（A1/A2/B）");
@@ -72,7 +219,6 @@ part.sections.forEach((s) => {
 });
 ok(allQuestions.length === 19, "全卷 19 題");
 
-section("逐題檢查");
 let totalMarks = 0;
 const numericInputs = {
   Q3: "126", Q5: "10", Q6: "648", Q8: "8.64", Q9: "0.907",
@@ -100,7 +246,6 @@ allQuestions.forEach((q) => {
 });
 ok(totalMarks === 105, "全卷 105 分（" + totalMarks + "）");
 
-/* 指定數值答案的 input 對得上 */
 function findQ(code) { return allQuestions.find((q) => q.code === code); }
 Object.entries(numericInputs).forEach(([code, val]) => {
   const q = findQ(code);
@@ -111,11 +256,131 @@ ok(findQ("Q1").answers.every((a) => a.input == null), "Q1（符號答案）無�
 ok(findQ("Q12").answers.some((a) => a.input === "13"), "Q12(b) input = 13");
 ok(findQ("Q12").answers.some((a) => a.input === "8"), "Q12(c) input = 8");
 ok(findQ("Q8").solution.alt && findQ("Q8").solution.alt.length === 1, "Q8 有另一做法 alt");
-
-/* 圖形引用要對得上 figures.json */
 ok(Array.isArray(findQ("Q7").figures) && findQ("Q7").figures[0] === "numline-q7", "Q7 引用 numline-q7");
 ok(Array.isArray(findQ("Q5").figures) && findQ("Q5").figures[0] === "graph-q5", "Q5 引用 graph-q5");
 ok(Array.isArray(findQ("Q8").figures) && findQ("Q8").figures[0] === "q8-triangle", "Q8 引用 q8-triangle");
+
+/* ── 3. 首頁 DOM 檢查 ──────────────────────────────────────────────────── */
+section("首頁 DOM（index.html）");
+const home = boot("index.html", "");
+ok(home.$$("#parts .part-btn").length === 1, "首頁「模擬卷檢討」列 1 份模擬卷");
+ok(!!home.$(".hero h1 .l-zh") && /文憑試模擬卷精研站/.test(home.$(".hero h1 .l-zh").textContent) &&
+  /DSE Mock Fighter/.test(home.$(".hero h1 .l-en").textContent), "首頁主標題中英正確");
+ok(!!home.$(".part-btn .ring"), "課題卡有進度環");
+const qMeta = (home.$(".part-btn .t-meta") || {}).textContent || "";
+ok(/19 題/.test(qMeta) && /105 分/.test(qMeta), "課題卡顯示 19 題與 105 分");
+ok(home.$$(".langbar button").length === 3, "語言切換有 3 個選項（中文／EN／中英）");
+ok(home.lang() === "both", "預設語言為 both");
+home.$$(".langbar button")[1].click();
+ok(home.lang() === "en" && home.ctx.window.localStorage.getItem(LANG_KEY) === "en",
+  "按 EN 後寫入 localStorage 並更新 data-lang");
+ok(!!home.$("#reset"), "有清除進度按鈕");
+ok(!!home.$("#coming-soon").textContent.trim(), "有「之後會加」說明");
+const startBtn = home.$("#start-panel .btn-primary");
+ok(!!startBtn, "首頁有開始按鈕");
+startBtn.click();
+ok(home.ctx.window.__S5A_LAST_NAV === "quiz.html?c=school-b-p1&p=1", "開始按鈕跳至第一題");
+home.dom.window.close();
+
+const homeContinue = boot("index.html", "", JSON.stringify({ done: { "sb-p1-q1": true } }));
+ok(/q2/i.test((homeContinue.$("#start-panel") || {}).textContent || "") &&
+  /繼續這一題/.test((homeContinue.$("#start-panel") || {}).textContent || ""),
+  "有進度時「接下來」指向下一未掌握題 Q2");
+homeContinue.dom.window.close();
+
+const vIndex = (/window\.__V = "([0-9a-f]{8})"/.exec(read("index.html")) || [])[1];
+const vQuiz = (/window\.__V = "([0-9a-f]{8})"/.exec(read("quiz.html")) || [])[1];
+ok(!!vIndex && vIndex === vQuiz, "index.html 與 quiz.html 版本戳一致（" + vIndex + "）");
+
+/* ── 4. 測驗總覽頁 DOM 檢查 ────────────────────────────────────────────── */
+section("測驗總覽頁（quiz.html?c=school-b-p1&p=0）");
+const ov = boot("quiz.html", "?c=school-b-p1&p=0");
+ok(ov.doc.body.getAttribute("data-sol") === "hide", "首次進入預設收起題解");
+ok(ov.$$("#pagenav .pg").length === 20, "分頁列 = 總覽 + 19 題");
+ok(ov.$$("#pagenav .pg-sec").length === 3, "分頁列有 A1 / A2 / B 三個分部");
+const ovCur = ov.$("#pagenav .pg.current");
+ok(!!ovCur && ovCur.getAttribute("aria-current") === "page", "總覽頁標有 aria-current=page");
+ok(!!ov.$(".mark-legend") && /method mark/.test(ov.$(".mark-legend").textContent), "總覽有評分代號圖例");
+ok(ov.$$(".katex-error").length === 0, "總覽頁 KaTeX 零錯誤");
+ov.dom.window.close();
+
+/* ── 5. 全卷 19 題 × 3 種語言模式 DOM + KaTeX + 作答核對 ───────────────── */
+section("全卷 19 題 × (zh / en / both) DOM 與 KaTeX 渲染");
+let allRenderOk = true;
+let katexTotal = 0;
+let katexErrors = 0;
+let rawDollarLeaks = [];
+let answerInputChecks = 0;
+let answerInputPass = true;
+let footArrowOk = true;
+
+const countOf = (s, ch) => (s.match(new RegExp(ch, "g")) || []).length;
+
+for (let p = 1; p <= allQuestions.length; p++) {
+  const q = allQuestions[p - 1];
+  for (const lang of ["zh", "en", "both"]) {
+    const page = boot("quiz.html", "?c=school-b-p1&p=" + p, null, "show", lang);
+    const katexCount = page.$$(".katex").length;
+    const errNodes = page.$$(".katex-error");
+    katexTotal += katexCount;
+    if (errNodes.length > 0) {
+      katexErrors += errNodes.length;
+      console.error("  ✗ " + q.code + " (" + lang + ") KaTeX error:", errNodes.map((n) => n.textContent));
+    }
+    const stepCount = page.$$(".sol-card .steps .step").length;
+    const hasCard = !!page.$('.q-card[data-qid="' + q.id + '"]');
+    const hasSol = !!page.$(".sol-card");
+    const hasAns = !!page.$(".answer-box");
+    const hasTip = !!page.$(".sol-card .tip");
+    if (!hasCard || !hasSol || !hasAns || !hasTip || stepCount !== q.solution.steps.length || katexCount === 0) {
+      allRenderOk = false;
+      console.error("  ✗ " + q.code + " (" + lang + ") DOM mismatch: card=" + hasCard + " sol=" + hasSol +
+        " steps=" + stepCount + "/" + q.solution.steps.length + " katex=" + katexCount);
+    }
+
+    // 確認沒有未渲染的 $ 符號洩漏到 DOM 文字（忽略轉義貨幣 .cur 與已渲染的 .katex）
+    page.$$(".q-stem, .q-parts, .sol-card .why, .sol-card .trap, .sol-card .tip").forEach((node) => {
+      const clone = node.cloneNode(true);
+      clone.querySelectorAll(".katex, annotation, .cur").forEach((k) => k.remove());
+      const txt = (clone.textContent || "").replace(/\\\$/g, "");
+      if (txt.includes("$")) {
+        rawDollarLeaks.push(q.code + " (" + lang + "): " + txt.slice(0, 60));
+      }
+    });
+
+    if (lang === "both") {
+      const foot = (page.$(".foot-nav") || {}).textContent || "";
+      if (countOf(foot, "←") > 2 || countOf(foot, "→") > 1 || countOf(foot, "✓") > 0) {
+        footArrowOk = false;
+      }
+      if (!page.$('.foot-nav .btn .arw[aria-hidden="true"]')) {
+        footArrowOk = false;
+      }
+      // 驗證可輸入數字答案（answerInput）
+      const numeric = (q.answers || []).filter((a) => a.input != null);
+      if (page.$$(".ans-input").length !== numeric.length) {
+        answerInputPass = false;
+      } else if (numeric.length > 0) {
+        answerInputChecks++;
+        ansType(page, 0, "999999");
+        ansSub(page).click();
+        if ((page.store().done || {})[q.id]) answerInputPass = false;
+        numeric.forEach((a, i) => ansType(page, i, a.input));
+        ansSub(page).click();
+        if (page.$$(".ans-input").some((n) => !n.disabled) || !(page.store().done || {})[q.id]) {
+          answerInputPass = false;
+        }
+      }
+    }
+    page.dom.window.close();
+  }
+}
+
+ok(allRenderOk, "19 題 × 3 語言模式全部完整渲染（題幹、步驟、答案欄、技巧、KaTeX）");
+ok(katexErrors === 0, "全卷 19 題 × 3 模式 KaTeX 錯誤數 = 0（共渲染 " + katexTotal + " 個數學式）");
+ok(rawDollarLeaks.length === 0, "無未渲染的裸 $ 洩漏（" + (rawDollarLeaks[0] || "0 處") + "）");
+ok(answerInputChecks >= 10 && answerInputPass, "answerInput 全部題目拒絕錯誤答案並接受正確輸入（檢查 " + answerInputChecks + " 題）");
+ok(footArrowOk, "both 模式下底欄導航箭頭無重複且具 aria-hidden");
 
 console.log("\n──────────────────────────────");
 if (failures) {
