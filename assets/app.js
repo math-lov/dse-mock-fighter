@@ -127,7 +127,7 @@
     startBrowse: { zh: "看全部課題", en: "Browse all topics" },
     startDone: { zh: "全部題目都已掌握", en: "Every question is mastered" },
     startDoneNote: { zh: "可以隨時重溫任何一份卷。", en: "You can revisit any paper at any time." },
-    startDoneAction: { zh: "重溫測驗檢討", en: "Review a quiz" },
+    startDoneAction: { zh: "重溫模擬卷檢討", en: "Review a mock paper" },
     chapterMore: { zh: "這一章怎樣溫習", en: "How this chapter works" },
     /* 全班表現（part.classPerf ＋ 每題 q.classPerf）：總覽頁統計表與每題的 chips */
     classPerf: { zh: "全班表現", en: "Class performance" },
@@ -2775,7 +2775,7 @@
         hr.appendChild(hb);
       } else {
         var hc = el("div", "hint-count");
-        hc.appendChild(pairSpan(UI.hintsDone));
+        setPairLines(hc, UI.hintsDone);
         hr.appendChild(hc);
       }
       /* 做完想對答案：按一下只揭曉答案欄（不揭步驟） */

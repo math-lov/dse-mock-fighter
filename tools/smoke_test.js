@@ -329,12 +329,19 @@ ok(/q2/i.test((homeContinue.$("#start-panel") || {}).textContent || "") &&
   "有進度時「接下來」指向下一未掌握題 Q2");
 homeContinue.dom.window.close();
 
+const allDoneMap = Object.fromEntries(meta.qids.map((id) => [id, true]));
+const homeDone = boot("index.html", "", JSON.stringify({ done: allDoneMap }));
+const doneAct = homeDone.$("#start-panel .btn-primary");
+ok(!!doneAct && /重溫模擬卷檢討/.test(doneAct.textContent) && /Review a mock paper/.test(doneAct.textContent),
+  "全部題目掌握後「接下來」顯示「重溫模擬卷檢討 / Review a mock paper」");
+homeDone.dom.window.close();
+
 const vIndex = (/window\.__V = "([0-9a-f]{8})"/.exec(read("index.html")) || [])[1];
 const vQuiz = (/window\.__V = "([0-9a-f]{8})"/.exec(read("quiz.html")) || [])[1];
 ok(!!vIndex && vIndex === vQuiz, "index.html 與 quiz.html 版本戳一致（" + vIndex + "）");
 
-/* ── 4. 測驗總覽頁 DOM 檢查 ────────────────────────────────────────────── */
-section("測驗總覽頁（quiz.html?c=school-b-p1&p=0）");
+/* ── 4. 模擬卷總覽頁 DOM 檢查 ────────────────────────────────────────────── */
+section("模擬卷總覽頁（quiz.html?c=school-b-p1&p=0）");
 const ov = boot("quiz.html", "?c=school-b-p1&p=0");
 ok(ov.doc.body.getAttribute("data-sol") === "hide", "首次進入預設收起題解");
 ok(ov.$$("#pagenav .pg").length === 20, "分頁列 = 總覽 + 19 題");
@@ -552,8 +559,10 @@ ok(!pk.$(".answer-box.sol-answer").classList.contains("on") && cssDisp(pk, ".ans
 
 // 逐一按完所有提示後顯示 hintsDone
 for (let i = 1; i < 8; i++) pk.$("[data-hint]").click();
-ok(pk.$$(".sol-card .steps .step").length === 8 && !pk.$("[data-hint]") && !!pk.$(".sol-gate .hint-count"),
-  "全部提示揭曉完畢後顯示 .hint-count（UI.hintsDone）");
+ok(pk.$$(".sol-card .steps .step").length === 8 && !pk.$("[data-hint]") && !!pk.$(".sol-gate .hint-count") &&
+  pk.$(".sol-gate .hint-count .bi > .l-zh")?.tagName === "DIV" &&
+  pk.$(".sol-gate .hint-count .bi > .l-en")?.tagName === "DIV",
+  "全部提示揭曉完畢後顯示 .hint-count（UI.hintsDone，且中英各為 div）");
 
 // 按 [data-all-steps] 展開全部題解與 .sol-extra（traps、tip、alt）
 pk.$("[data-all-steps]").click();

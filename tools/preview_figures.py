@@ -12,24 +12,11 @@ import subprocess
 import sys
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHARED_NODE_MODULES = "/home/t073/CodeBuddy/mock/node_modules"
 
 NODE_SCRIPT = r"""
 const fs = require("fs");
 const path = require("path");
-function needResvg() {
-  try {
-    return require("@resvg/resvg-js");
-  } catch (e) {
-    const extra = (process.env.NODE_PATH || "").split(path.delimiter).filter(Boolean);
-    for (const dir of extra) {
-      const p = path.join(dir, "@resvg/resvg-js");
-      if (fs.existsSync(p)) return require(p);
-    }
-    throw e;
-  }
-}
-const { Resvg } = needResvg();
+const { Resvg } = require("@resvg/resvg-js");
 const figsPath = process.argv[1];
 const outDir = process.argv[2];
 const txt = fs.readFileSync(figsPath, "utf8");
@@ -54,9 +41,9 @@ def render_with_resvg(figs_path: str, out: str) -> int:
         return 1
     env = os.environ.copy()
     paths = [p for p in env.get("NODE_PATH", "").split(os.pathsep) if p]
-    for candidate in (os.path.join(BASE, "node_modules"), SHARED_NODE_MODULES):
-        if os.path.isdir(candidate) and candidate not in paths:
-            paths.append(candidate)
+    local_modules = os.path.join(BASE, "node_modules")
+    if os.path.isdir(local_modules) and local_modules not in paths:
+        paths.append(local_modules)
     if paths:
         env["NODE_PATH"] = os.pathsep.join(paths)
     proc = subprocess.run(
@@ -71,14 +58,15 @@ def main() -> int:
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(BASE, "tools", "_preview")
     os.makedirs(out, exist_ok=True)
     figs_path = os.path.join(BASE, "data", "figures.js")
-    with open(figs_path, encoding="utf-8") as f:
-        txt = f.read()
-    figs = json.loads(txt[txt.index("{"):txt.rindex("}") + 1])
 
     try:
         import pymupdf  # noqa: PLC0415
     except ImportError:
         return render_with_resvg(figs_path, out)
+
+    with open(figs_path, encoding="utf-8") as f:
+        txt = f.read()
+    figs = json.loads(txt[txt.index("{"):txt.rindex("}") + 1])
 
     for fid, f in figs.items():
         svg = f["svg"]

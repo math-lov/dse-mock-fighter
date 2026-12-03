@@ -1329,7 +1329,7 @@
                   "en": "(a) Step 1 · Find equal angles from the parallel lines"
                 },
                 "math": "\\angle ABE = \\angle DCE \\ \\ (\\text{alt. }\\angle\\text{s},\\ AB \\mathbin{//} CD)",
-                "zh": "$AB \\parallel CD$，而 $BC$ 係截線，所以內錯角相等：$\\angle ABE = \\angle DCE$。",
+                "zh": "$AB \\mathbin{//} CD$，而 $BC$ 係截線，所以內錯角相等：$\\angle ABE = \\angle DCE$。",
                 "en": "Since AB is parallel to CD and BC is a transversal, the alternate angles are equal: ∠ABE = ∠DCE."
               },
               {
@@ -1636,7 +1636,7 @@
                   "zh": "(b) 第 3 步 · 代入標準差公式",
                   "en": "(b) Step 3 · Apply the standard-deviation formula"
                 },
-                "math": "s = 10:\\ \\text{s.d.} = \\sqrt{\\dfrac{104}{29} - \\left(\\dfrac{48}{29}\\right)^2} \\approx 0.92011\\ldots\ns = 11:\\ \\text{s.d.} = \\sqrt{\\dfrac{108}{30} - \\left(\\dfrac{50}{30}\\right)^2} \\approx 0.90676\\ldots",
+                "math": "s = 10:\\ \\text{s.d.} = \\sqrt{\\dfrac{104}{29} - \\left(\\dfrac{48}{29}\\right)^2}\n\\approx 0.92011\\ldots\ns = 11:\\ \\text{s.d.} = \\sqrt{\\dfrac{108}{30} - \\left(\\dfrac{50}{30}\\right)^2}\n\\approx 0.90676\\ldots",
                 "zh": "套用標準差公式 $\\text{s.d.} = \\sqrt{\\dfrac{\\Sigma x^2}{n} - \\left(\\dfrac{\\Sigma x}{n}\\right)^2}$：當 $s = 10$（$n = 29$）時約為 $0.92011\\ldots$；當 $s = 11$（$n = 30$）時約為 $0.90676\\ldots$。",
                 "en": "Apply s.d. = √(Σx²/n − (Σx/n)²). For s = 10 (n = 29), this gives 0.92011…; for s = 11 (n = 30), it gives 0.90676…",
                 "marking": "(1A)"
@@ -2071,9 +2071,9 @@
                   "zh": "(a) 第 3 步 · 用餘式定理 f(2) = -9",
                   "en": "(a) Step 3 · Apply the remainder theorem f(2) = -9"
                 },
-                "math": "f(2) = [2(2)^2+3(2)-5](4p+2q+5) + [4(2)+10] = -9\n9(4p + 2q + 5) + 18 = -9 \\Rightarrow 2p + q = -4",
+                "math": "f(2) = [2(2)^2+3(2)-5](4p+2q+5) + [4(2)+10]\n= 9(4p + 2q + 5) + 18 = -9\n\\Rightarrow 4p + 2q + 5 = -3\n\\Rightarrow 2p + q = -4",
                 "zh": "因 $f(x)$ 除以 $x - 2$ 餘 $-9$，由餘式定理知 $f(2) = -9$。把 $x = 2$ 與 $r = 5$ 代入恆等式：$9(4p + 2q + 5) + 18 = -9$，減 18 後除以 9 得 $4p + 2q + 5 = -3$，即 $4p + 2q = -8$，約簡得 $2p + q = -4$。",
-                "en": "Since the remainder when dividing f(x) by x - 2 is -9, the remainder theorem gives f(2) = -9. Substituting x = 2 and r = 5 gives 9(4p + 2q + 5) + 18 = -9, so 9(4p + 2q + 5) = -27, which reduces to 4p + 2q = -8, or 2p + q = -4.",
+                "en": "Since the remainder when dividing f(x) by x - 2 is -9, the remainder theorem gives f(2) = -9. Substituting x = 2 and r = 5 gives 9(4p + 2q + 5) + 18 = -9, so 4p + 2q + 5 = -3, which reduces to 4p + 2q = -8, or 2p + q = -4.",
                 "marking": "(1M)"
               },
               {
@@ -2082,7 +2082,7 @@
                   "zh": "(a) 第 4 步 · 解 p、q 並寫出商式",
                   "en": "(a) Step 4 · Solve for p and q to find the quotient"
                 },
-                "math": "5p - 3(-4 - 2p) = 34 \\Rightarrow 11p = 22 \\Rightarrow p = 2,\\ q = -8\n\\text{Quotient} = 2x^2 - 8x + 5",
+                "math": "5p - 3(-4 - 2p) = 34\n\\Rightarrow 11p = 22\n\\Rightarrow p = 2,\\ q = -8\n\\text{Quotient} = 2x^2 - 8x + 5",
                 "zh": "由 $2p + q = -4$ 得 $q = -4 - 2p$，代入 $5p - 3q = 34$：$5p - 3(-4 - 2p) = 34$，即 $11p + 12 = 34$，解得 $p = 2$、$q = -8$。因此商式是 $2x^2 - 8x + 5$。",
                 "en": "From 2p + q = -4 we have q = -4 - 2p. Substituting into 5p - 3q = 34 gives 5p - 3(-4 - 2p) = 34, so 11p = 22 and p = 2, giving q = -8. Therefore, the quotient is 2x² - 8x + 5.",
                 "marking": "(1A)",
@@ -2356,7 +2356,7 @@
                   "zh": "(a) 第 2 步 · 大圓錐體積減去小圓錐體積",
                   "en": "(a) Step 2 · Subtract the small cone's volume from the whole cone's"
                 },
-                "math": "V_Y = \\frac{1}{3}\\pi(3r)^2(3r) - \\frac{1}{3}\\pi r^2(r) = 9\\pi r^3 - \\frac{1}{3}\\pi r^3",
+                "math": "V_Y = \\frac{1}{3}\\pi(3r)^2(3r) - \\frac{1}{3}\\pi r^2(r)\n= 9\\pi r^3 - \\frac{1}{3}\\pi r^3",
                 "zh": "圓台體積等於大圓錐減去小圓錐 $X$：大圓錐體積 $= \\frac{1}{3}\\pi(3r)^2(3r) = 9\\pi r^3$，小圓錐體積 $= \\frac{1}{3}\\pi r^2(r) = \\frac{1}{3}\\pi r^3$。",
                 "en": "The volume of frustum Y equals the whole cone minus cone X: the whole cone has volume ⅓π(3r)²(3r) = 9πr³, and cone X has volume ⅓πr²(r) = ⅓πr³.",
                 "marking": "(1M)"
@@ -2381,7 +2381,7 @@
                   "zh": "(b) · 體積守恆求半球體數目 k",
                   "en": "(b) · Equate volumes to find k"
                 },
-                "math": "\\frac{26}{3}\\pi r^3 = k \\times \\frac{1}{2}\\left(\\frac{4}{3}\\pi r^3\\right) = \\frac{2}{3}k\\pi r^3 \\Rightarrow k = 13",
+                "math": "\\frac{26}{3}\\pi r^3 = k \\times \\frac{1}{2}\\left(\\frac{4}{3}\\pi r^3\\right)\n= \\frac{2}{3}k\\pi r^3\n\\Rightarrow k = 13",
                 "zh": "一個半徑為 $r$ 的半球體體積 $= \\frac{1}{2} \\times \\frac{4}{3}\\pi r^3 = \\frac{2}{3}\\pi r^3$。熔化重鑄前後總體積相等，故 $\\frac{26}{3}\\pi r^3 = k \\times \\frac{2}{3}\\pi r^3$，約去 $\\frac{2}{3}\\pi r^3$ 得 $k = 13$。",
                 "en": "One hemisphere of radius r has volume ½ × (4/3)πr³ = (2/3)πr³. Since melting preserves total volume, (26/3)πr³ = k × (2/3)πr³, which simplifies to k = 13.",
                 "marking": "(1M)(1A)",
@@ -2395,7 +2395,7 @@
                   "zh": "(c) 第 1 步 · 求圓台 Y 的總表面面積（保留精確根式與 π）",
                   "en": "(c) Step 1 · Find the exact total surface area of frustum Y"
                 },
-                "math": "l_X = \\sqrt{r^2+r^2} = \\sqrt{2}r,\\quad l_{\\text{whole}} = \\sqrt{(3r)^2+(3r)^2} = 3\\sqrt{2}r\n\\text{Area of } Y = \\pi r^2 + \\pi(3r)^2 + [\\pi(3r)(3\\sqrt{2}r) - \\pi r(\\sqrt{2}r)]\n= (10 + 8\\sqrt{2})\\pi r^2",
+                "math": "l_X = \\sqrt{r^2+r^2} = \\sqrt{2}r\nl_{\\text{whole}} = \\sqrt{(3r)^2+(3r)^2} = 3\\sqrt{2}r\n\\text{Curved area} = [\\pi(3r)(3\\sqrt{2}r) - \\pi r(\\sqrt{2}r)]\n= 9\\sqrt{2}\\pi r^2 - \\sqrt{2}\\pi r^2 = 8\\sqrt{2}\\pi r^2\n\\text{Area of } Y = \\pi r^2 + \\pi(3r)^2 + 8\\sqrt{2}\\pi r^2\n= (10 + 8\\sqrt{2})\\pi r^2",
                 "zh": "圓台 $Y$ 的總表面面積由上底圓、下底圓與側面曲面組成：上底面積 $= \\pi r^2$，下底面積 $= \\pi(3r)^2 = 9\\pi r^2$。由畢氏定理，小圓錐斜高 $l_X = \\sqrt{r^2+r^2} = \\sqrt{2}r$，大圓錐斜高 $l_{\\text{whole}} = \\sqrt{(3r)^2+(3r)^2} = 3\\sqrt{2}r$，故側面曲面面積 $= \\pi(3r)(3\\sqrt{2}r) - \\pi r(\\sqrt{2}r) = 9\\sqrt{2}\\pi r^2 - \\sqrt{2}\\pi r^2 = 8\\sqrt{2}\\pi r^2$。三部分相加得 $(10 + 8\\sqrt{2})\\pi r^2$。",
                 "en": "The total surface area of Y consists of the upper base (πr²), the lower base (π(3r)² = 9πr²), and the curved surface. By Pythagoras' theorem, the slant height of cone X is √(r²+r²) = √2 r and of the whole cone is √((3r)²+(3r)²) = 3√2 r. Thus the curved surface area of Y is π(3r)(3√2 r) - πr(√2 r) = 8√2 πr². Adding all parts gives (10 + 8√2)πr².",
                 "marking": "(1M)"
@@ -3063,7 +3063,7 @@
                   "zh": "(a) 第 1 步 · 算出盒 A 總球數與非紅球數",
                   "en": "(a) Step 1 · Count total and non-red balls in box A"
                 },
-                "math": "n(A) = 3 + 7 + 5 = 15,\\quad n(\\text{not red in } A) = 7 + 5 = 12",
+                "math": "n(A) = 3 + 7 + 5 = 15\nn(\\text{not red in } A) = 7 + 5 = 12",
                 "zh": "盒 $A$ 共有 $3 + 7 + 5 = 15$ 個球，其中非紅球（藍球或白球）共有 $7 + 5 = 12$ 個。盒 $B$ 起初只有 5 個紅球，因此只有從盒 $A$ 移入藍球或白球時，盒 $B$ 才會出現非紅球。",
                 "en": "Box A has 3 + 7 + 5 = 15 balls in total, of which 7 + 5 = 12 are non-red (blue or white). Since box B initially holds only 5 red balls, box B can contain a non-red ball only if a blue or white ball is moved from A."
               },
@@ -3082,7 +3082,7 @@
                   "zh": "(a) 第 3 步 · 將互斥路徑的概率相加",
                   "en": "(a) Step 3 · Add the mutually exclusive paths"
                 },
-                "math": "P(\\text{Not red from } B) = \\frac{7}{15} \\times \\frac{1}{6} + \\frac{5}{15} \\times \\frac{1}{6}\n= \\frac{7 + 5}{15} \\times \\frac{1}{6} = \\frac{12}{15} \\times \\frac{1}{6} = \\frac{2}{15}",
+                "math": "P(\\text{Not red from } B)\n= \\frac{7}{15} \\times \\frac{1}{6} + \\frac{5}{15} \\times \\frac{1}{6}\n= \\frac{7 + 5}{15} \\times \\frac{1}{6}\n= \\frac{12}{15} \\times \\frac{1}{6} = \\frac{2}{15}",
                 "zh": "「A 抽藍再抽非紅」與「A 抽白再抽非紅」是互斥事件，將兩者相加：$\\frac{7}{90} + \\frac{5}{90} = \\frac{12}{90} = \\frac{2}{15}$。",
                 "en": "Because the blue and white branches are mutually exclusive, add their probabilities: 7/90 + 5/90 = 12/90 = 2/15.",
                 "marking": "(1A)",
@@ -4038,7 +4038,7 @@
                   "zh": "(a) 第 1 步 · 用配方法求頂點 Q",
                   "en": "(a) Step 1 · Complete the square to find Q"
                 },
-                "math": "\\mathrm{f}(x) = x^2 - 4k^2 x + (2k^2)^2 - (2k^2)^2 + 4k^4 + 2k\n= (x - 2k^2)^2 + 2k\n\\Rightarrow Q = (2k^2,\\ 2k)",
+                "math": "\\mathrm{f}(x)\n= x^2 - 4k^2 x + (2k^2)^2 - (2k^2)^2 + 4k^4 + 2k\n= (x - 2k^2)^2 + 2k\n\\Rightarrow Q = (2k^2,\\ 2k)",
                 "zh": "將 $x$ 的係數 $-4k^2$ 折半得 $-2k^2$，補上並減去 $(2k^2)^2 = 4k^4$。常數項 $-4k^4 + 4k^4$ 抵銷後得 $\\mathrm{f}(x) = (x - 2k^2)^2 + 2k$，因此頂點為 $Q(2k^2, 2k)$。",
                 "en": "Take half of the x-coefficient (−2k²), then add and subtract (2k²)² = 4k⁴. The 4k⁴ terms cancel to leave f(x) = (x − 2k²)² + 2k, so the vertex is Q(2k², 2k).",
                 "marking": "(1M)(1A)",
@@ -4051,7 +4051,7 @@
                   "zh": "(b) 第 1 步 · 用圖像變換直接寫出 R 的坐標",
                   "en": "(b) Step 1 · Write down R by graph transformation"
                 },
-                "math": "Q(2k^2,\\ 2k) \\mapsto \\left(\\frac{2k^2}{3},\\ 2k\\right) \\mapsto R\\left(\\frac{2k^2}{3},\\ -2k\\right)",
+                "math": "Q(2k^2,\\ 2k) \\mapsto \\left(\\frac{2k^2}{3},\\ 2k\\right)\n\\mapsto R\\left(\\frac{2k^2}{3},\\ -2k\\right)",
                 "zh": "由 $y = \\mathrm{f}(x)$ 變換至 $y = -\\mathrm{f}(3x)$，圖像先沿水平方向壓縮至 $\\frac{1}{3}$（橫坐標除以 $3$），再沿 $x$ 軸反射（縱坐標取負）。因此頂點 $Q(2k^2, 2k)$ 直接變換為 $R\\left(\\frac{2k^2}{3}, -2k\\right)$。",
                 "en": "Transforming y = f(x) into y = −f(3x) compresses the graph horizontally by a factor of 3 (dividing x by 3) and reflects it across the x-axis (negating y). Thus vertex Q(2k², 2k) maps directly to R(2k²/3, −2k).",
                 "marking": "(1A)",
@@ -4100,7 +4100,7 @@
                   "zh": "(d)(ii) 第 1 步 · 代入 k 求三頂點與邊長，驗證 ∠QOR = 90°",
                   "en": "(d)(ii) Step 1 · Find vertices, side lengths, and verify ∠QOR = 90°"
                 },
-                "math": "Q = (6,\\ 2\\sqrt{3}),\\quad R = (2,\\ -2\\sqrt{3})\nOQ = \\sqrt{6^2 + (2\\sqrt{3})^2} = 4\\sqrt{3}\nOR = \\sqrt{2^2 + (-2\\sqrt{3})^2} = 4\nQR = \\sqrt{(6 - 2)^2 + (2\\sqrt{3} + 2\\sqrt{3})^2} = 8\nOQ^2 + OR^2 = 48 + 16 = 64 = QR^2 \\Rightarrow \\angle QOR = 90^\\circ",
+                "math": "Q = (6,\\ 2\\sqrt{3}),\\quad R = (2,\\ -2\\sqrt{3})\nOQ = \\sqrt{6^2 + (2\\sqrt{3})^2} = 4\\sqrt{3}\nOR = \\sqrt{2^2 + (-2\\sqrt{3})^2} = 4\nQR = \\sqrt{(6 - 2)^2 + (2\\sqrt{3} + 2\\sqrt{3})^2}\n= \\sqrt{4^2 + (4\\sqrt{3})^2} = 8\nOQ^2 + OR^2 = 48 + 16 = 64 = QR^2\n\\Rightarrow \\angle QOR = 90^\\circ",
                 "zh": "代入 $k = \\sqrt{3}$ 得 $Q(6, 2\\sqrt{3})$ 及 $R(2, -2\\sqrt{3})$。計算三邊長得 $OQ = 4\\sqrt{3}$、$OR = 4$、$QR = 8$。因 $OQ^2 + OR^2 = 48 + 16 = 64 = QR^2$（或檢查斜率 $m_{OQ} \\cdot m_{OR} = \\frac{1}{\\sqrt{3}}(-\\sqrt{3}) = -1$），證得 $\\triangle QRO$ 在 $O$ 處為直角。",
                 "en": "Substituting k = √3 gives Q(6, 2√3) and R(2, −2√3), with side lengths OQ = 4√3, OR = 4, and QR = 8. Since OQ² + OR² = 48 + 16 = 64 = QR² (or m_OQ · m_OR = −1), △QRO is right-angled at O.",
                 "marking": "(1M)",
@@ -4111,7 +4111,7 @@
                   "zh": "(d)(ii) 第 2 步 · 用切線性質求內切圓半徑 r",
                   "en": "(d)(ii) Step 2 · Find the inradius r via tangent properties"
                 },
-                "math": "OD = OE = r,\\quad QD = QF = 4\\sqrt{3} - r,\\quad RE = RF = 4 - r\n(4\\sqrt{3} - r) + (4 - r) = QR = 8\n\\Rightarrow 4\\sqrt{3} + 4 - 2r = 8 \\Rightarrow r = 2\\sqrt{3} - 2",
+                "math": "OD = OE = r\nQD = QF = 4\\sqrt{3} - r,\\quad RE = RF = 4 - r\n(4\\sqrt{3} - r) + (4 - r) = QR = 8\n\\Rightarrow 4\\sqrt{3} + 4 - 2r = 8\n\\Rightarrow r = 2\\sqrt{3} - 2",
                 "zh": "設內切圓 $C$ 圓心為 $I$、半徑為 $r$，分別與 $OQ$、$OR$、$QR$ 相切於 $D$、$E$、$F$。由於 $ID \\perp OQ$、$IE \\perp OR$、$\\angle QOR = 90^\\circ$ 且 $ID = IE = r$，四邊形 $ODIE$ 為邊長 $r$ 的正方形，故 $OD = OE = r$。由切線性質得 $QF = QD = 4\\sqrt{3} - r$ 及 $RF = RE = 4 - r$，兩者相加等於 $QR = 8$，解得 $r = 2\\sqrt{3} - 2$。",
                 "en": "Let circle C have centre I and radius r, touching OQ, OR, and QR at D, E, and F respectively. Since ID ⊥ OQ, IE ⊥ OR, ∠QOR = 90°, and ID = IE = r, ODIE is a square of side r, so OD = OE = r. By equal tangents from Q and R, QF = 4√3 − r and RF = 4 − r. Summing QF + RF = QR = 8 gives r = 2√3 − 2.",
                 "marking": "(1M)"
@@ -4121,7 +4121,7 @@
                   "zh": "(d)(ii) 第 3 步 · 利用正方形 ODIE 求內心 I 的坐標",
                   "en": "(d)(ii) Step 3 · Locate the incenter I using square ODIE"
                 },
-                "math": "D = \\frac{r}{OQ} Q = \\frac{2\\sqrt{3} - 2}{4\\sqrt{3}}(6,\\ 2\\sqrt{3})\n= (3 - \\sqrt{3},\\ \\sqrt{3} - 1)\nE = \\frac{r}{OR} R = \\frac{2\\sqrt{3} - 2}{4}(2,\\ -2\\sqrt{3})\n= (\\sqrt{3} - 1,\\ \\sqrt{3} - 3)\nI = (x_D + x_E,\\ y_D + y_E) = (2,\\ 2\\sqrt{3} - 4)",
+                "math": "\\frac{r}{OQ} = \\frac{2\\sqrt{3} - 2}{4\\sqrt{3}}\n= \\frac{\\sqrt{3} - 1}{2\\sqrt{3}} = \\frac{3 - \\sqrt{3}}{6}\nD = \\frac{3 - \\sqrt{3}}{6}(6,\\ 2\\sqrt{3})\n= (3 - \\sqrt{3},\\ \\sqrt{3} - 1)\nE = \\frac{r}{OR} R = \\frac{2\\sqrt{3} - 2}{4}(2,\\ -2\\sqrt{3})\n= (\\sqrt{3} - 1,\\ \\sqrt{3} - 3)\nI = (x_D + x_E,\\ y_D + y_E)\n= (2,\\ 2\\sqrt{3} - 4)",
                 "zh": "點 $D$ 在 $OQ$ 上且距 $O(0,0)$ 為 $r$，按比例 $\\frac{OD}{OQ} = \\frac{2\\sqrt{3}-2}{4\\sqrt{3}} = \\frac{3-\\sqrt{3}}{6}$ 求得 $D = (3 - \\sqrt{3},\\ \\sqrt{3} - 1)$；同理點 $E$ 在 $OR$ 上按比例 $\\frac{OE}{OR} = \\frac{\\sqrt{3}-1}{2}$ 求得 $E = (\\sqrt{3} - 1,\\ \\sqrt{3} - 3)$。因正方形 $ODIE$ 的對角線 $OI$ 與 $DE$ 互相平分（中點相同），即 $\\frac{x_I + 0}{2} = \\frac{x_D + x_E}{2}$、$\\frac{y_I + 0}{2} = \\frac{y_D + y_E}{2}$，故圓心為 $I(2,\\ 2\\sqrt{3} - 4)$。",
                 "en": "Point D lies on segment OQ at distance r from O(0, 0), so scaling Q by r/OQ = (3 − √3)/6 gives D = (3 − √3, √3 − 1). Similarly, scaling R by r/OR = (√3 − 1)/2 gives E = (√3 − 1, √3 − 3). Because diagonals OI and DE of square ODIE share the same mid-point, I = (x_D + x_E, y_D + y_E) = (2, 2√3 − 4).",
                 "marking": "(1M)"
