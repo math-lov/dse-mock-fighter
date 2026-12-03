@@ -2365,10 +2365,10 @@
           mm.appendChild(pair(r.move, "span", "parse-move-v"));
           if (r.step) {
             var sp = el("span", "parse-step");
-            sp.appendChild(pairSpan({
-              zh: "→ 題解第 " + r.step + " 步",
-              en: "→ solution step " + r.step
-            }));
+            setPairArrow(sp, {
+              zh: "題解第 " + r.step + " 步",
+              en: "solution step " + r.step
+            }, "→", "start");
             mm.appendChild(sp);
           }
           t.appendChild(mm);
@@ -2622,27 +2622,14 @@
     var shown = solHidden() ? Math.min(store.hints[q.id] || 0, total) : total;
     /* 顯示下一步：佔位卡、提示按鈕與 Enter 鍵共用同一個動作（重畫一次） */
     function revealNext() {
-      if (!solHidden() || shown >= total) { stopAuto(); return; }
+      if (!solHidden() || shown >= total) return;
       store.hints[q.id] = shown + 1;
-      saveStore();
-      if (refresh) refresh();
-    }
-    function revealPrev() {
-      stopAuto();
-      if (!solHidden() || shown <= 0) return;
-      store.hints[q.id] = shown - 1;
-      saveStore();
-      if (refresh) refresh();
-    }
-    function restartSteps() {
-      stopAuto();
-      store.hints[q.id] = 0;
       saveStore();
       if (refresh) refresh();
     }
     var stepsHost = el("div", "steps sol-body");
     var lastPart = null;
-    (solHidden() ? [] : all).forEach(function (st, i) {
+    all.slice(0, shown).forEach(function (st, i) {
       var box = el("div", "step");
       var h = el("h4");
       if (st.part && st.part !== lastPart) {
@@ -2694,101 +2681,6 @@
       }
       stepsHost.appendChild(box);
     });
-    /* 收起題解時：Figure, step by step 播放器（左右分欄，仿 s5a-maths） */
-    if (solHidden()) {
-      var gate = el("div", "sol-gate");
-      gate.setAttribute("role", "group");
-      gate.setAttribute("aria-label", "逐步圖解 / Figure step by step");
-
-      /* 標題 */
-      var hdr = el("div", "sol-player-hdr");
-      hdr.appendChild(pairSpan({ zh: "逐步圖解", en: "FIGURE, STEP BY STEP" }));
-      gate.appendChild(hdr);
-
-      /* 左右分欄 */
-      var pbody = el("div", "sol-player-body");
-      var pleft = el("div", "sol-player-left");
-      var cur = shown > 0 ? all[shown - 1] : null;
-      if (cur && cur.figure) {
-        var fg = figureNode(cur.figure);
-        if (fg) pleft.appendChild(fg);
-      } else if (cur && cur.math) {
-        var bf = el("div", "formula formula-display");
-        formulaBlock(bf, cur.math, true);
-        pleft.appendChild(bf);
-      } else {
-        var ph = el("div", "sol-player-empty");
-        ph.appendChild(pairSpan({ zh: "按「Next step」或「Auto play」開始", en: "Press Next step or Auto play to begin" }));
-        pleft.appendChild(ph);
-      }
-      pbody.appendChild(pleft);
-
-      var pright = el("div", "sol-player-right");
-      var sc = el("div", "sol-player-stepnum");
-      sc.appendChild(pairSpan({ zh: "第 " + shown + " / " + total + " 步", en: "Step " + shown + " of " + total }));
-      pright.appendChild(sc);
-      var prog = el("div", "sol-player-progress");
-      var pfill = el("div", "sol-player-progress-fill");
-      pfill.style.width = (total ? Math.round(shown / total * 100) : 0) + "%";
-      prog.appendChild(pfill);
-      pright.appendChild(prog);
-      if (cur) {
-        pright.appendChild(pair({ zh: cur.zh, en: cur.en }, "div", "why bi"));
-        if (cur.figure && cur.math) {
-          var mline = el("div", "formula");
-          formulaBlock(mline, cur.math, true);
-          pright.appendChild(mline);
-        }
-        if (cur.marking) pright.appendChild(el("span", "marking", cur.marking));
-      } else {
-        pright.appendChild(pair({ zh: "逐步播放：每一步揭曉數學式子同解釋。", en: "Step by step: each step reveals the working and the explanation." }, "div", "bi"));
-      }
-      pbody.appendChild(pright);
-      gate.appendChild(pbody);
-
-      /* Auto play（右置） */
-      var autoRow = el("div", "sol-player-auto");
-      var apb = el("button", "btn btn-sm btn-ghost");
-      function labelAuto() { setPair(apb, AUTO_PLAYING ? { zh: "⏸ 暫停", en: "⏸ Pause" } : { zh: "▶ Auto play", en: "▶ Auto play" }); }
-      labelAuto();
-      apb.onclick = function () {
-        if (AUTO_PLAYING) { stopAuto(); labelAuto(); return; }
-        AUTO_PLAYING = true;
-        revealNext();
-      };
-      autoRow.appendChild(apb);
-      gate.appendChild(autoRow);
-
-      /* Next step（大字主按鈕） */
-      var nb = el("button", "btn btn-primary sol-player-next");
-      nb.appendChild(pairSpan({ zh: "下一步 →", en: "Next step →" }));
-      nb.disabled = shown >= total;
-      nb.onclick = revealNext;
-      gate.appendChild(nb);
-
-      /* Back + Restart（並排） */
-      var br = el("div", "sol-player-br");
-      var bkb = el("button", "btn btn-sm btn-ghost");
-      bkb.appendChild(pairSpan({ zh: "← 上一步", en: "← Back" }));
-      bkb.disabled = shown <= 0;
-      bkb.onclick = revealPrev;
-      br.appendChild(bkb);
-      var rtb = el("button", "btn btn-sm btn-ghost");
-      rtb.appendChild(pairSpan({ zh: "↻ 重播", en: "↻ Restart" }));
-      rtb.disabled = shown <= 0;
-      rtb.onclick = restartSteps;
-      br.appendChild(rtb);
-      gate.appendChild(br);
-
-      card.appendChild(gate);
-      /* 自動播放：清舊計時，再排定下一步 */
-      if (AUTO_TIMER) { clearTimeout(AUTO_TIMER); AUTO_TIMER = null; }
-      if (AUTO_PLAYING && shown < total) {
-        AUTO_TIMER = setTimeout(function () { revealNext(); }, 2200);
-      } else if (AUTO_PLAYING) {
-        stopAuto(); labelAuto();
-      }
-    }
     card.appendChild(stepsHost);
 
     /* 圖／陷阱／技巧：收起題解時一併收起（提示揭曉完才出現） */
@@ -2851,6 +2743,65 @@
       extra.appendChild(ad);
     }
 
+    /* 收起題解時：提示、答案、全部步驟收在同一個 sol-gate。
+       唔再另放虛線「下一步」卡：同一個動作只留一個入口。 */
+    if (solHidden()) {
+      var gate = el("div", "sol-gate");
+      gate.setAttribute("role", "group");
+      gate.setAttribute("aria-label", "題解提示 / Solution hints");
+      gate.appendChild(pair(UI.hint, "div", "sol-hint bi"));
+
+      var gateHead = el("div", "sol-gate-head");
+      var gt = el("b");
+      gt.appendChild(pairSpan({ zh: "要幫忙嗎？", en: "Need a hand?" }));
+      gateHead.appendChild(gt);
+      var gs = el("span", "sol-gate-status");
+      gs.appendChild(pairSpan({
+        zh: "已顯示 " + shown + " / " + total + " 步",
+        en: shown + " / " + total + " steps shown"
+      }));
+      gateHead.appendChild(gs);
+      gate.appendChild(gateHead);
+
+      var hr = el("div", "hint-row");
+      if (shown < total) {
+        var hb = el("button", "btn btn-sm btn-primary");
+        hb.setAttribute("data-hint", String(shown + 1));
+        hb.appendChild(pairSpan({
+          zh: (q.review ? "顯示計算步驟（第 " : "顯示提示（第 ") + (shown + 1) + " / " + total + " 步）",
+          en: (q.review ? "Show worked step (" : "Show hint (step ") + (shown + 1) + " / " + total + ")"
+        }));
+        hb.onclick = revealNext;
+        hr.appendChild(hb);
+      } else {
+        var hc = el("div", "hint-count");
+        hc.appendChild(pairSpan(UI.hintsDone));
+        hr.appendChild(hc);
+      }
+      /* 做完想對答案：按一下只揭曉答案欄（不揭步驟） */
+      var pkb = el("button", "btn btn-sm btn-ghost");
+      pkb.setAttribute("data-peek", "1");
+      function labelPeek() { setPair(pkb, PEEKED[q.id] ? UI.hideAnswer : UI.showAnswer); }
+      labelPeek();
+      pkb.onclick = function () {
+        PEEKED[q.id] = !PEEKED[q.id];
+        var box = qs(".sol-answer");
+        if (box) box.classList.toggle("on", !!PEEKED[q.id]);
+        labelPeek();
+      };
+      hr.appendChild(pkb);
+
+      var ab = el("button", "btn btn-sm btn-ghost");
+      ab.setAttribute("data-all-steps", "1");
+      ab.appendChild(pairSpan(UI.showAllSol));
+      ab.onclick = function () {
+        setSolHidden(false);
+        if (refresh) refresh();
+      };
+      hr.appendChild(ab);
+      gate.appendChild(hr);
+      card.appendChild(gate);
+    }
     /* 鍵盤 Enter 用：還有未顯示的步驟時才生效 */
     STEP_REVEAL = (solHidden() && shown < total) ? revealNext : null;
     return card;
@@ -3059,9 +3010,6 @@
   var META = null;                                   // 目前這份測驗的 meta
   var refreshCurrent = null;                         // 重畫目前這一題（提示／顯示題解用）
   var NO_SCROLL = false;                              // in-place 刷新（提示／切換題解）時不捲頂
-  var AUTO_PLAYING = false;                           // 逐步提示自動播放
-  var AUTO_TIMER = null;                              // 自動播放計時器
-  function stopAuto() { AUTO_PLAYING = false; if (AUTO_TIMER) { clearTimeout(AUTO_TIMER); AUTO_TIMER = null; } }
   var STICKY_SUBMIT = null;                          // 手機固定列要同步的原始提交按鈕
   var STICKY_BTN = null;                             // 手機固定列的提交按鈕
   var STICKY_MO = null;                              // 同步 disabled 狀態的 observer

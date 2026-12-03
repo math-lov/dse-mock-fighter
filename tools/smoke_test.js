@@ -197,8 +197,13 @@ ok(siteSrc.site && siteSrc.site.comingSoon &&
 /* ── 1. CSS 語法與計算樣式 ─────────────────────────────────────────────── */
 section("CSS 語法與樣式（style.css）");
 ok(cssBracesBalanced(cssText), "assets/style.css 大括號 { } 全程平衡且無多餘閉合");
+ok(!/\.sol-player-/.test(cssText), "assets/style.css 已移除所有 .sol-player-* 硬寫色碼樣式");
+ok(!/\.sol-card \.sol-body\s*\{\s*display:\s*none/.test(cssText),
+  "assets/style.css 不可收起 .sol-body（否則 Progressive Reveal 無法顯示步驟）");
 
 const cssQ1Hide = bootCss("quiz.html", "?c=school-b-p1&p=1", null, "hide");
+ok(cssDisp(cssQ1Hide, ".sol-card .sol-body") !== "none", "收起題解時 .sol-body 計算樣式可見");
+ok(cssDisp(cssQ1Hide, ".sol-gate") !== "none", "收起題解時 .sol-gate 計算樣式可見");
 ok(cssDisp(cssQ1Hide, ".sol-card .sol-extra") === "none", "收起題解時 .sol-extra 計算樣式為 none");
 ok(cssDisp(cssQ1Hide, ".answer-box.sol-answer") === "none", "收起題解時 .answer-box.sol-answer 計算樣式為 none");
 ok(cssDisp(cssQ1Hide, ".q-stem .l-zh") !== "none" && cssDisp(cssQ1Hide, ".q-stem .l-en") !== "none",
@@ -345,8 +350,10 @@ let rawDollarLeaks = [];
 let answerInputChecks = 0;
 let answerInputPass = true;
 let footArrowOk = true;
+let buttonArrowOk = true;
 
 const countOf = (s, ch) => (s.match(new RegExp(ch, "g")) || []).length;
+const doubledArrowRe = /(→.*→|←.*←|↻.*↻|✓.*✓)/;
 
 for (let p = 1; p <= allQuestions.length; p++) {
   const q = allQuestions[p - 1];
@@ -359,6 +366,9 @@ for (let p = 1; p <= allQuestions.length; p++) {
       katexErrors += errNodes.length;
       console.error("  ✗ " + q.code + " (" + lang + ") KaTeX error:", errNodes.map((n) => n.textContent));
     }
+    page.$$("button").forEach((btn) => {
+      if (doubledArrowRe.test(btn.textContent || "")) buttonArrowOk = false;
+    });
     const stepCount = page.$$(".sol-card .steps .step").length;
     const hasCard = !!page.$('.q-card[data-qid="' + q.id + '"]');
     const hasSol = !!page.$(".sol-card");
@@ -413,6 +423,21 @@ ok(katexErrors === 0, "全卷 19 題 × 3 模式 KaTeX 錯誤數 = 0（共渲染
 ok(rawDollarLeaks.length === 0, "無未渲染的裸 $ 洩漏（" + (rawDollarLeaks[0] || "0 處") + "）");
 ok(answerInputChecks >= 10 && answerInputPass, "answerInput 全部題目拒絕錯誤答案並接受正確輸入（檢查 " + answerInputChecks + " 題）");
 ok(footArrowOk, "both 模式下底欄導航箭頭無重複且具 aria-hidden");
+ok(buttonArrowOk, "zh / en / both 模式下所有互動按鈕均無重複箭頭或狀態符號（→/←/↻/✓）");
+ok(!/\{\s*zh:\s*"[^"]*[←→✓✗↻▶⏸]/.test(appJs),
+  "app.js 的 {zh, en} 介面文字不含箭頭或狀態符號（一律用 setPairArrow）");
+
+// 同時檢查收起題解（hide）狀態下 zh / en / both 三種語言模式：無重複符號且 KaTeX 零錯誤
+let hideModeOk = true;
+for (const lang of ["zh", "en", "both"]) {
+  const hp = boot("quiz.html", "?c=school-b-p1&p=1", JSON.stringify({ hints: { "sb-p1-q1": 1 }, done: { "sb-p1-q1": true } }), "hide", lang);
+  if (hp.$$(".katex-error").length > 0) hideModeOk = false;
+  hp.$$("button").forEach((btn) => {
+    if (doubledArrowRe.test(btn.textContent || "")) hideModeOk = false;
+  });
+  hp.dom.window.close();
+}
+ok(hideModeOk, "收起題解狀態下 zh / en / both 三種模式按鈕均無重複符號且 KaTeX 零錯誤");
 
 /* ── 6. localStorage 隔離與 AI Prompt 功能（ADR-0001 / llmPrompt） ───────── */
 section("localStorage 隔離與 AI Prompt（dmf-* / llmPrompt）");
@@ -444,6 +469,80 @@ if (pmMain) {
   ok(!pmPage.$(".prompt-modal"), "關閉按鈕可正常關閉 .prompt-modal");
 }
 pmPage.dom.window.close();
+
+/* ── 7. 逐步提示 Progressive Reveal（ADR-0002） ───────────────────────────── */
+section("逐步提示 Progressive Reveal（ADR-0002）");
+const pr = bootCss("quiz.html", "?c=school-b-p1&p=1");
+ok(pr.doc.body.getAttribute("data-sol") === "hide", "首次進入題目頁預設為收起題解（data-sol=hide）");
+ok(pr.$$(".sol-card .steps .step").length === 0, "預設收起狀態初始渲染 0 個步驟");
+ok(!pr.$(".sol-player-hdr") && !pr.$(".sol-player-body"), "sol-gate 不再包含單步分割播放器（.sol-player-*）");
+ok(!!pr.$(".sol-gate .sol-hint"), ".sol-gate 內渲染引導提示（.sol-hint）");
+ok(/已顯示 0 \/ 3 步/.test((pr.$(".sol-gate-status") || {}).textContent || ""),
+  "初始狀態顯示「已顯示 0 / 3 步」");
+ok(!!pr.$(".sol-gate [data-hint]"), ".sol-gate 有下一步提示按鈕 [data-hint]");
+
+pr.$("[data-hint]").click();
+const stepsAfter1 = pr.$$(".sol-card .steps .step");
+ok(stepsAfter1.length === 1, "按一次 [data-hint] 後累積顯示第 1 步（共 1 步）");
+ok(/已顯示 1 \/ 3 步/.test((pr.$(".sol-gate-status") || {}).textContent || ""),
+  "按第 1 次提示後進度更新為「已顯示 1 / 3 步」");
+ok(!!stepsAfter1[0].querySelector("h4") && !!stepsAfter1[0].querySelector(".marking") &&
+  !!stepsAfter1[0].querySelector(".hl") && !!stepsAfter1[0].querySelector(".pm-step"),
+  "第 1 步完整渲染標題（h4）、評分代號（.marking）、重點框（.hl）與問 AI 按鈕（.pm-step）");
+
+pr.$("[data-hint]").click();
+const stepsAfter2 = pr.$$(".sol-card .steps .step");
+ok(stepsAfter2.length === 2, "再按一次 [data-hint] 後累積顯示第 1 與第 2 步（共 2 步同時可見）");
+ok(!!stepsAfter2[0].querySelector("h4") && !!stepsAfter2[0].querySelector(".marking") &&
+  !!stepsAfter2[0].querySelector(".pm-step") && !!stepsAfter2[1].querySelector("h4"),
+  "顯示第 2 步時，第 1 步仍保持可見並保留標題、評分代號與 .pm-step 按鈕");
+
+const enterEv = new (pr.ctx.window.KeyboardEvent)("keydown", { key: "Enter", bubbles: true, cancelable: true });
+pr.doc.body.dispatchEvent(enterEv);
+ok(pr.$$(".sol-card .steps .step").length === 3 && enterEv.defaultPrevented,
+  "按 Enter 鍵可累積揭曉第 3 步並 preventDefault");
+pr.dom.window.close();
+
+// 驗證含 step.figure 的題目（Q18 第 7 步有 q18b-cross）在累積模式能渲染步驟附圖
+const prFig = bootCss("quiz.html", "?c=school-b-p1&p=18", JSON.stringify({ hints: { "sb-p1-q18": 7 } }), "hide");
+ok(prFig.$$(".sol-card .steps .step").length === 7 && !!prFig.$(".sol-card .steps .step .fig svg"),
+  "累積揭曉含 figure 的步驟時，步驟內嵌圖表正常渲染");
+prFig.dom.window.close();
+
+// 驗證 [data-peek]（偷睇答案）、hintsDone 與 [data-all-steps]（顯示全部題解）
+const pk = bootCss("quiz.html", "?c=school-b-p1&p=8", null, "hide");
+ok(cssDisp(pk, ".answer-box.sol-answer") === "none" && !pk.$(".answer-box.sol-answer").classList.contains("on"),
+  "收起題解時 .sol-answer 預設隱藏");
+ok(!!pk.$(".sol-gate [data-peek]") && !!pk.$(".sol-gate [data-all-steps]"),
+  ".sol-gate 包含 [data-peek] 與 [data-all-steps] 按鈕");
+
+pk.$("[data-peek]").click();
+ok(pk.$(".answer-box.sol-answer").classList.contains("on") && cssDisp(pk, ".answer-box.sol-answer") !== "none",
+  "按 [data-peek] 切換 .sol-answer.on 並顯示最終答案");
+ok(pk.$$(".sol-card .steps .step").length === 0 && cssDisp(pk, ".sol-card .sol-extra") === "none",
+  "[data-peek] 只顯示最終答案，不揭露解題步驟或 .sol-extra");
+
+pk.$("[data-hint]").click();
+ok(pk.$$(".sol-card .steps .step").length === 1 && cssDisp(pk, ".answer-box.sol-answer") !== "none",
+  "按 [data-hint] 重繪後 [data-peek] 答案欄仍維持開啟");
+
+pk.$("[data-peek]").click();
+ok(!pk.$(".answer-box.sol-answer").classList.contains("on") && cssDisp(pk, ".answer-box.sol-answer") === "none",
+  "再按一次 [data-peek] 收起答案欄");
+
+// 逐一按完所有提示後顯示 hintsDone
+for (let i = 1; i < 8; i++) pk.$("[data-hint]").click();
+ok(pk.$$(".sol-card .steps .step").length === 8 && !pk.$("[data-hint]") && !!pk.$(".sol-gate .hint-count"),
+  "全部提示揭曉完畢後顯示 .hint-count（UI.hintsDone）");
+
+// 按 [data-all-steps] 展開全部題解與 .sol-extra（traps、tip、alt）
+pk.$("[data-all-steps]").click();
+ok(pk.doc.body.getAttribute("data-sol") === "show" && !pk.$(".sol-gate"),
+  "按 [data-all-steps] 將 data-sol 切換為 show 並移除 .sol-gate");
+ok(pk.$$(".sol-card .steps .step").length === 8 && cssDisp(pk, ".sol-card .sol-extra") !== "none" &&
+  !!pk.$(".sol-extra .traps") && !!pk.$(".sol-extra .tip") && !!pk.$(".sol-extra .alt-box"),
+  "按 [data-all-steps] 展開全部步驟與 .sol-extra（陷阱、技巧、另一解法）");
+pk.dom.window.close();
 
 console.log("\n──────────────────────────────");
 if (failures) {

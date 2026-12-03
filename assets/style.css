@@ -2118,19 +2118,3 @@ body[data-lang="zh"] .iq-svg .iq-bi-sep { display: none; }
 .inequality-question .q-parts li > .bi > div,
 .inequality-question .q-stem > div { max-width: 100%; overflow-x: auto; padding-block: 3px; }
 .inequality-question .q-parts li > .mk .l-en { margin-left: 6px; }
-
-/* 逐步播放器（仿 s5a-maths「Figure, step by step」） */
-.sol-player-hdr { font-weight: 800; letter-spacing: .04em; color: #4338ca; text-transform: uppercase; font-size: 13px; padding-bottom: 6px; border-bottom: 1px solid #e2def0; margin-bottom: 10px; }
-.sol-player-body { display: flex; gap: 14px; align-items: stretch; }
-.sol-player-left { flex: 1 1 48%; min-width: 0; background: #faf7f2; border: 1px solid #eee7db; border-radius: 12px; padding: 12px; }
-.sol-player-right { flex: 1 1 52%; min-width: 0; background: #eef0fb; border: 1px solid #dcdcf2; border-radius: 12px; padding: 12px 14px; }
-.sol-player-stepnum { font-weight: 800; color: #4338ca; font-size: 13px; margin-bottom: 8px; }
-.sol-player-progress { height: 6px; background: #dfe0f5; border-radius: 3px; overflow: hidden; margin-bottom: 10px; }
-.sol-player-progress-fill { height: 100%; background: #4f46e5; border-radius: 3px; transition: width .3s; }
-.sol-player-empty { color: #8b8b98; padding: 24px 14px; border: 1px dashed #d6d3e1; border-radius: 10px; text-align: center; font-size: 14px; background: #fff; }
-.formula-display { font-size: 1.15em; }
-.sol-player-auto { text-align: right; margin: 10px 0 6px; }
-.sol-player-next { display: block; width: 100%; font-size: 16px; font-weight: 700; padding: 10px 16px; }
-.sol-player-br { display: flex; gap: 10px; margin-top: 8px; }
-.sol-player-br .btn { flex: 1 1 50%; }
-@media (max-width: 720px) { .sol-player-body { flex-direction: column; } }
