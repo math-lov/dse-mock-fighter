@@ -157,5 +157,132 @@
       "zh": "計算機數目分佈。",
       "en": "Distribution of the numbers of calculators."
     }
+  },
+  "q15-tree": {
+    "type": "tree",
+    "rootLabel": "Box A",
+    "groups": [
+      {
+        "label": "Red",
+        "prob": "3/15",
+        "items": [
+          {
+            "label": "Red",
+            "prob": "6/6",
+            "leaf": "Red"
+          },
+          {
+            "label": "Not red",
+            "prob": "0",
+            "leaf": "Not red",
+            "hl": true
+          }
+        ]
+      },
+      {
+        "label": "Blue",
+        "prob": "7/15",
+        "items": [
+          {
+            "label": "Red",
+            "prob": "5/6",
+            "leaf": "Red"
+          },
+          {
+            "label": "Not red",
+            "prob": "1/6",
+            "leaf": "Not red",
+            "hl": true
+          }
+        ]
+      },
+      {
+        "label": "White",
+        "prob": "5/15",
+        "items": [
+          {
+            "label": "Red",
+            "prob": "5/6",
+            "leaf": "Red"
+          },
+          {
+            "label": "Not red",
+            "prob": "1/6",
+            "leaf": "Not red",
+            "hl": true
+          }
+        ]
+      }
+    ],
+    "caption": {
+      "zh": "先從盒 A 抽一球放進盒 B，再從盒 B 抽。只有「藍」或「白」兩支能令盒 B 出現非紅球。",
+      "en": "Draw from A into B, then from B. Only the 'blue' or 'white' branch can make box B hold a non-red ball."
+    }
+  },
+  "graph-q19": {
+    "type": "graph",
+    "x": [
+      -1,
+      8
+    ],
+    "y": [
+      -5,
+      5
+    ],
+    "lines": [
+      {
+        "x1": 0,
+        "y1": 0,
+        "x2": 6,
+        "y2": 3.464
+      },
+      {
+        "x1": 0,
+        "y1": 0,
+        "x2": 2,
+        "y2": -3.464
+      },
+      {
+        "x1": 6,
+        "y1": 3.464,
+        "x2": 2,
+        "y2": -3.464
+      }
+    ],
+    "dots": [
+      {
+        "x": 0,
+        "y": 0,
+        "label": "O",
+        "dx": -12,
+        "dy": 18
+      },
+      {
+        "x": 6,
+        "y": 3.464,
+        "label": "Q(6, 2√3)",
+        "dx": 6,
+        "dy": -6
+      },
+      {
+        "x": 2,
+        "y": -3.464,
+        "label": "R(2, -2√3)",
+        "dx": 6,
+        "dy": -6
+      }
+    ],
+    "caption": {
+      "zh": "代 $k=\\sqrt3$ 後：$O(0,0)$、$Q(6,2\\sqrt3)$、$R(2,-2\\sqrt3)$。$OQ\\perp OR$，$\\triangle QRO$ 在 $O$ 處是直角（外心在斜邊 $QR$ 中點 $(4,0)$）。",
+      "en": "With k = √3: O(0,0), Q(6,2√3), R(2,-2√3). OQ ⟂ OR, so △QRO is right-angled at O (circumcentre at the midpoint of hypotenuse QR, (4,0))."
+    }
+  },
+  "q18b-cross": {
+    "type": "svg",
+    "svg": "<svg viewBox=\"0 0 320 190\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><line x1=\"30\" y1=\"150\" x2=\"300\" y2=\"150\" stroke=\"#1a1a1a\" stroke-width=\"2\"/><g fill=\"none\" stroke=\"#1a1a1a\"><line x1=\"50\" y1=\"150\" x2=\"250\" y2=\"150\" stroke-width=\"2\"/><line x1=\"250\" y1=\"150\" x2=\"250\" y2=\"70\" stroke-width=\"2\"/><line x1=\"50\" y1=\"150\" x2=\"250\" y2=\"70\" stroke-width=\"2\"/></g><path d=\"M82 150 A32 32 0 0 0 82 118\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\"1.5\"/><g font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#1a1a1a\"><text x=\"34\" y=\"168\">Q</text><text x=\"250\" y=\"168\">M&#8242;</text><text x=\"258\" y=\"64\">M</text><text x=\"92\" y=\"140\">θ</text><text x=\"120\" y=\"164\" font-size=\"13\" fill=\"#555\">ground (QM&#8242;)</text></g></svg>",
+    "caption": {
+      "zh": "$M'$ 是 $M$ 在地面的投影：$QM$ 與地面的夾角 $\\theta$ 由 $\\sin\\theta = \\frac{MM'}{QM}$ 求出（$MM'$ 是 $M$ 離地高度，$QM$ 是中線長）。",
+      "en": "M' is the projection of M on the ground: the angle θ between QM and the ground satisfies sinθ = MM'/QM (MM' is M's height, QM the median length)."
+    }
   }
 }

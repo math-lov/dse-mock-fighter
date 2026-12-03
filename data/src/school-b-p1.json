@@ -2067,7 +2067,10 @@
             "tip": {
               "zh": "「先抽 A 再抽 B」的兩階段概率：沿路徑相乘；期望＝每個結果（得分 × 概率）相加，扣分要用負號。",
               "en": "For a two-stage draw (A then B), multiply along the path; expectation sums (points × probability) over outcomes, with deductions taking a negative sign."
-            }
+            },
+            "figures": [
+              "q15-tree"
+            ]
           }
         },
         {
@@ -2461,7 +2464,10 @@
             "tip": {
               "zh": "3D 三角題分兩步：先在「平面三角形」用餘弦/正弦定理求邊角，再用「離地高度」與長度求與地面的夾角。",
               "en": "For 3D trigonometry, work in the plane triangle first (cosine/sine rule), then use the height above the ground and a length to find the angle to the ground."
-            }
+            },
+            "figures": [
+              "q18b-cross"
+            ]
           },
           "figures": [
             "q18-triangle"
@@ -2666,7 +2672,10 @@
             "tip": {
               "zh": "二次函數頂點用配方；$y=-f(3x)$ 是「$x$ 乘 3 再取負」，頂點 $x$ 坐標除以 3、$y$ 取負；直角三角形內切圓半徑 $r=\\frac{a+b-c}{2}$。",
               "en": "Find a quadratic's vertex by completing the square; y = -f(3x) divides the vertex x by 3 and negates y; a right triangle's inradius is r = (a+b-c)/2."
-            }
+            },
+            "figures": [
+              "graph-q19"
+            ]
           }
         }
       ]
