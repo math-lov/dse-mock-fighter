@@ -631,6 +631,49 @@ ok(!/[\t\b\f\r]/.test(q8AltText) && q8Page.$$(".sol-extra .alt-box .katex-error"
   "Q8 另一解法（.alt-box）無控制字元損壞且 KaTeX 渲染正常");
 q8Page.dom.window.close();
 
+/* ── 10. Section A(2) 內容品質與修正（Q10–Q14，Ticket #6） ──────────────── */
+section("Section A(2) 內容與修正（Q10–Q14）");
+["Q10", "Q11", "Q12", "Q13", "Q14"].forEach((code) => {
+  const q = findQ(code);
+  ok(Array.isArray(q.keywords) && q.keywords.length >= 2 &&
+    q.keywords.every((k) => k.zh && k.en), code + " 具備 ≥ 2 條中英 keywords");
+  ok(Array.isArray(q.parse) && q.parse.length >= 2, code + " 具備 Sentence Breakdown (parse)");
+  ok(q.solution && Array.isArray(q.solution.traps) && q.solution.traps.length >= 2,
+    code + " 具備 ≥ 2 條 Common Traps");
+  const pgNum = allQuestions.indexOf(q) + 1;
+  const qp = boot("quiz.html", "?c=school-b-p1&p=" + pgNum, null, "show", "both");
+  ok(!!qp.$(".parse-card") && qp.$$(".parse-row").length === q.parse.length,
+    code + " DOM 正確渲染 .parse-card 拆句列");
+  qp.dom.window.close();
+});
+
+const q11 = findQ("Q11");
+const q11Text = JSON.stringify(q11.solution);
+ok(q11Text.includes("5p - 3q = 34") && !q11Text.includes("5p - 3q = 24"),
+  "Q11(a) 展開並比較係數得出正確方程 5p - 3q = 34");
+ok(!/2x\^2\s*-\s*8x\s*\+\s*5.*2x\^2\s*-\s*4x\s*\+\s*1/.test(q11Text) &&
+  q11Text.includes("2x^3 - 10x^2 + 18x - 18") &&
+  q11Text.includes("(2x+5)(x-3)(2x^2-4x+6)"),
+  "Q11(c) 不含錯誤多項式除法宣稱，並呈現正確三次因式分解");
+
+const q12 = findQ("Q12");
+const q12Text = JSON.stringify(q12.solution);
+ok(q12.answers.some((a) => a.part === "(c)" && a.input === "8"),
+  "Q12(c) answerInput 為 8");
+ok(/勘誤/.test(q12Text) && /Erratum/i.test(q12Text) && /\b7\b/.test(q12Text) && /\b8\b/.test(q12Text),
+  "Q12(c) 具備明確中英 Marking Erratum（說明官方 7 與正確答案 8）");
+
+const q13Text = JSON.stringify(findQ("Q13").solution);
+ok(["108", "376", "218", "511", "97"].every((n) => q13Text.includes(n)) &&
+  /stem 5/i.test(q13Text) && /stem 8/i.test(q13Text) && /莖 5/.test(q13Text),
+  "Q13(b)(ii) 逐行列出莖葉圖各組總和（108, 376, 218, 511, 97）");
+
+const q14Text = JSON.stringify(findQ("Q14").solution);
+const q14Math = findQ("Q14").solution.steps.map((s) => s.math || "").join("\n");
+ok((q14Math.includes("4\\sqrt{2}") || q14Math.includes("4\\sqrt2")) &&
+  q14Text.includes("y = x") && /c\s*>\s*0/.test(q14Text),
+  "Q14(b) 明確求得 OB = 4√2、直線 y = x 及以 c > 0 說明正負號");
+
 console.log("\n──────────────────────────────");
 if (failures) {
   console.log("✗ " + failures + " 個失敗（共 " + checks + " 項檢查）");
