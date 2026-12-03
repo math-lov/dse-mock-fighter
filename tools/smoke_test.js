@@ -18,7 +18,6 @@ function ok(cond, msg) {
 }
 function section(name) { console.log("\n== " + name + " =="); }
 
-/* 載入 data/*.js（window.XXX = ...），回傳 window 物件 */
 function loadJs(rel) {
   const p = path.join(__dirname, "..", rel);
   if (!fs.existsSync(p)) throw new Error("找不到 " + rel);
@@ -28,7 +27,6 @@ function loadJs(rel) {
   return ctx.window;
 }
 
-/* 與 build.py 相同的 marking_count：把 "(1M)(1A)" 這類標記加總 */
 function markingCount(m) {
   let total = 0;
   const re = /\(([^)]*)\)/g;
@@ -52,31 +50,35 @@ ok(index.site.name.en === "DSE Mock Fighter", "站名正確（英文）");
 ok(Array.isArray(index.parts) && index.parts.length === 1, "有 1 份課題");
 const meta = index.parts[0];
 ok(meta && meta.id === "school-b-p1", "課題 id 是 school-b-p1");
-ok(meta.stats && meta.stats.questions === 9 && meta.stats.marks === 35, "題數 9、分數 35");
+ok(meta.stats && meta.stats.questions === 19 && meta.stats.marks === 105, "題數 19、分數 105");
 ok(meta.answerInput === true, "開啟輸入答案核對");
-ok(Array.isArray(meta.qids) && meta.qids.length === 9, "qids 有 9 題");
+ok(Array.isArray(meta.qids) && meta.qids.length === 19, "qids 有 19 題");
 
 section("圖形（figures）");
-ok(figs && figs["numline-q7"] && figs["numline-q7"].svg, "numline-q7 有 SVG");
-ok(figs["graph-q5"] && figs["graph-q5"].svg, "graph-q5 有 SVG");
-ok(figs["q8-triangle"] && figs["q8-triangle"].svg, "q8-triangle 有 SVG");
+["numline-q7", "graph-q5", "q8-triangle"].forEach((k) => {
+  ok(figs && figs[k] && figs[k].svg, k + " 有 SVG");
+});
 
 const part = loadJs("data/school-b-p1.js").S5A_PART_SCHOOL_B_P1;
 section("課題資料（school-b-p1）");
 ok(part && part.id === "school-b-p1", "part id 正確");
-ok(Array.isArray(part.sections) && part.sections.length === 1, "有 1 個 section（A1）");
-const sec = part.sections[0];
-ok(sec.id === "A1" && sec.marks === 35, "section A1 35 分");
-const qs = sec.questions || [];
-ok(qs.length === 9, "A1 有 9 題");
-
-const expectedCodes = ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8", "Q9"];
-ok(qs.map((q) => q.code).join(",") === expectedCodes.join(","), "題號 Q1–Q9 順序正確");
+ok(Array.isArray(part.sections) && part.sections.length === 3, "有 3 個 section（A1/A2/B）");
+const secIds = part.sections.map((s) => s.id).join(",");
+ok(secIds === "A1,A2,B", "section 順序 A1、A2、B");
+const allQuestions = [];
+part.sections.forEach((s) => {
+  ok(s.marks === 35, s.id + " 是 35 分");
+  allQuestions.push(...(s.questions || []));
+});
+ok(allQuestions.length === 19, "全卷 19 題");
 
 section("逐題檢查");
 let totalMarks = 0;
-const numericInputs = { Q3: "126", Q5: "10", Q6: "648", Q8: "8.64", Q9: "0.907" };
-qs.forEach((q) => {
+const numericInputs = {
+  Q3: "126", Q5: "10", Q6: "648", Q8: "8.64", Q9: "0.907",
+  Q10: "70", Q12: "13", Q15: "1", Q16: "7", Q17: "-2", Q18: "78.0"
+};
+allQuestions.forEach((q) => {
   totalMarks += q.marks || 0;
   ok(q.stem && q.stem.en && q.stem.zh, q.code + " 有中英題幹");
   ok(Array.isArray(q.parts) && q.parts.length >= 1, q.code + " 有 parts");
@@ -87,28 +89,27 @@ qs.forEach((q) => {
   const stepSum = q.solution.steps.reduce((s, st) => s + markingCount(st.marking), 0);
   ok(stepSum === q.marks, q.code + " marking 加總 = " + q.marks + "（" + stepSum + "）");
   ok(q.solution.tip && q.solution.tip.zh && q.solution.tip.en, q.code + " 有中英 tip");
-  // 每個 step 的中文詳解 ≥ 8 中文字
   q.solution.steps.forEach((st, i) => {
     const cjk = (st.zh || "").match(/[\u4e00-\u9fff]/g) || [];
     ok(cjk.length >= 8, q.code + " step " + (i + 1) + " 中文詳解 ≥ 8 字（" + cjk.length + "）");
   });
-  // 輸入答案核對：數值答案有 input，符號答案 null
   (q.answers || []).forEach((a) => {
     if (a.input == null) return;
     ok(typeof a.input === "string" && /\d/.test(a.input), q.code + " input 含數字");
   });
 });
-ok(totalMarks === 35, "全卷 35 分（" + totalMarks + "）");
+ok(totalMarks === 105, "全卷 105 分（" + totalMarks + "）");
 
 /* 指定數值答案的 input 對得上 */
-function findQ(code) { return qs.find((q) => q.code === code); }
+function findQ(code) { return allQuestions.find((q) => q.code === code); }
 Object.entries(numericInputs).forEach(([code, val]) => {
   const q = findQ(code);
   const has = (q.answers || []).some((a) => a.input === val);
   ok(has, code + " 有數值 input = " + val);
 });
 ok(findQ("Q1").answers.every((a) => a.input == null), "Q1（符號答案）無輸入格");
-ok(findQ("Q4").answers.every((a) => a.input == null), "Q4（因式分解）無輸入格");
+ok(findQ("Q12").answers.some((a) => a.input === "13"), "Q12(b) input = 13");
+ok(findQ("Q12").answers.some((a) => a.input === "8"), "Q12(c) input = 8");
 ok(findQ("Q8").solution.alt && findQ("Q8").solution.alt.length === 1, "Q8 有另一做法 alt");
 
 /* 圖形引用要對得上 figures.json */

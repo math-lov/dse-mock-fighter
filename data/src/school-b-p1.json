@@ -5,8 +5,8 @@
     "en": "School B Paper 1 Review"
   },
   "intro": {
-    "zh": "校內模擬試 F.6 數學必修 Paper 1（105 分、19 題）。此版先放 Section A(1) 的 9 題（35 分），逐題核對、逐步研習。",
-    "en": "The school mock F.6 Mathematics Compulsory Part Paper 1 (105 marks, 19 questions). This first release covers the 9 questions of Section A(1) (35 marks) for step-by-step review."
+    "zh": "全卷 19 題、105 分（甲(一)、甲(二)、乙部各 35 分）。逐題核對、逐步研習。",
+    "en": "The full paper: 19 questions, 105 marks (Sections A(1), A(2) and B, 35 marks each). Work through each question step by step."
   },
   "sections": [
     {
@@ -1197,6 +1197,1472 @@
             "tip": {
               "zh": "中位數＋眾數一齊限制分佈：眾數管「邊組人數唯一最多」，中位數管「排中間的值落在邊組」，兩者夾出未知人數。",
               "en": "The median and mode together constrain a distribution: the mode pins down which group is uniquely largest, while the median pins down where the middle value falls."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "marks": 35,
+      "title": {
+        "zh": "甲(二)部 · 35 分",
+        "en": "Section A(2) · 35 marks"
+      },
+      "questions": [
+        {
+          "id": "sb-p1-q10",
+          "code": "Q10",
+          "type": "long",
+          "marks": 6,
+          "difficulty": 2,
+          "stem": {
+            "en": "Let $p(x)$ partly varies as $x$ and partly varies as $x^2$. It is given that $p(5) = -35$ and $p(11) = 385$.",
+            "zh": "設 $p(x)$ 一部分隨 $x$ 而變，一部分隨 $x^2$ 而變。已知 $p(5) = -35$ 及 $p(11) = 385$。"
+          },
+          "keywords": [
+            {
+              "en": "partly varies",
+              "zh": "部分變：設 p(x) = k₁x + k₂x²，兩組已知值求 k₁、k₂"
+            }
+          ],
+          "parts": [
+            {
+              "label": "(a)",
+              "en": "Find $p(x)$.",
+              "zh": "求 $p(x)$。",
+              "marks": 3
+            },
+            {
+              "label": "(b)",
+              "en": "The graph of $y = p(x)$ intersects the $x$-axis at $A$ and $B$ respectively. Straight line $L$ passes through the origin $O$ and intersects the graph of $y = p(x)$ at $C(5, c)$. The horizontal line $y = c$ intersects the graph of $y = p(x)$ at another point $D$. Find the area of $\\triangle ACD$.",
+              "zh": "設 $y = p(x)$ 的圖像與 $x$ 軸分別交於 $A$、$B$。直線 $L$ 過原點 $O$ 並與 $y = p(x)$ 的圖像交於 $C(5, c)$。水平線 $y = c$ 與 $y = p(x)$ 的圖像交於另一點 $D$。求 $\\triangle ACD$ 的面積。",
+              "marks": 3
+            }
+          ],
+          "answers": [
+            {
+              "math": "p(x) = -42x + 7x^2",
+              "input": null,
+              "note": {
+                "zh": "(a) p(x)",
+                "en": "(a) p(x)"
+              }
+            },
+            {
+              "math": "70",
+              "input": "70",
+              "note": {
+                "zh": "(b) 面積（平方單位）",
+                "en": "(b) area (sq units)"
+              }
+            }
+          ],
+          "solution": {
+            "steps": [
+              {
+                "title": {
+                  "zh": "(a) 第 1 步 · 設出部分變的式子",
+                  "en": "(a) Step 1 · Set up the partial variation"
+                },
+                "math": "p(x) = k_1 x + k_2 x^2",
+                "zh": "「一部分隨 $x$ 變、一部分隨 $x^2$ 變」即設 $p(x) = k_1 x + k_2 x^2$，其中 $k_1$、$k_2$ 是常數。",
+                "en": "Since p(x) partly varies as x and partly as x², write p(x) = k₁x + k₂x², where k₁ and k₂ are constants.",
+                "marking": "(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(a) 第 2 步 · 代入兩組已知值建立方程",
+                  "en": "(a) Step 2 · Substitute the two given values"
+                },
+                "math": "5k_1 + 25k_2 = -35,\\quad 11k_1 + 121k_2 = 385",
+                "zh": "代 $x = 5$：$5k_1 + 25k_2 = -35$；代 $x = 11$：$11k_1 + 121k_2 = 385$。兩條方程聯立求 $k_1$、$k_2$。",
+                "en": "Substitute x = 5 to get 5k₁ + 25k₂ = -35, and x = 11 to get 11k₁ + 121k₂ = 385; solve the pair.",
+                "marking": "(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(a) 第 3 步 · 解出 k₁、k₂",
+                  "en": "(a) Step 3 · Solve for k₁ and k₂"
+                },
+                "math": "k_1 = -42,\\ k_2 = 7 \\Rightarrow p(x) = -42x + 7x^2",
+                "zh": "聯立兩條方程解得 $k_1 = -42$、$k_2 = 7$，所以 $p(x) = -42x + 7x^2 = 7x(x - 6)$，這就是所求的函數。",
+                "en": "Solving gives k₁ = -42 and k₂ = 7, so p(x) = -42x + 7x² = 7x(x - 6).",
+                "marking": "(1A)",
+                "highlight": [
+                  "p(x) = -42x + 7x^2"
+                ]
+              },
+              {
+                "title": {
+                  "zh": "(b) 第 1 步 · 求 C 的坐標",
+                  "en": "(b) Step 1 · Find the coordinates of C"
+                },
+                "math": "C = (5,\\ p(5)) = (5,\\ -35)",
+                "zh": "點 $C$ 在 $y = p(x)$ 的圖像上，所以把 $x=5$ 代入得 $c = p(5) = -35$，即 $C = (5, -35)$。",
+                "en": "C lies on y = p(x), so c = p(5) = -35, i.e. C = (5, -35)."
+              },
+              {
+                "title": {
+                  "zh": "(b) 第 2 步 · 求 D 的坐標",
+                  "en": "(b) Step 2 · Find the coordinates of D"
+                },
+                "math": "7x^2 - 42x = -35 \\Rightarrow x = 1 \\text{ or } 5",
+                "zh": "水平線 $y = -35$ 交 $y = p(x)$：解 $7x^2 - 42x = -35$，即 $x^2 - 6x + 5 = 0$，得 $x = 1$ 或 $5$。$5$ 是 $C$，所以另一交點 $D = (1, -35)$。",
+                "en": "The horizontal line y = -35 meets y = p(x) where 7x² - 42x = -35, i.e. x² - 6x + 5 = 0, giving x = 1 or 5. Since x = 5 is C, the other point is D = (1, -35).",
+                "marking": "(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(b) 第 3 步 · 求 CD 與面積",
+                  "en": "(b) Step 3 · Find CD and the area"
+                },
+                "math": "\\text{Area of } \\triangle ACD = \\frac{4 \\times 35}{2} = 70",
+                "zh": "$CD$ 是水平距離 $5 - 1 = 4$；三角形的高是 $A$ 到直線 $y = -35$ 的垂直距離 $35$（因 $A$ 在 $x$ 軸上，是 $x=0$，$p(0)=0$）。所以面積 $= \\\\frac{1}{2} \\\\times 4 \\\\times 35 = 70$。",
+                "en": "CD is the horizontal distance 5 - 1 = 4. The height is the vertical distance 35 from A (which lies on the x-axis at x = 0) down to y = -35. So the area is ½ × 4 × 35 = 70.",
+                "marking": "(1M)(1A)",
+                "highlight": [
+                  "70"
+                ]
+              }
+            ],
+            "traps": [
+              {
+                "label": "(a) 把部分變當成整個正比",
+                "labelEn": "Treating partial variation as direct proportion",
+                "zh": "只寫 $p(x) = kx$ 或 $p(x) = kx^2$ 會漏咗另一項；「部分隨 x、部分隨 x²」一定要設 $p(x) = k_1 x + k_2 x^2$。",
+                "en": "Writing only p(x) = kx (or kx²) misses the other term; 'partly as x and partly as x²' needs p(x) = k₁x + k₂x²."
+              },
+              {
+                "label": "(b) 把 A 當成 (6,0) 用錯底邊",
+                "labelEn": "Taking the wrong base in (b)",
+                "zh": "$A$ 係較細嘅根 $x = 0$（因為 $p(x) = 7x(x-6)$，根係 0 和 6），所以 $A=(0,0)$；用 $B=(6,0)$ 做底會錯。",
+                "en": "A is the smaller root x = 0 (since p(x) = 7x(x-6), the roots are 0 and 6), so A = (0, 0); using B = (6, 0) as the vertex is wrong."
+              }
+            ],
+            "tip": {
+              "zh": "部分變：把「隨 x」和「隨 x²」兩項各自配一個常數，再用兩組已知值聯立求解。",
+              "en": "For partial variation, give the 'as x' and 'as x²' parts their own constants, then use two given values to solve for them."
+            }
+          }
+        },
+        {
+          "id": "sb-p1-q11",
+          "code": "Q11",
+          "type": "long",
+          "marks": 8,
+          "difficulty": 3,
+          "stem": {
+            "en": "Let $f(x) = ax^4 + bx^3 - 24x^2 + cx - 15$, where $a$, $b$ and $c$ are constants. When $f(x)$ is divided by $x - 2$, the remainder is $-9$. When $f(x)$ is divided by $2x^2 + 3x - 5$, the remainder is $4x + 10$.",
+            "zh": "設 $f(x) = ax^4 + bx^3 - 24x^2 + cx - 15$，其中 $a$、$b$、$c$ 為常數。當 $f(x)$ 除以 $x - 2$ 時，餘式是 $-9$。當 $f(x)$ 除以 $2x^2 + 3x - 5$ 時，餘式是 $4x + 10$。"
+          },
+          "parts": [
+            {
+              "label": "(a)",
+              "en": "Find the quotient when $f(x)$ is divided by $2x^2 + 3x - 5$.",
+              "zh": "求 $f(x)$ 除以 $2x^2 + 3x - 5$ 時的商式。",
+              "marks": 4
+            },
+            {
+              "label": "(b)",
+              "en": "Is $x - 3$ a factor of $f(x)$? Explain your answer.",
+              "zh": "$x - 3$ 是 $f(x)$ 的因式嗎？試解釋你的答案。",
+              "marks": 1
+            },
+            {
+              "label": "(c)",
+              "en": "Someone claims that there are only two distinct real roots for the equation $f(x) = 5(2x+5)(3-x)$. Do you agree? Explain your answer.",
+              "zh": "有人聲稱方程 $f(x) = 5(2x+5)(3-x)$ 只有兩個相異實根。你是否同意？試解釋你的答案。",
+              "marks": 3
+            }
+          ],
+          "answers": [
+            {
+              "math": "2x^2 - 8x + 5",
+              "input": null,
+              "note": {
+                "zh": "(a) 商式",
+                "en": "(a) the quotient"
+              }
+            },
+            {
+              "math": "x-3 \text{ is a factor}",
+              "input": null,
+              "note": {
+                "zh": "(b) 是（f(3)=0）",
+                "en": "(b) yes (f(3)=0)"
+              }
+            },
+            {
+              "math": "\text{agree, two real roots}",
+              "input": null,
+              "note": {
+                "zh": "(c) 同意（兩個實根）",
+                "en": "(c) agree (two real roots)"
+              }
+            }
+          ],
+          "solution": {
+            "steps": [
+              {
+                "title": {
+                  "zh": "(a) 第 1 步 · 設商式並比較係數",
+                  "en": "(a) Step 1 · Set up the quotient and compare coefficients"
+                },
+                "math": "f(x) \\equiv (2x^2+3x-5)(px^2+qx+r) + (4x+10)",
+                "zh": "除以二次式 $2x^2+3x-5$，商式是二次式，設作 $px^2 + qx + r$，並寫出 $f(x) = (2x^2+3x-5)(px^2+qx+r) + (4x+10)$。比較常數項：$-15 = -5r + 10$。",
+                "en": "Dividing by the quadratic 2x²+3x-5 leaves a quadratic quotient, so write f(x) = (2x²+3x-5)(px²+qx+r) + (4x+10). Comparing constants: -15 = -5r + 10.",
+                "marking": "(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(a) 第 2 步 · 由常數項求 r，由 x² 係數得關係式",
+                  "en": "(a) Step 2 · Find r and an equation from the x² term"
+                },
+                "math": "r = 5,\\quad 5p - 3q = 24",
+                "zh": "由常數項 $-15 = -5r + 10$ 解得 $r = 5$。再比較 $x^2$ 的係數：$-24 = 2r + 3q - 5p$，代入 $r = 5$ 得 $5p - 3q = 24$。",
+                "en": "From -15 = -5r + 10 we get r = 5. Comparing the x² terms: -24 = 2r + 3q - 5p; substituting r = 5 gives 5p - 3q = 24.",
+                "marking": "(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(a) 第 3 步 · 用餘式定理 f(2) = -9",
+                  "en": "(a) Step 3 · Use the remainder theorem f(2) = -9"
+                },
+                "math": "f(2) = -9 \\Rightarrow 2p + q = -4",
+                "zh": "除以 $x-2$ 餘 $-9$，即 $f(2) = -9$。代 $x=2$ 入式子（注意 $2(2)^2+3(2)-5 = 9$），整理得 $2p + q = -4$。",
+                "en": "Since the remainder when dividing by x-2 is -9, f(2) = -9. Substituting x = 2 (noting 2(2)²+3(2)-5 = 9) gives 2p + q = -4.",
+                "marking": "(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(a) 第 4 步 · 解 p、q 得商式",
+                  "en": "(a) Step 4 · Solve for p, q and write the quotient"
+                },
+                "math": "p = 2,\\ q = -8 \\Rightarrow \\text{quotient} = 2x^2 - 8x + 5",
+                "zh": "聯立 $5p - 3q = 24$ 與 $2p + q = -4$，解得 $p = 2$、$q = -8$，所以商式是 $2x^2 - 8x + 5$。",
+                "en": "Solving 5p - 3q = 24 and 2p + q = -4 gives p = 2 and q = -8, so the quotient is 2x² - 8x + 5.",
+                "marking": "(1A)",
+                "highlight": [
+                  "2x^2 - 8x + 5"
+                ]
+              },
+              {
+                "title": {
+                  "zh": "(b) 檢驗 f(3)",
+                  "en": "(b) Test f(3)"
+                },
+                "math": "f(3) = (18+9-5)(18-24+5) + 22 = 0",
+                "zh": "由 (a)，$f(x) = (2x^2+3x-5)(2x^2-8x+5) + (4x+10)$。代 $x=3$ 得 $f(3) = 22 \\\\times (-1) + 22 = 0$。$f(3)=0$ 即 $x-3$ 是 $f(x)$ 的因式。",
+                "en": "From (a), f(x) = (2x²+3x-5)(2x²-8x+5) + (4x+10). At x = 3: f(3) = 22 × (-1) + 22 = 0. Since f(3) = 0, x - 3 is a factor.",
+                "marking": "(1A)"
+              },
+              {
+                "title": {
+                  "zh": "(c) 第 1 步 · 因式分解並移項",
+                  "en": "(c) Step 1 · Factorise and rearrange"
+                },
+                "math": "(2x+5)(x-3)\\left[(2x^2-4x+1)+5\\right] = 0",
+                "zh": "把 $f(x)$ 的因式分解代回方程：$2x^2+3x-5 = (x-1)(2x+5)$、$2x^2-8x+5$ 再用長除法抽出 $(x-3)$ 後餘 $2x^2-4x+1$；再抽公因式得 $(2x+5)(x-3)(2x^2-4x+6)=0$。",
+                "en": "Substitute the factorisation of f(x) back: 2x²+3x-5 = (x-1)(2x+5), and 2x²-8x+5 leaves 2x²-4x+1 after taking out (x-3); factorising gives (2x+5)(x-3)(2x²-4x+6) = 0.",
+                "marking": "(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(c) 第 2 步 · 判別二次式有冇實根",
+                  "en": "(c) Step 2 · Check the quadratic's discriminant"
+                },
+                "math": "2x^2 - 4x + 6 = 0:\\ \\Delta = 16 - 48 < 0",
+                "zh": "$(2x+5)=0$ 得 $x = -\\\\frac{5}{2}$，$(x-3)=0$ 得 $x = 3$，都是實根。而 $2x^2-4x+6=0$ 的判別式 $\\\\Delta = (-4)^2 - 4(2)(6) = -32 < 0$，冇實根。",
+                "en": "(2x+5)=0 gives x = -5/2 and (x-3)=0 gives x = 3, both real. But 2x²-4x+6=0 has discriminant Δ = (-4)² - 4(2)(6) = -32 < 0, so no real roots.",
+                "marking": "(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(c) 第 3 步 · 結論",
+                  "en": "(c) Step 3 · Conclude"
+                },
+                "math": "\\therefore \\text{only two distinct real roots: agree}",
+                "zh": "所以方程只有 $x = -\\\\frac{5}{2}$ 和 $x = 3$ 兩個相異實根，聲稱正確，同意。",
+                "en": "So the equation has exactly two distinct real roots, x = -5/2 and x = 3; the claim is correct.",
+                "marking": "(1A)",
+                "highlight": [
+                  "x = -\\frac{5}{2},\\ x = 3"
+                ]
+              }
+            ],
+            "traps": [
+              {
+                "label": "(a) 商式次數設錯",
+                "labelEn": "Wrong degree for the quotient",
+                "zh": "除以二次式，商式應是二次（$px^2+qx+r$）；設成一次會令比較係數時少咗未知數。",
+                "en": "Dividing by a quadratic leaves a quadratic quotient (px²+qx+r); a linear quotient would miss an unknown."
+              },
+              {
+                "label": "(b) 誤用「因式＝除得盡」",
+                "labelEn": "Confusing factor with zero remainder",
+                "zh": "$x-3$ 是因式 ⟺ $f(3)=0$；只用「除以 $x-3$ 餘式」概念而冇代數值會講唔清。",
+                "en": "x - 3 is a factor ⟺ f(3) = 0; relying on the idea of 'remainder' without evaluating f(3) is not a complete reason."
+              },
+              {
+                "label": "(c) 漏咗判別式",
+                "labelEn": "Forgetting the discriminant in (c)",
+                "zh": "得兩個線性根後仲要檢查剩低嘅二次式 $2x^2-4x+6=0$ 有冇實根；唔檢查就唔知有冇第三個根。",
+                "en": "After getting the two linear roots, check the remaining quadratic 2x²-4x+6=0; without the discriminant you cannot rule out a third root."
+              }
+            ],
+            "tip": {
+              "zh": "多項式除法用「商式設未知係數＋比較係數＋餘式定理」；因式判定用 $f(k)=0$；數實根記住檢查每個因式的判別式。",
+              "en": "For polynomial division, set the quotient with unknown coefficients, compare coefficients, and use the remainder theorem; a factor is decided by f(k)=0; count real roots by checking each factor's discriminant."
+            }
+          }
+        },
+        {
+          "id": "sb-p1-q12",
+          "code": "Q12",
+          "type": "long",
+          "marks": 7,
+          "difficulty": 3,
+          "stem": {
+            "en": "A solid circular cone is divided into a cone $X$ and a frustum $Y$ by a plane parallel to its base. It is given that radii of the upper base and the lower base of the frustum $Y$ are $r$ cm and $3r$ cm respectively. The height of the frustum $Y$ is $2r$ cm.",
+            "zh": "一個實心圓錐被一個與其底平行的平面分成圓錐 $X$ 和圓台 $Y$。已知圓台 $Y$ 的上底半徑和下底半徑分別是 $r$ cm 和 $3r$ cm。圓台 $Y$ 的高是 $2r$ cm。"
+          },
+          "parts": [
+            {
+              "label": "(a)",
+              "en": "Find, in terms of $\\pi$ and $r$, the volume of $Y$.",
+              "zh": "以 $\\pi$ 和 $r$ 表示 $Y$ 的體積。",
+              "marks": 3
+            },
+            {
+              "label": "(b)",
+              "en": "$Y$ is melted and recast into $k$ identical solid hemispheres $Z$ with radius $r$ cm. Find $k$.",
+              "zh": "$Y$ 被熔化並重鑄成 $k$ 個半徑為 $r$ cm 的相同實心半球體 $Z$。求 $k$。",
+              "marks": 2
+            },
+            {
+              "label": "(c)",
+              "en": "Find the least number of solid hemispheres $Z$ such that the total surface area of the hemispheres would exceed that of $Y$.",
+              "zh": "求實心半球體 $Z$ 的最少數目，使這些半球體的總表面面積超過 $Y$ 的表面面積。",
+              "marks": 2
+            }
+          ],
+          "answers": [
+            {
+              "math": "\\frac{26}{3}\\pi r^3",
+              "input": null,
+              "note": {
+                "zh": "(a) 體積",
+                "en": "(a) volume"
+              }
+            },
+            {
+              "math": "13",
+              "input": "13",
+              "note": {
+                "zh": "(b) k",
+                "en": "(b) k"
+              }
+            },
+            {
+              "math": "8",
+              "input": "8",
+              "note": {
+                "zh": "(c) 最少數目",
+                "en": "(c) least number"
+              }
+            }
+          ],
+          "solution": {
+            "steps": [
+              {
+                "title": {
+                  "zh": "(a) 第 1 步 · 由相似求小圓錐的高",
+                  "en": "(a) Step 1 · Use similarity to find the small cone's height"
+                },
+                "math": "\\text{height of } X = r",
+                "zh": "圓錐 $X$ 與整個大圓錐相似，半徑比 $r : 3r = 1:3$，所以高比也是 $1:3$。圓台高 $2r$ 是大、小圓錐高的差，即 $3h - h = 2h = 2r$，得小圓錐 $X$ 高 $r$、大圓錐高 $3r$。",
+                "en": "Cone X is similar to the whole cone; the radius ratio r : 3r = 1 : 3, so the heights are in the same ratio. The frustum height 2r is the difference of the heights: 3h - h = 2h = 2r, so X has height r and the whole cone has height 3r.",
+                "marking": "(1A)"
+              },
+              {
+                "title": {
+                  "zh": "(a) 第 2 步 · 大圓錐減小圓錐",
+                  "en": "(a) Step 2 · Subtract the small cone from the large one"
+                },
+                "math": "V_Y = \\tfrac13 \\pi (3r)^2 (3r) - \\tfrac13 \\pi r^2 (r)",
+                "zh": "圓台體積 = 大圓錐體積 - 小圓錐體積：大圓錐（半徑 $3r$、高 $3r$）體積 $= \\\\frac13 \\\\pi (3r)^2 (3r) = 9\\\\pi r^3$，小圓錐體積 $= \\\\frac13 \\\\pi r^2 (r) = \\\\frac13 \\\\pi r^3$。",
+                "en": "The frustum volume is the large cone minus the small cone: the large cone (radius 3r, height 3r) has volume ⅓π(3r)²(3r) = 9πr³, and the small cone has volume ⅓πr²(r) = ⅓πr³.",
+                "marking": "(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(a) 第 3 步 · 化簡",
+                  "en": "(a) Step 3 · Simplify"
+                },
+                "math": "V_Y = 9\\pi r^3 - \\tfrac13 \\pi r^3 = \\frac{26}{3}\\pi r^3",
+                "zh": "把兩項通分母合併：$9\\pi r^3 - \\frac13 \\pi r^3 = \\frac{27-1}{3}\\pi r^3 = \\frac{26}{3}\\pi r^3$，這就是圓台的體積。",
+                "en": "9πr³ - ⅓πr³ = (27-1)/3 πr³ = (26/3)πr³.",
+                "marking": "(1A)",
+                "highlight": [
+                  "\\frac{26}{3}\\pi r^3"
+                ]
+              },
+              {
+                "title": {
+                  "zh": "(b) 體積相等求 k",
+                  "en": "(b) Equate the volumes to find k"
+                },
+                "math": "\\frac{26}{3}\\pi r^3 = k \\times \\frac{2}{3}\\pi r^3 \\Rightarrow k = 13",
+                "zh": "半球體體積 $= \\\\frac12 \\\\times \\\\frac43 \\\\pi r^3 = \\\\frac23 \\\\pi r^3$。熔化重鑄體積不變：$\\\\frac{26}{3}\\\\pi r^3 = k \\\\times \\\\frac{2}{3}\\\\pi r^3$，約去得 $k = 13$。",
+                "en": "A hemisphere has volume ½ × 4/3 πr³ = 2/3 πr³. Melting preserves volume: (26/3)πr³ = k × (2/3)πr³, giving k = 13.",
+                "marking": "(1M)(1A)",
+                "highlight": [
+                  "13"
+                ]
+              },
+              {
+                "title": {
+                  "zh": "(c) 第 1 步 · 求 Y 的總表面面積",
+                  "en": "(c) Step 1 · Find Y's total surface area"
+                },
+                "math": "\\text{Area of } Y = \\pi r^2 + 9\\pi r^2 + \\pi(4r)(2\\sqrt2\\,r) = (10 + 8\\sqrt2)\\pi r^2",
+                "zh": "圓台 $Y$ 的表面：上底 $\\\\pi r^2$、下底 $\\\\pi(3r)^2 = 9\\\\pi r^2$、曲面 $\\\\pi(R+r)l$，其中斜高 $l = \\\\sqrt{(3r-r)^2 + (2r)^2} = 2\\\\sqrt2 r$，所以曲面 $= \\\\pi(4r)(2\\\\sqrt2 r) = 8\\\\sqrt2\\\\pi r^2$。合計 $(10 + 8\\\\sqrt2)\\\\pi r^2$。",
+                "en": "The frustum's surface: top πr², bottom π(3r)² = 9πr², and the curved part π(R+r)l, where the slant height l = √((3r-r)² + (2r)²) = 2√2 r, giving π(4r)(2√2 r) = 8√2 πr². Total (10 + 8√2)πr².",
+                "marking": "(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(c) 第 2 步 · 半球總表面並求最少數目",
+                  "en": "(c) Step 2 · Compare with hemispheres' surface area"
+                },
+                "math": "n(3\\pi r^2) > (10+8\\sqrt2)\\pi r^2 \\Rightarrow n > 7.10 \\Rightarrow n = 8",
+                "zh": "每個半球體總表面 $= 2\\\\pi r^2 + \\\\pi r^2 = 3\\\\pi r^2$（曲面加底圓）。要 $n(3\\\\pi r^2) > (10+8\\\\sqrt2)\\\\pi r^2$，即 $n > \\\\frac{10+8\\\\sqrt2}{3} \\\\approx 7.10$，最少整數 $n = 8$。",
+                "en": "Each hemisphere has total surface 2πr² + πr² = 3πr². We need n(3πr²) > (10+8√2)πr², i.e. n > (10+8√2)/3 ≈ 7.10, so the least integer is n = 8.",
+                "marking": "(1A)",
+                "highlight": [
+                  "8"
+                ]
+              }
+            ],
+            "traps": [
+              {
+                "label": "(a) 高比用錯",
+                "labelEn": "Wrong height ratio in (a)",
+                "zh": "圓台高 $2r$ 是「大高 $-$ 小高」，唔係直接等於小圓錐高；用相似比 $1:3$ 先求出小高 $r$。",
+                "en": "The frustum height 2r is (large height − small height), not the small cone's height; use the 1:3 similarity ratio to find the small height r first."
+              },
+              {
+                "label": "(b) 半球體積用錯公式",
+                "labelEn": "Wrong hemisphere volume in (b)",
+                "zh": "半球體積係 $\\\\frac12 \\\\times \\\\frac43 \\\\pi r^3 = \\\\frac23 \\\\pi r^3$，唔係 $\\\\frac43 \\\\pi r^3$（嗰個係成個球）。",
+                "en": "A hemisphere's volume is ½ × 4/3 πr³ = 2/3 πr³, not 4/3 πr³ (that is a whole sphere)."
+              },
+              {
+                "label": "(c) 曲面公式漏斜高",
+                "labelEn": "Forgetting the slant height in (c)",
+                "zh": "圓台曲面 $= \\\\pi(R+r)l$，斜高 $l = \\\\sqrt{(R-r)^2 + h^2} = 2\\\\sqrt2 r$；直接用 $h$ 當斜高會錯。",
+                "en": "The frustum's curved area is π(R+r)l with slant height l = √((R-r)² + h²) = 2√2 r; using the vertical height h in place of l is wrong."
+              }
+            ],
+            "tip": {
+              "zh": "圓台＝大圓錐減小圓錐（先由相似比定高）；半球體積 $\\frac23\\pi r^3$、總表面 $3\\pi r^2$（含底圓）。",
+              "en": "A frustum is the large cone minus the small cone (find heights by similarity first); a hemisphere has volume 2/3 πr³ and total surface 3πr² (including the base)."
+            }
+          }
+        },
+        {
+          "id": "sb-p1-q13",
+          "code": "Q13",
+          "type": "long",
+          "marks": 7,
+          "difficulty": 3,
+          "stem": {
+            "en": "The distribution of the scores (in marks) of a Mathematics test of a group of Form 6 students is shown in the following stem-and-leaf diagram (stems are tens, leaves are units): stem 5 → 1, 7; stem 6 → 1, $a$, $b$, 3, 4, 5; stem 7 → 2, $c$, 6; stem 8 → 0, 3, 4, 7, 8, 9; stem 9 → 7. It is known that the inter-quartile range and the mode of the distribution are 22 and 61 respectively.",
+            "zh": "一組中六學生在一次數學測驗的分數（以分為單位）的分佈如下莖葉圖所示（莖是十位、葉是個位）：莖 5 → 1, 7；莖 6 → 1, $a$, $b$, 3, 4, 5；莖 7 → 2, $c$, 6；莖 8 → 0, 3, 4, 7, 8, 9；莖 9 → 7。已知該分佈的四分位數間距是 22，眾數是 61。"
+          },
+          "parts": [
+            {
+              "label": "(a)",
+              "en": "Find $a$ and $b$.",
+              "zh": "求 $a$ 和 $b$。",
+              "marks": 3
+            },
+            {
+              "label": "(b)(i)",
+              "en": "Write down all possible values of $c$.",
+              "zh": "寫出 $c$ 的所有可能值。",
+              "marks": 1
+            },
+            {
+              "label": "(b)(ii)",
+              "en": "Find the value of $c$ such that the mean and the median of the above distribution are the same.",
+              "zh": "求 $c$ 的值，使上述分佈的平均數與中位數相同。",
+              "marks": 3
+            }
+          ],
+          "answers": [
+            {
+              "math": "a = 1,\\ b = 2",
+              "input": null,
+              "note": {
+                "zh": "(a) a 和 b",
+                "en": "(a) a and b"
+              }
+            },
+            {
+              "math": "c = 3, 4, 5",
+              "input": null,
+              "note": {
+                "zh": "(b)(i) c 的可能值",
+                "en": "(b)(i) possible c"
+              }
+            },
+            {
+              "math": "c = 4",
+              "input": "4",
+              "note": {
+                "zh": "(b)(ii) c",
+                "en": "(b)(ii) c"
+              }
+            }
+          ],
+          "solution": {
+            "steps": [
+              {
+                "title": {
+                  "zh": "(a) 第 1 步 · 由眾數求 a",
+                  "en": "(a) Step 1 · The mode gives a"
+                },
+                "math": "a = 1",
+                "zh": "眾數是 61，即「莖 6 的葉 1」要出現得最多。葉列「1 $a$ $b$ …」中要有葉再等於 1 先令 61 重複，所以 $a = 1$（令 61 出現兩次）。",
+                "en": "The mode is 61, so the value 61 must occur most often. The leaf row '1 a b …' needs another leaf equal to 1 for 61 to repeat, so a = 1 (making 61 appear twice).",
+                "marking": "(1A)"
+              },
+              {
+                "title": {
+                  "zh": "(a) 第 2 步 · 由四分位數間距求 b",
+                  "en": "(a) Step 2 · The inter-quartile range gives b"
+                },
+                "math": "84 - (60 + b) = 22 \\Rightarrow b = 2",
+                "zh": "數據共有 18 個（$2+6+3+6+1$）。$Q_3$ 是上中位數（第 14 個）= 84，$Q_1$ 是下中位數（第 5 個）= $60+b$。四分位數間距 $= Q_3 - Q_1 = 84 - (60+b) = 22$，得 $b = 2$。",
+                "en": "There are 18 values (2+6+3+6+1). Q₃ is the upper median (14th value) = 84, and Q₁ is the lower median (5th value) = 60+b. The inter-quartile range is Q₃ − Q₁ = 84 − (60+b) = 22, giving b = 2.",
+                "marking": "(1M)(1A)",
+                "highlight": [
+                  "b = 2"
+                ]
+              },
+              {
+                "title": {
+                  "zh": "(b)(i) 由葉序求 c 的範圍",
+                  "en": "(b)(i) The leaf order gives the range of c"
+                },
+                "math": "c = 3,\\ 4,\\ 5",
+                "zh": "莖葉圖每行的葉要由小到大排列：莖 7 的葉是「2 $c$ 6」，即 $72 < 7c < 76$，所以 $c$ 只能是 $3$、$4$、$5$。",
+                "en": "The leaves in each row are in ascending order: stem 7 has leaves '2 c 6', so 72 < 7c < 76, and c can only be 3, 4 or 5.",
+                "marking": "(1A)",
+                "highlight": [
+                  "c = 3,\\ 4,\\ 5"
+                ]
+              },
+              {
+                "title": {
+                  "zh": "(b)(ii) 第 1 步 · 求中位數與平均數",
+                  "en": "(b)(ii) Step 1 · Find the median and the mean"
+                },
+                "math": "\\text{median} = \\frac{72 + (70+c)}{2},\\quad \\text{mean} = \\frac{1310 + c}{18}",
+                "zh": "18 個數據的中位數 = 第 9、10 個的平均 $= \\\\frac{72 + (70+c)}{2} = \\\\frac{142+c}{2}$。總和 $= 108 + 376 + (218+c) + 511 + 97 = 1310 + c$，平均數 $= \\\\frac{1310+c}{18}$。",
+                "en": "The median of 18 values is the average of the 9th and 10th, (72 + (70+c))/2 = (142+c)/2. The sum is 108 + 376 + (218+c) + 511 + 97 = 1310 + c, so the mean is (1310+c)/18.",
+                "marking": "(1M)(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(b)(ii) 第 2 步 · 令兩者相等解 c",
+                  "en": "(b)(ii) Step 2 · Equate them and solve"
+                },
+                "math": "\\frac{142+c}{2} = \\frac{1310+c}{18} \\Rightarrow c = 4",
+                "zh": "令平均數 = 中位數：$\\\\frac{142+c}{2} = \\\\frac{1310+c}{18}$，兩邊乘 18 得 $9(142+c) = 1310+c$，即 $1278+9c = 1310+c$，解得 $c = 4$。",
+                "en": "Set mean = median: (142+c)/2 = (1310+c)/18. Multiplying by 18 gives 9(142+c) = 1310+c, i.e. 1278+9c = 1310+c, so c = 4.",
+                "marking": "(1A)",
+                "highlight": [
+                  "4"
+                ]
+              }
+            ],
+            "traps": [
+              {
+                "label": "(a) 眾數唔識處理重複",
+                "labelEn": "Misreading the mode with repeats",
+                "zh": "眾數 61 要靠「葉 1」出現兩次先成立（a=1）；唔設 a=1 就令 61 只出現一次，眾數會變咗第啲值。",
+                "en": "The mode 61 requires the leaf 1 to appear twice (a = 1); otherwise 61 occurs once and the mode becomes some other value."
+              },
+              {
+                "label": "(b)(i) 漏咗葉要升序",
+                "labelEn": "Forgetting that leaves are ascending",
+                "zh": "葉列「2 c 6」要 $72<7c<76$；寫 c=0 或 c=7 會破壞升序。",
+                "en": "The leaf row '2 c 6' requires 72 < 7c < 76; c = 0 or c = 7 would break the ordering."
+              }
+            ],
+            "tip": {
+              "zh": "莖葉圖：葉要升序（限制未知葉的範圍）；眾數睇重複次數、四分位數間距用「上中位數 − 下中位數」。",
+              "en": "For stem-and-leaf: leaves are ascending (which bounds an unknown leaf); the mode is about repeat counts, and the IQR is (upper median − lower median)."
+            }
+          },
+          "figures": [
+            "q13-stemleaf"
+          ]
+        },
+        {
+          "id": "sb-p1-q14",
+          "code": "Q14",
+          "type": "long",
+          "marks": 7,
+          "difficulty": 3,
+          "stem": {
+            "en": "In a rectangular coordinate plane, $OABC$ is a kite where $A$ lies on the negative $x$-axis, $O$ is the origin and $OA \\perp AB$. It is given that $C$ lies in quadrant IV and $OA = AB$. A moving point $P$ is equidistant from $O$ and $B$. Denote the locus of $P$ by $\\Gamma$. It is given that the area of $\\triangle OAB$ is 8 square units.",
+            "zh": "在一個直角坐標平面上，$OABC$ 是一個風箏形，其中 $A$ 在負 $x$ 軸上，$O$ 是原點，且 $OA \\perp AB$。已知 $C$ 在第四象限，且 $OA = AB$。一個動點 $P$ 與 $O$ 和 $B$ 等距。記 $P$ 的軌跡為 $\\Gamma$。已知 $\\triangle OAB$ 的面積是 8 平方單位。"
+          },
+          "parts": [
+            {
+              "label": "(a)",
+              "en": "Find the equation of $\\Gamma$.",
+              "zh": "求 $\\Gamma$ 的方程。",
+              "marks": 4
+            },
+            {
+              "label": "(b)",
+              "en": "Someone claims that the area of $OABC$ can be 12 square units. Do you agree? Explain your answer.",
+              "zh": "有人聲稱 $OABC$ 的面積可以是 12 平方單位。你是否同意？試解釋你的答案。",
+              "marks": 3
+            }
+          ],
+          "answers": [
+            {
+              "math": "y = -x - 4",
+              "input": null,
+              "note": {
+                "zh": "(a) Γ 的方程",
+                "en": "(a) equation of Γ"
+              }
+            },
+            {
+              "math": "\text{disagree}",
+              "input": null,
+              "note": {
+                "zh": "(b) 不同意",
+                "en": "(b) disagree"
+              }
+            }
+          ],
+          "solution": {
+            "steps": [
+              {
+                "title": {
+                  "zh": "(a) 第 1 步 · 設 A 坐標並用面積求 a",
+                  "en": "(a) Step 1 · Write A and use the area to find a"
+                },
+                "math": "A = (-a, 0),\\ B = (-a, -a),\\quad \\frac{a^2}{2} = 8 \\Rightarrow a = 4",
+                "zh": "設 $A = (-a, 0)$（$a>0$）。因 $OA \\\\perp AB$ 且 $OA = AB = a$，$B = (-a, -a)$。$\\\\triangle OAB$ 是直角三角形，面積 $= \\\\frac12 \\\\times a \\\\times a = \\\\frac{a^2}{2} = 8$，得 $a = 4$。",
+                "en": "Let A = (-a, 0) with a > 0. Since OA ⟂ AB and OA = AB = a, B = (-a, -a). Triangle OAB is right-angled with area ½ × a × a = a²/2 = 8, so a = 4.",
+                "marking": "(1M)(1A)"
+              },
+              {
+                "title": {
+                  "zh": "(a) 第 2 步 · 軌跡是 OB 的垂直平分線",
+                  "en": "(a) Step 2 · The locus is the perpendicular bisector of OB"
+                },
+                "math": "\\text{midpoint of } OB = (-2, -2),\\ \\text{slope of } OB = 1",
+                "zh": "$P$ 與 $O(0,0)$、$B(-4,-4)$ 等距，軌跡是線段 $OB$ 的垂直平分線。$OB$ 的中點是 $(-2,-2)$，$OB$ 的斜率是 $\\\\frac{-4}{-4} = 1$，所以垂直平分線的斜率是 $-1$。",
+                "en": "P is equidistant from O(0,0) and B(-4,-4), so the locus is the perpendicular bisector of OB. The midpoint of OB is (-2,-2) and OB has slope 1, so the perpendicular bisector has slope -1.",
+                "marking": "(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(a) 第 3 步 · 寫出 Γ 的方程",
+                  "en": "(a) Step 3 · Write the equation of Γ"
+                },
+                "math": "y + 2 = -(x + 2) \\Rightarrow y = -x - 4",
+                "zh": "過 $(-2,-2)$、斜率 $-1$ 的直線：$y + 2 = -(x + 2)$，化簡得 $y = -x - 4$。",
+                "en": "The line through (-2,-2) with slope -1 is y + 2 = -(x + 2), i.e. y = -x - 4.",
+                "marking": "(1A)",
+                "highlight": [
+                  "y = -x - 4"
+                ]
+              },
+              {
+                "title": {
+                  "zh": "(b) 第 1 步 · 設 C 在 Γ 上",
+                  "en": "(b) Step 1 · C lies on Γ"
+                },
+                "math": "C = (c,\\ -c - 4),\\quad c > 0",
+                "zh": "風箏形中 $C$ 也在軌跡 $\\\\Gamma$ 上（與 $O$、$B$ 等距）。設 $C = (c, -c-4)$，因 $C$ 在第四象限，要 $c > 0$ 且 $-c-4 < 0$。",
+                "en": "In the kite, C also lies on the locus Γ (equidistant from O and B). Write C = (c, -c-4); since C is in quadrant IV, c > 0.",
+                "marking": "(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(b) 第 2 步 · 用面積反求 c",
+                  "en": "(b) Step 2 · Use the area to solve for c"
+                },
+                "math": "8 + 4c + 8 = 12 \\Rightarrow c = -1 \\ (\\text{not in quadrant IV})",
+                "zh": "風箏形面積 $= \\\\triangle OAB + \\\\triangle OCB = 8 + (\\\\frac12 \\\\times OB \\\\times d)$，其中 $OB = 4\\\\sqrt2$、$C$ 到 $OB$（$y=x$）的距離 $= \\\\frac{|2c+4|}{\\\\sqrt2}$，得 $\\\\triangle OCB = 4c+8$。若要總面積 12：$8 + 4c + 8 = 12$，得 $c = -1$，但這不在第四象限（要 $c>0$）。",
+                "en": "The kite area is △OAB + △OCB = 8 + (½ × OB × d), where OB = 4√2 and the distance from C to OB (the line y = x) is |2c+4|/√2, giving △OCB = 4c+8. For a total area of 12: 8 + 4c + 8 = 12, giving c = -1, which is not in quadrant IV (c > 0 is required).",
+                "marking": "(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(b) 第 3 步 · 結論",
+                  "en": "(b) Step 3 · Conclude"
+                },
+                "math": "\\therefore \\text{disagree}",
+                "zh": "因為令面積等於 12 的 $c$ 會是負數（落喺第四象限之外），所以 $OABC$ 的面積不可能等於 12，不同意。",
+                "en": "Since the value of c that makes the area 12 is negative (outside quadrant IV), the area of OABC cannot be 12; disagree.",
+                "marking": "(1A)",
+                "highlight": [
+                  "\\text{disagree}"
+                ]
+              }
+            ],
+            "traps": [
+              {
+                "label": "(a) 軌跡誤當成「中線」而非垂直平分線",
+                "labelEn": "Taking the median instead of the perpendicular bisector",
+                "zh": "等距點的軌跡是「線段 OB 的垂直平分線」，斜率要同 OB 垂直（$-1$），唔係同 OB 平行。",
+                "en": "The locus of points equidistant from two points is the perpendicular bisector of the segment; its slope is perpendicular to OB (-1), not parallel."
+              },
+              {
+                "label": "(b) 漏咗「第四象限」限制",
+                "labelEn": "Forgetting the quadrant-IV restriction",
+                "zh": "只解出面積 12 的 $c$ 唔夠，仲要檢查 $c>0$；$c=-1$ 唔符合所以先否定。",
+                "en": "Solving for c that gives area 12 is not enough — you must check c > 0; c = -1 fails, hence the rejection."
+              }
+            ],
+            "tip": {
+              "zh": "等距點的軌跡＝線段的垂直平分線；含「第四象限」等位置限制時，解出數值後要回頭驗證是否符合限制。",
+              "en": "The locus equidistant from two points is the perpendicular bisector of their segment; when a region restriction (e.g. quadrant IV) is given, verify the solved value against it."
+            }
+          },
+          "figures": [
+            "graph-q14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "marks": 35,
+      "title": {
+        "zh": "乙部 · 35 分",
+        "en": "Section B · 35 marks"
+      },
+      "questions": [
+        {
+          "id": "sb-p1-q15",
+          "code": "Q15",
+          "type": "long",
+          "marks": 5,
+          "difficulty": 2,
+          "stem": {
+            "en": "Box $A$ contains 3 red balls, 7 blue balls and 5 white balls, while box $B$ contains 5 red balls only. In a game, a ball from box $A$ is randomly drawn and put into box $B$, and then a ball is randomly drawn from box $B$.",
+            "zh": "盒 $A$ 有 3 個紅球、7 個藍球和 5 個白球，而盒 $B$ 只有 5 個紅球。遊戲中，先從盒 $A$ 隨機抽一個球放進盒 $B$，再從盒 $B$ 隨機抽一個球。"
+          },
+          "parts": [
+            {
+              "label": "(a)",
+              "en": "Find the probability that the ball drawn from box $B$ is not red.",
+              "zh": "求從盒 $B$ 抽出的球不是紅色的概率。",
+              "marks": 2
+            },
+            {
+              "label": "(b)",
+              "en": "In the game, 40 points will be awarded if the ball drawn from box $B$ is not red, and 5 points will be deducted if the ball drawn from box $B$ is red, find the expected points awarded in the game.",
+              "zh": "遊戲中，若從盒 $B$ 抽出的球不是紅色可得 40 分，若是紅色則扣 5 分。求遊戲的期望得分。",
+              "marks": 3
+            }
+          ],
+          "answers": [
+            {
+              "math": "\\frac{2}{15}",
+              "input": "2/15",
+              "note": {
+                "zh": "(a) 概率",
+                "en": "(a) probability"
+              }
+            },
+            {
+              "math": "1",
+              "input": "1",
+              "note": {
+                "zh": "(b) 期望得分",
+                "en": "(b) expected points"
+              }
+            }
+          ],
+          "solution": {
+            "steps": [
+              {
+                "title": {
+                  "zh": "(a) 第 1 步 · 分兩步計概率",
+                  "en": "(a) Step 1 · Multiply along the two stages"
+                },
+                "math": "\\frac{12}{15} \\times \\frac{1}{6}",
+                "zh": "從盒 $B$ 抽到非紅球，前提是從盒 $A$ 抽到的是藍或白（概率 $\\\\frac{7+5}{15} = \\\\frac{12}{15}$），之後盒 $B$ 有 5 紅 1 非紅，抽到非紅的概率是 $\\\\frac{1}{6}$。",
+                "en": "To draw a non-red from box B, the ball moved from A must be blue or white (probability (7+5)/15 = 12/15); box B then has 5 red and 1 non-red, so the non-red probability is 1/6.",
+                "marking": "(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(a) 第 2 步 · 相乘",
+                  "en": "(a) Step 2 · Multiply"
+                },
+                "math": "\\frac{12}{15} \\times \\frac{1}{6} = \\frac{2}{15}",
+                "zh": "兩步的概率相乘就是答案：$\\frac{12}{15} \\times \\frac{1}{6} = \\frac{2}{15}$。",
+                "en": "Multiply: (12/15) × (1/6) = 2/15.",
+                "marking": "(1A)",
+                "highlight": [
+                  "\\frac{2}{15}"
+                ]
+              },
+              {
+                "title": {
+                  "zh": "(b) 第 1 步 · 寫出期望公式",
+                  "en": "(b) Step 1 · Write the expectation"
+                },
+                "math": "E = 40 \\times \\frac{2}{15} - 5 \\times (1 - \\frac{2}{15})",
+                "zh": "期望 $=$ 各結果「得分 $\\\\times$ 概率」相加。非紅得 40 分（概率 $\\\\frac{2}{15}$），紅扣 5 分（概率 $1 - \\\\frac{2}{15} = \\\\frac{13}{15}$）。",
+                "en": "Expectation = Σ (points × probability). Non-red gives +40 (probability 2/15); red gives -5 (probability 1 - 2/15 = 13/15).",
+                "marking": "(1M)(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(b) 第 2 步 · 計算",
+                  "en": "(b) Step 2 · Evaluate"
+                },
+                "math": "E = \\frac{80}{15} - \\frac{65}{15} = 1",
+                "zh": "逐項計算：$40 \\times \\frac{2}{15} = \\frac{80}{15}$，而扣分項是 $5 \\times \\frac{13}{15} = \\frac{65}{15}$，相減得 $\\frac{15}{15} = 1$ 分。",
+                "en": "40 × 2/15 = 80/15 and 5 × 13/15 = 65/15, so the difference is 15/15 = 1 point.",
+                "marking": "(1A)",
+                "highlight": [
+                  "1"
+                ]
+              }
+            ],
+            "traps": [
+              {
+                "label": "(a) 忽略第一階段",
+                "labelEn": "Ignoring the first stage",
+                "zh": "直接當「從盒 B 抽非紅」概率 $\\\\frac{1}{6}$ 係錯；要乘返「盒 A 抽到非紅」的 $\\\\frac{12}{15}$。",
+                "en": "Taking the probability as 1/6 directly ignores that box A must first contribute a non-red (probability 12/15)."
+              },
+              {
+                "label": "(b) 扣分方向錯",
+                "labelEn": "Wrong sign for the deduction",
+                "zh": "紅球是「扣 5 分」，期望中要寫 $-5 \\\\times \\\\frac{13}{15}$，唔係 $+5$。",
+                "en": "A red ball deducts 5 points, so the expectation uses -5 × 13/15, not +5."
+              }
+            ],
+            "tip": {
+              "zh": "「先抽 A 再抽 B」的兩階段概率：沿路徑相乘；期望＝每個結果（得分 × 概率）相加，扣分要用負號。",
+              "en": "For a two-stage draw (A then B), multiply along the path; expectation sums (points × probability) over outcomes, with deductions taking a negative sign."
+            }
+          }
+        },
+        {
+          "id": "sb-p1-q16",
+          "code": "Q16",
+          "type": "long",
+          "marks": 4,
+          "difficulty": 2,
+          "stem": {
+            "en": "It is given that $\\log_x 343 + \\log_y 7 = \\dfrac{5}{2}$ and $\\log_7 x - \\log_7 y = 1$, where $1 < y < x$.",
+            "zh": "已知 $\\log_x 343 + \\log_y 7 = \\dfrac{5}{2}$ 及 $\\log_7 x - \\log_7 y = 1$，其中 $1 < y < x$。"
+          },
+          "parts": [
+            {
+              "label": "(a)",
+              "en": "Let $u = \\log_7 x$. Prove that $5u^2 - 13u + 6 = 0$.",
+              "zh": "設 $u = \\log_7 x$。證明 $5u^2 - 13u + 6 = 0$。",
+              "marks": 2
+            },
+            {
+              "label": "(b)",
+              "en": "Find $y$.",
+              "zh": "求 $y$。",
+              "marks": 2
+            }
+          ],
+          "answers": [
+            {
+              "math": "5u^2 - 13u + 6 = 0",
+              "input": null,
+              "note": {
+                "zh": "(a) 證明",
+                "en": "(a) prove"
+              }
+            },
+            {
+              "math": "y = 7",
+              "input": "7",
+              "note": {
+                "zh": "(b) y",
+                "en": "(b) y"
+              }
+            }
+          ],
+          "solution": {
+            "steps": [
+              {
+                "title": {
+                  "zh": "(a) 第 1 步 · 換底",
+                  "en": "(a) Step 1 · Change the base"
+                },
+                "math": "\\frac{3}{u} + \\frac{1}{\\log_7 y} = \\frac{5}{2}",
+                "zh": "用換底公式把兩個對數都換成以 $7$ 為底：$\\log_x 343 = \\frac{\\log_7 343}{\\log_7 x} = \\frac{3}{u}$（因為 $343 = 7^3$），而 $\\log_y 7 = \\frac{\\log_7 7}{\\log_7 y} = \\frac{1}{\\log_7 y}$。",
+                "en": "By change of base: logₓ343 = log₇343/log₇x = 3/u (since 343 = 7³), and logᵧ7 = log₇7/log₇y = 1/log₇y.",
+                "marking": "(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(a) 第 2 步 · 用第二式消去 log₇y 並整理",
+                  "en": "(a) Step 2 · Eliminate log₇y and rearrange"
+                },
+                "math": "\\frac{3}{u} + \\frac{1}{u-1} = \\frac{5}{2} \\Rightarrow 5u^2 - 13u + 6 = 0",
+                "zh": "由 $\\\\log_7 x - \\\\log_7 y = 1$ 得 $\\\\log_7 y = u - 1$。代入：$\\\\frac{3}{u} + \\\\frac{1}{u-1} = \\\\frac{5}{2}$，通分整理得 $5u^2 - 13u + 6 = 0$。",
+                "en": "From log₇x - log₇y = 1 we get log₇y = u - 1. Substituting gives 3/u + 1/(u-1) = 5/2; clearing denominators yields 5u² - 13u + 6 = 0.",
+                "marking": "(1A)",
+                "highlight": [
+                  "5u^2 - 13u + 6 = 0"
+                ]
+              },
+              {
+                "title": {
+                  "zh": "(b) 第 1 步 · 解 u",
+                  "en": "(b) Step 1 · Solve for u"
+                },
+                "math": "u = 2 \\text{ or } \\frac{3}{5}",
+                "zh": "因式分解 $5u^2 - 13u + 6 = (5u - 3)(u - 2) = 0$，所以得 $u = \\frac{3}{5}$ 或 $u = 2$。",
+                "en": "Factorising: 5u² - 13u + 6 = (5u-3)(u-2) = 0, giving u = 3/5 or u = 2.",
+                "marking": "(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(b) 第 2 步 · 揀符合條件的解並求 y",
+                  "en": "(b) Step 2 · Pick the valid root and find y"
+                },
+                "math": "x = 49,\\ y = 7",
+                "zh": "$u = 2$ 時 $x = 7^2 = 49$、$\\\\log_7 y = 1$，$y = 7$，符合 $1 < y < x$。$u = \\\\frac{3}{5}$ 時 $\\\\log_7 y = \\\\frac{3}{5} - 1 = -\\\\frac{2}{5}$，$y = 7^{-2/5} < 1$，不符合，捨去。所以 $y = 7$。",
+                "en": "For u = 2: x = 7² = 49 and log₇y = 1, so y = 7, satisfying 1 < y < x. For u = 3/5: log₇y = 3/5 - 1 = -2/5, giving y = 7⁻²ᐟ⁵ < 1, which fails; reject. Hence y = 7.",
+                "marking": "(1A)",
+                "highlight": [
+                  "7"
+                ]
+              }
+            ],
+            "traps": [
+              {
+                "label": "(b) 唔記得驗證 1<y<x",
+                "labelEn": "Forgetting to verify 1 < y < x",
+                "zh": "解出兩個 $u$ 後要代返檢查；$u=\\\\frac35$ 令 $y<1$ 要捨去，只留 $y=7$。",
+                "en": "After solving for u, substitute back to check; u = 3/5 gives y < 1 and must be rejected, leaving y = 7."
+              }
+            ],
+            "tip": {
+              "zh": "對數方程先「換底」化成同一底，再設未知數 $u$ 化簡；解出後一定要用題目給的範圍（如 $1<y<x$）驗證。",
+              "en": "Change all logarithms to one base, then introduce u to simplify; after solving, always verify against the given range (e.g. 1 < y < x)."
+            }
+          }
+        },
+        {
+          "id": "sb-p1-q17",
+          "code": "Q17",
+          "type": "long",
+          "marks": 7,
+          "difficulty": 3,
+          "stem": {
+            "en": "Let $T(n)$ be the $n$th term of an arithmetic sequence such that the sum of first $n$ terms is $-n^2 + 4n$. It is given that $T(55)$ and $T(20)$ are the 1st and the 2nd terms of a geometric sequence.",
+            "zh": "設 $T(n)$ 為一個等差數列的第 $n$ 項，其前 $n$ 項和是 $-n^2 + 4n$。已知 $T(55)$ 和 $T(20)$ 是一個等比數列的第 1 項和第 2 項。"
+          },
+          "parts": [
+            {
+              "label": "(a)",
+              "en": "Find the common difference of the arithmetic sequence.",
+              "zh": "求該等差數列的公差。",
+              "marks": 3
+            },
+            {
+              "label": "(b)",
+              "en": "Someone claims that the sum of the first $k$ terms of the geometric sequence cannot be less than $-160$. Do you agree? Explain your answer.",
+              "zh": "有人聲稱該等比數列首 $k$ 項的和不能少於 $-160$。你是否同意？試解釋你的答案。",
+              "marks": 4
+            }
+          ],
+          "answers": [
+            {
+              "math": "d = -2",
+              "input": "-2",
+              "note": {
+                "zh": "(a) 公差",
+                "en": "(a) common difference"
+              }
+            },
+            {
+              "math": "\text{agree}",
+              "input": null,
+              "note": {
+                "zh": "(b) 同意",
+                "en": "(b) agree"
+              }
+            }
+          ],
+          "solution": {
+            "steps": [
+              {
+                "title": {
+                  "zh": "(a) 第 1 步 · 用 Sₙ − Sₙ₋₁ 求 T(n)",
+                  "en": "(a) Step 1 · T(n) = Sₙ − Sₙ₋₁"
+                },
+                "math": "T(n) = (-n^2+4n) - [-(n-1)^2 + 4(n-1)]",
+                "zh": "第 $n$ 項 = 前 $n$ 項和 − 前 $n-1$ 項和：$T(n) = S_n - S_{n-1}$。代 $S_n = -n^2+4n$、$S_{n-1} = -(n-1)^2 + 4(n-1)$。",
+                "en": "The nth term is the sum to n terms minus the sum to n-1 terms: T(n) = Sₙ − Sₙ₋₁. Substitute Sₙ = -n²+4n and Sₙ₋₁ = -(n-1)²+4(n-1).",
+                "marking": "(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(a) 第 2 步 · 化簡得通項",
+                  "en": "(a) Step 2 · Simplify to the general term"
+                },
+                "math": "T(n) = -2n + 5",
+                "zh": "展開化簡：$T(n) = -n^2+4n + (n-1)^2 - 4(n-1) = -2n + 5$。所以首項 $T(1) = 3$。",
+                "en": "Expanding: T(n) = -n²+4n + (n-1)² - 4(n-1) = -2n + 5, so the first term is T(1) = 3.",
+                "marking": "(1A)"
+              },
+              {
+                "title": {
+                  "zh": "(a) 第 3 步 · 讀出公差",
+                  "en": "(a) Step 3 · Read off the common difference"
+                },
+                "math": "d = T(n+1) - T(n) = -2",
+                "zh": "通項 $T(n) = -2n + 5$ 是線性式，$n$ 的係數 $-2$ 就是公差。",
+                "en": "The general term T(n) = -2n + 5 is linear, and the coefficient of n, -2, is the common difference.",
+                "marking": "(1A)",
+                "highlight": [
+                  "-2"
+                ]
+              },
+              {
+                "title": {
+                  "zh": "(b) 第 1 步 · 求等比數列首兩項與公比",
+                  "en": "(b) Step 1 · Find the first two terms and the ratio"
+                },
+                "math": "T(55) = -105,\\ T(20) = -35,\\ r = \\frac{1}{3}",
+                "zh": "$T(55) = -2(55)+5 = -105$，$T(20) = -2(20)+5 = -35$。等比數列首項 $-105$、第二項 $-35$，公比 $r = \\\\frac{-35}{-105} = \\\\frac{1}{3}$。",
+                "en": "T(55) = -2(55)+5 = -105 and T(20) = -2(20)+5 = -35. The geometric sequence has first term -105, second -35, so ratio r = (-35)/(-105) = 1/3.",
+                "marking": "(1M)(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(b) 第 2 步 · 求首 k 項和的下界",
+                  "en": "(b) Step 2 · Bound the sum to k terms"
+                },
+                "math": "S_k = \\frac{-105[1-(1/3)^k]}{1-1/3} \\ge -157.5",
+                "zh": "首 $k$ 項和 $S_k = \\\\frac{-105(1-(1/3)^k)}{1-1/3}$。因各項皆負，$S_k$ 隨 $k$ 遞減，極限是無窮和 $S_\\\\infty = \\\\frac{-105}{1-1/3} = -157.5$。",
+                "en": "The sum to k terms is Sₖ = -105(1-(1/3)ᵏ)/(1-1/3). Since every term is negative, Sₖ decreases with k and its limit is the infinite sum S∞ = -105/(1-1/3) = -157.5.",
+                "marking": "(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(b) 第 3 步 · 比較並下結論",
+                  "en": "(b) Step 3 · Compare and conclude"
+                },
+                "math": "-157.5 > -160 \\Rightarrow \\text{agree}",
+                "zh": "因為 $S_k \\\\ge S_\\\\infty = -157.5 > -160$，所以首 $k$ 項和永遠大於 $-160$，聲稱正確，同意。",
+                "en": "Since Sₖ ≥ S∞ = -157.5 > -160, the sum to any k terms is always greater than -160; the claim is correct, so agree.",
+                "marking": "(1A)",
+                "highlight": [
+                  "-157.5"
+                ]
+              }
+            ],
+            "traps": [
+              {
+                "label": "(a) 直接當 T(n)=S_n",
+                "labelEn": "Taking T(n) as Sₙ",
+                "zh": "$T(n)$ 是第 $n$ 項，唔係前 $n$ 項和；要用 $T(n)=S_n-S_{n-1}$ 先求得通項。",
+                "en": "T(n) is the nth term, not the sum of n terms; use T(n) = Sₙ − Sₙ₋₁ to get the general term."
+              },
+              {
+                "label": "(b) 用 T(55) 和 T(20) 做等差項",
+                "labelEn": "Using T(55), T(20) as arithmetic terms",
+                "zh": "$T(55)$、$T(20)$ 是「等比數列」的首兩項，唔係等差數列的相鄰項；要重新用等比求和公式。",
+                "en": "T(55) and T(20) are the first two terms of the geometric sequence, not adjacent terms of the arithmetic one; use the geometric sum formula."
+              }
+            ],
+            "tip": {
+              "zh": "「已知前 n 項和」求通項用 $T(n)=S_n-S_{n-1}$；等比各項皆負時，和單調遞減、以無窮和為下界。",
+              "en": "Given the sum to n terms, the general term is T(n) = Sₙ − Sₙ₋₁; when all geometric terms are negative, the sum decreases monotonically toward the infinite sum as its lower bound."
+            }
+          }
+        },
+        {
+          "id": "sb-p1-q18",
+          "code": "Q18",
+          "type": "long",
+          "marks": 7,
+          "difficulty": 3,
+          "stem": {
+            "en": "In the figure, the triangular paper card $PQR$ is held such that $PQ$ lies on the horizontal ground. It is given that $PQ = 26$ cm, $QR = 90$ cm and $\\angle PQR = 55^\\circ$. It is given that the angle between $QR$ and the horizontal ground is $20^\\circ$.",
+            "zh": "如圖，三角形紙卡 $PQR$ 被固定，使 $PQ$ 在水平地面上。已知 $PQ = 26$ cm、$QR = 90$ cm 及 $\\angle PQR = 55^\\circ$。已知 $QR$ 與水平地面的夾角是 $20^\\circ$。"
+          },
+          "parts": [
+            {
+              "label": "(a)(i)",
+              "en": "Find the length of $PR$.",
+              "zh": "求 $PR$ 的長度。",
+              "marks": 2
+            },
+            {
+              "label": "(a)(ii)",
+              "en": "Find $\\angle QPR$.",
+              "zh": "求 $\\angle QPR$。",
+              "marks": 2
+            },
+            {
+              "label": "(b)",
+              "en": "Let $M$ be the mid-point of $PR$. Someone claims that the angle between $QM$ and the horizontal ground exceeds $16^\\circ$. Do you agree? Explain your answer.",
+              "zh": "設 $M$ 是 $PR$ 的中點。有人聲稱 $QM$ 與水平地面的夾角超過 $16^\\circ$。你是否同意？試解釋你的答案。",
+              "marks": 3
+            }
+          ],
+          "answers": [
+            {
+              "math": "PR \\approx 78.0",
+              "input": "78.0",
+              "note": {
+                "zh": "(a)(i) PR（cm，3 位有效數字）",
+                "en": "(a)(i) PR (cm, 3 s.f.)"
+              }
+            },
+            {
+              "math": "\\angle QPR \\approx 109^\\circ",
+              "input": null,
+              "note": {
+                "zh": "(a)(ii) 角",
+                "en": "(a)(ii) the angle"
+              }
+            },
+            {
+              "math": "\text{agree}",
+              "input": null,
+              "note": {
+                "zh": "(b) 同意",
+                "en": "(b) agree"
+              }
+            }
+          ],
+          "solution": {
+            "steps": [
+              {
+                "title": {
+                  "zh": "(a)(i) 餘弦定理求 PR",
+                  "en": "(a)(i) Cosine rule for PR"
+                },
+                "math": "PR^2 = 90^2 + 26^2 - 2(90)(26)\\cos 55^\\circ",
+                "zh": "在 $\\\\triangle PQR$（平面三角形）用餘弦定理：$PR^2 = QR^2 + PQ^2 - 2(QR)(PQ)\\\\cos\\\\angle PQR$。",
+                "en": "In the plane triangle PQR, use the cosine rule: PR² = QR² + PQ² - 2(QR)(PQ)cos∠PQR.",
+                "marking": "(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(a)(i) 計算",
+                  "en": "(a)(i) Evaluate"
+                },
+                "math": "PR = 78.0 \\text{ cm}",
+                "zh": "代數得 $PR = \\\\sqrt{90^2+26^2-2(90)(26)\\\\cos55^\\\\circ} = 78.049\\\\ldots$，準確至 3 位有效數字是 $78.0$ cm。",
+                "en": "Substituting gives PR = √(90²+26²-2(90)(26)cos55°) = 78.049…, i.e. 78.0 cm to 3 s.f.",
+                "marking": "(1A)",
+                "highlight": [
+                  "78.0"
+                ]
+              },
+              {
+                "title": {
+                  "zh": "(a)(ii) 正弦定理求角",
+                  "en": "(a)(ii) Sine rule for the angle"
+                },
+                "math": "\\frac{90}{\\sin \\angle QPR} = \\frac{PR}{\\sin 55^\\circ}",
+                "zh": "用正弦定理：$\\frac{QR}{\\sin\\angle QPR} = \\frac{PR}{\\sin\\angle PQR}$，把已知的 $QR=90$、$PR$ 和 $\\angle PQR=55^\\circ$ 代入即可。",
+                "en": "By the sine rule: QR/sin∠QPR = PR/sin∠PQR.",
+                "marking": "(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(a)(ii) 揀鈍角並求值",
+                  "en": "(a)(ii) Choose the obtuse angle"
+                },
+                "math": "\\angle QPR = 109^\\circ",
+                "zh": "解 $\\\\sin\\\\angle QPR = \\\\frac{90\\\\sin55^\\\\circ}{78.0}$ 得 $70.8^\\\\circ$ 或 $109.2^\\\\circ$。因 $QR=90$ 是最長邊，對着的 $\\\\angle QPR$ 是最大角，取鈍角 $109^\\\\circ$（準確至 3 位有效數字）。",
+                "en": "Solving sin∠QPR = 90sin55°/78.0 gives 70.8° or 109.2°. Since QR = 90 is the longest side, the opposite angle ∠QPR is the largest, so take the obtuse angle 109° (3 s.f.).",
+                "marking": "(1A)",
+                "highlight": [
+                  "109^\\circ"
+                ]
+              },
+              {
+                "title": {
+                  "zh": "(b) 第 1 步 · 求 M 離地的高度",
+                  "en": "(b) Step 1 · Find M's height above the ground"
+                },
+                "math": "MM' = \\frac12 \\times 90\\sin 20^\\circ",
+                "zh": "$R$ 離地高度是 $QR \\\\sin 20^\\\\circ = 90\\\\sin20^\\\\circ$。$P$ 在地面、$M$ 是 $PR$ 中點，所以 $M$ 的高度是 $R$ 高度的一半：$MM' = \\\\frac12 \\\\times 90\\\\sin20^\\\\circ$。",
+                "en": "R is 90sin20° above the ground. Since P is on the ground and M is the midpoint of PR, M's height is half of R's: MM' = ½ × 90sin20°.",
+                "marking": "(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(b) 第 2 步 · 求 QM 的長度",
+                  "en": "(b) Step 2 · Find the length QM"
+                },
+                "math": "QM = 53.6 \\text{ cm}",
+                "zh": "$QM$ 是 $\\\\triangle PQR$ 中由 $Q$ 到 $PR$ 中點的中線。用中線公式（Apollonius）：$QM^2 = \\\\frac{2PQ^2+2QR^2-PR^2}{4}$，代數得 $QM = 53.58\\\\ldots$，約 $53.6$ cm。",
+                "en": "QM is the median from Q to the midpoint of PR. By Apollonius's theorem: QM² = (2PQ² + 2QR² - PR²)/4, giving QM = 53.58…, about 53.6 cm.",
+                "marking": "(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(b) 第 3 步 · 求夾角並下結論",
+                  "en": "(b) Step 3 · Find the angle and conclude"
+                },
+                "math": "\\sin\\theta = \\frac{MM'}{QM} \\Rightarrow \\theta = 16.7^\\circ > 16^\\circ",
+                "zh": "設 $\\\\theta$ 為 $QM$ 與地面的夾角，$\\\\sin\\\\theta = \\\\frac{MM'}{QM} = \\\\frac{45\\\\sin20^\\\\circ}{53.6} \\\\approx 0.2875$，得 $\\\\theta = 16.71^\\\\circ > 16^\\\\circ$，所以同意。",
+                "en": "Let θ be the angle between QM and the ground: sinθ = MM'/QM = 45sin20°/53.6 ≈ 0.2875, giving θ = 16.71° > 16°, so agree.",
+                "marking": "(1A)",
+                "highlight": [
+                  "16.7^\\circ"
+                ]
+              }
+            ],
+            "traps": [
+              {
+                "label": "(a)(ii) 取咗銳角",
+                "labelEn": "Taking the acute angle in (a)(ii)",
+                "zh": "正弦定理會出兩個角；$QR$ 最長所以 $\\\\angle QPR$ 是最大角，要取鈍角 $109^\\\\circ$ 而非 $70.8^\\\\circ$。",
+                "en": "The sine rule gives two angles; since QR is longest, ∠QPR is the largest angle, so take the obtuse 109° rather than 70.8°."
+              },
+              {
+                "label": "(b) 誤以為 M 高度等於 R 高度",
+                "labelEn": "Taking M's height as R's height",
+                "zh": "$M$ 是 $PR$ 中點，其離地高度是 $R$ 的一半（P 在地面），唔係成個 $90\\\\sin20^\\\\circ$。",
+                "en": "M is the midpoint of PR, so its height is half of R's (P is on the ground), not the full 90sin20°."
+              }
+            ],
+            "tip": {
+              "zh": "3D 三角題分兩步：先在「平面三角形」用餘弦/正弦定理求邊角，再用「離地高度」與長度求與地面的夾角。",
+              "en": "For 3D trigonometry, work in the plane triangle first (cosine/sine rule), then use the height above the ground and a length to find the angle to the ground."
+            }
+          },
+          "figures": [
+            "q18-triangle"
+          ]
+        },
+        {
+          "id": "sb-p1-q19",
+          "code": "Q19",
+          "type": "long",
+          "marks": 12,
+          "difficulty": 3,
+          "stem": {
+            "en": "Let $\\mathrm{f}(x) = x^2 - 4k^2x + 4k^4 + 2k$, where $k$ is a positive constant. On the same rectangular coordinate system, denote the vertex of the graph of $y = \\mathrm{f}(x)$ and the vertex of the graph of $y = -\\mathrm{f}(3x)$ by $Q$ and $R$ respectively. Let $O$ be the origin.",
+            "zh": "設 $\\mathrm{f}(x) = x^2 - 4k^2x + 4k^4 + 2k$，其中 $k$ 是正常數。在同一直角坐標系上，分別記 $y = \\mathrm{f}(x)$ 的圖像的頂點和 $y = -\\mathrm{f}(3x)$ 的圖像的頂點為 $Q$ 和 $R$。設 $O$ 為原點。"
+          },
+          "parts": [
+            {
+              "label": "(a)",
+              "en": "Using the method of completing the square, express, in terms of $k$, the coordinates of $Q$.",
+              "zh": "用配方法，以 $k$ 表示 $Q$ 的坐標。",
+              "marks": 2
+            },
+            {
+              "label": "(b)",
+              "en": "Write down, in terms of $k$, the coordinates of $R$.",
+              "zh": "以 $k$ 寫出 $R$ 的坐標。",
+              "marks": 1
+            },
+            {
+              "label": "(c)",
+              "en": "Express, in terms of $k$, the equation of the straight line which passes through $O$ and $R$.",
+              "zh": "以 $k$ 表示通過 $O$ 和 $R$ 的直線方程。",
+              "marks": 2
+            },
+            {
+              "label": "(d)(i)",
+              "en": "Find $k$.",
+              "zh": "求 $k$。",
+              "marks": 3
+            },
+            {
+              "label": "(d)(ii)",
+              "en": "Express, in surd form, the equation of the inscribed circle $C$.",
+              "zh": "以根式形式表示內切圓 $C$ 的方程。",
+              "marks": 4
+            }
+          ],
+          "answers": [
+            {
+              "math": "Q = (2k^2,\\ 2k)",
+              "input": null,
+              "note": {
+                "zh": "(a) Q",
+                "en": "(a) Q"
+              }
+            },
+            {
+              "math": "R = (\\frac{2k^2}{3},\\ -2k)",
+              "input": null,
+              "note": {
+                "zh": "(b) R",
+                "en": "(b) R"
+              }
+            },
+            {
+              "math": "3x + ky = 0",
+              "input": null,
+              "note": {
+                "zh": "(c) 直線方程",
+                "en": "(c) the line"
+              }
+            },
+            {
+              "math": "k = \\sqrt{3}",
+              "input": null,
+              "note": {
+                "zh": "(d)(i) k",
+                "en": "(d)(i) k"
+              }
+            },
+            {
+              "math": "(x-2)^2 + (y-2\\sqrt{3}+4)^2 = 16 - 8\\sqrt{3}",
+              "input": null,
+              "note": {
+                "zh": "(d)(ii) 內切圓方程",
+                "en": "(d)(ii) the inscribed circle"
+              }
+            }
+          ],
+          "solution": {
+            "steps": [
+              {
+                "title": {
+                  "zh": "(a) 配方求頂點 Q",
+                  "en": "(a) Complete the square for Q"
+                },
+                "math": "f(x) = (x - 2k^2)^2 + 2k \\Rightarrow Q = (2k^2,\\ 2k)",
+                "zh": "配方：$f(x) = x^2 - 4k^2x + (2k^2)^2 - (2k^2)^2 + 4k^4 + 2k = (x-2k^2)^2 + 2k$，所以頂點 $Q$ 的坐標是 $(2k^2, 2k)$。",
+                "en": "Completing the square: f(x) = x² - 4k²x + (2k²)² - (2k²)² + 4k⁴ + 2k = (x-2k²)² + 2k. The vertex is (2k², 2k).",
+                "marking": "(1M)(1A)",
+                "highlight": [
+                  "(2k^2,\\ 2k)"
+                ]
+              },
+              {
+                "title": {
+                  "zh": "(b) 求 R 的坐標",
+                  "en": "(b) Find R"
+                },
+                "math": "R = (\\frac{2k^2}{3},\\ -2k)",
+                "zh": "$y = -f(3x) = -(9x^2 - 12k^2x + 4k^4 + 2k)$，其頂點的 $x$ 坐標 $= \\frac{-(-12k^2)}{2\\times(-9)} = \\frac{2k^2}{3}$，代返得 $y = -2k$，所以 $R = (\\frac{2k^2}{3}, -2k)$。",
+                "en": "y = -f(3x) = -(9x² - 12k²x + 4k⁴ + 2k). Its vertex has x-coordinate -(-12k²)/(2×-9) = 2k²/3, and substituting gives y = -2k.",
+                "marking": "(1A)",
+                "highlight": [
+                  "(\\frac{2k^2}{3},\\ -2k)"
+                ]
+              },
+              {
+                "title": {
+                  "zh": "(c) 求直線 OR 的方程",
+                  "en": "(c) Find the line through O and R"
+                },
+                "math": "3x + ky = 0",
+                "zh": "直線 $OR$ 過原點，斜率 $= \\\\frac{-2k - 0}{2k^2/3 - 0} = -\\\\frac{3}{k}$，所以方程 $y = -\\\\frac{3}{k}x$，即 $3x + ky = 0$。",
+                "en": "The line OR passes through the origin with slope (-2k)/(2k²/3) = -3/k, so y = -(3/k)x, i.e. 3x + ky = 0.",
+                "marking": "(1M)(1A)",
+                "highlight": [
+                  "3x + ky = 0"
+                ]
+              },
+              {
+                "title": {
+                  "zh": "(d)(i) 第 1 步 · 外心到三頂點等距",
+                  "en": "(d)(i) Step 1 · The circumcentre is equidistant from the vertices"
+                },
+                "math": "\\frac{4k^2}{3} = \\sqrt{\\frac{4k^4}{9} + 4k^2}",
+                "zh": "外心 $(\\frac{4k^2}{3}, 0)$ 到 $O$ 的距離是 $\\\\frac{4k^2}{3}$；到 $Q(2k^2, 2k)$ 的距離是 $\\\\sqrt{(\\\\frac{4k^2}{3}-2k^2)^2 + (2k)^2} = \\\\sqrt{\\\\frac{4k^4}{9}+4k^2}$。外心到三頂點等距，令兩者相等。",
+                "en": "The distance from the circumcentre (4k²/3, 0) to O is 4k²/3; its distance to Q(2k², 2k) is √((4k²/3-2k²)² + (2k)²) = √(4k⁴/9 + 4k²). Equate the two distances.",
+                "marking": "(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(d)(i) 第 2 步 · 解 k",
+                  "en": "(d)(i) Step 2 · Solve for k"
+                },
+                "math": "k = \\sqrt{3}",
+                "zh": "兩邊平方：$\\\\frac{16k^4}{9} = \\\\frac{4k^4}{9} + 4k^2$，得 $\\\\frac{4k^4}{3} = 4k^2$，即 $k^2 = 3$。因 $k$ 是正常數，$k = \\\\sqrt{3}$。",
+                "en": "Squaring: 16k⁴/9 = 4k⁴/9 + 4k², so 4k⁴/3 = 4k², giving k² = 3. Since k is positive, k = √3.",
+                "marking": "(1M)(1A)",
+                "highlight": [
+                  "\\sqrt{3}"
+                ]
+              },
+              {
+                "title": {
+                  "zh": "(d)(ii) 第 1 步 · 代 k 求三頂點與邊長",
+                  "en": "(d)(ii) Step 1 · Find the vertices and side lengths"
+                },
+                "math": "O=(0,0),\\ Q=(6,2\\sqrt3),\\ R=(2,-2\\sqrt3);\\quad OQ=4\\sqrt3,\\ OR=4,\\ QR=8",
+                "zh": "代 $k=\\\\sqrt3$：$Q=(6, 2\\\\sqrt3)$、$R=(2, -2\\\\sqrt3)$。邊長 $OQ=4\\\\sqrt3$、$OR=4$、$QR=8$，且 $8^2 = (4\\\\sqrt3)^2 + 4^2$，故 $\\\\triangle QRO$ 在 $O$ 處是直角。",
+                "en": "With k = √3: Q = (6, 2√3), R = (2, -2√3). The sides are OQ = 4√3, OR = 4, QR = 8, and 8² = (4√3)² + 4², so △QRO is right-angled at O.",
+                "marking": "(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(d)(ii) 第 2 步 · 求內切圓半徑與圓心",
+                  "en": "(d)(ii) Step 2 · Find the inradius and incenter"
+                },
+                "math": "r = 2\\sqrt3 - 2,\\ \\ \\text{incenter} = (2,\\ 2\\sqrt3 - 4)",
+                "zh": "直角三角形內切圓半徑 $r = \\\\frac{a+b-c}{2} = \\\\frac{4\\\\sqrt3 + 4 - 8}{2} = 2\\\\sqrt3 - 2$。圓心（內心）用加權平均 $= \\\\frac{8O + 4Q + 4\\\\sqrt3 R}{8+4+4\\\\sqrt3} = (2,\\\\ 2\\\\sqrt3 - 4)$。",
+                "en": "For a right triangle the inradius is r = (a+b-c)/2 = (4√3+4-8)/2 = 2√3-2. The incenter (weighted average) = (8O + 4Q + 4√3 R)/(8+4+4√3) = (2, 2√3-4).",
+                "marking": "(1M)(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(d)(ii) 第 3 步 · 寫出內切圓方程",
+                  "en": "(d)(ii) Step 3 · Write the circle's equation"
+                },
+                "math": "(x-2)^2 + (y-2\\sqrt3+4)^2 = 16 - 8\\sqrt3",
+                "zh": "內切圓 $C$：圓心 $(2,\\\\ 2\\\\sqrt3-4)$、半徑 $2\\\\sqrt3-2$，所以方程 $(x-2)^2 + (y-(2\\\\sqrt3-4))^2 = (2\\\\sqrt3-2)^2 = 16 - 8\\\\sqrt3$。",
+                "en": "The inscribed circle C has centre (2, 2√3-4) and radius 2√3-2, so its equation is (x-2)² + (y-(2√3-4))² = (2√3-2)² = 16 - 8√3.",
+                "marking": "(1A)",
+                "highlight": [
+                  "(x-2)^2 + (y-2\\sqrt3+4)^2 = 16 - 8\\sqrt3"
+                ]
+              }
+            ],
+            "traps": [
+              {
+                "label": "(d)(i) 只令外心到 O、Q 等距唔夠",
+                "labelEn": "Only equating two distances in (d)(i)",
+                "zh": "外心要「到 O、Q、R 三點都等距」；但 $Q$、$R$ 對外心的距離剛好相同，所以再令它等於到 $O$ 的距離即可。",
+                "en": "The circumcentre must be equidistant from O, Q and R; since Q and R happen to be equally far, equate that to the distance to O."
+              },
+              {
+                "label": "(d)(ii) 半徑平方展開錯",
+                "labelEn": "Expanding the radius wrong in (d)(ii)",
+                "zh": "$(2\\\\sqrt3-2)^2 = 12 - 8\\\\sqrt3 + 4 = 16 - 8\\\\sqrt3$，唔好漏咗中間項 $-8\\\\sqrt3$。",
+                "en": "(2√3-2)² = 12 - 8√3 + 4 = 16 - 8√3; do not drop the middle term -8√3."
+              }
+            ],
+            "tip": {
+              "zh": "二次函數頂點用配方；$y=-f(3x)$ 是「$x$ 乘 3 再取負」，頂點 $x$ 坐標除以 3、$y$ 取負；直角三角形內切圓半徑 $r=\\frac{a+b-c}{2}$。",
+              "en": "Find a quadratic's vertex by completing the square; y = -f(3x) divides the vertex x by 3 and negates y; a right triangle's inradius is r = (a+b-c)/2."
             }
           }
         }
