@@ -3060,22 +3060,31 @@
             "steps": [
               {
                 "title": {
-                  "zh": "(a) 第 1 步 · 分兩步計概率",
-                  "en": "(a) Step 1 · Multiply along the two stages"
+                  "zh": "(a) 第 1 步 · 算出盒 A 總球數與非紅球數",
+                  "en": "(a) Step 1 · Count total and non-red balls in box A"
                 },
-                "math": "\\frac{12}{15} \\times \\frac{1}{6}",
-                "zh": "從盒 $B$ 抽到非紅球，前提是從盒 $A$ 抽到的是藍或白（概率 $\\frac{7+5}{15} = \\frac{12}{15}$），之後盒 $B$ 有 5 紅 1 非紅，抽到非紅的概率是 $\\frac{1}{6}$。",
-                "en": "To draw a non-red from box B, the ball moved from A must be blue or white (probability (7+5)/15 = 12/15); box B then has 5 red and 1 non-red, so the non-red probability is 1/6.",
+                "math": "n(A) = 3 + 7 + 5 = 15,\\quad n(\\text{not red in } A) = 7 + 5 = 12",
+                "zh": "盒 $A$ 共有 $3 + 7 + 5 = 15$ 個球，其中非紅球（藍球或白球）共有 $7 + 5 = 12$ 個。盒 $B$ 起初只有 5 個紅球，因此只有從盒 $A$ 移入藍球或白球時，盒 $B$ 才會出現非紅球。",
+                "en": "Box A has 3 + 7 + 5 = 15 balls in total, of which 7 + 5 = 12 are non-red (blue or white). Since box B initially holds only 5 red balls, box B can contain a non-red ball only if a blue or white ball is moved from A."
+              },
+              {
+                "title": {
+                  "zh": "(a) 第 2 步 · 列出兩條能抽出非紅球的路徑概率",
+                  "en": "(a) Step 2 · Find probabilities along the valid paths"
+                },
+                "math": "P(\\text{Blue then Not red}) = \\frac{7}{15} \\times \\frac{1}{6}\nP(\\text{White then Not red}) = \\frac{5}{15} \\times \\frac{1}{6}",
+                "zh": "放入 1 個球後，盒 $B$ 共有 $5 + 1 = 6$ 個球。若從盒 $A$ 抽到藍球（概率 $\\frac{7}{15}$）或白球（概率 $\\frac{5}{15}$），盒 $B$ 便有 5 紅 1 非紅，再抽得非紅球的概率均為 $\\frac{1}{6}$；若抽到紅球則盒 $B$ 全紅，非紅概率為 $0$。",
+                "en": "After adding one ball, box B holds 5 + 1 = 6 balls. If a blue ball (probability 7/15) or white ball (probability 5/15) is moved from A, box B has 5 red and 1 non-red ball, so drawing a non-red ball has probability 1/6. Moving a red ball leaves 6 red balls in B, giving probability 0.",
                 "marking": "(1M)"
               },
               {
                 "title": {
-                  "zh": "(a) 第 2 步 · 相乘",
-                  "en": "(a) Step 2 · Multiply"
+                  "zh": "(a) 第 3 步 · 將互斥路徑的概率相加",
+                  "en": "(a) Step 3 · Add the mutually exclusive paths"
                 },
-                "math": "\\frac{12}{15} \\times \\frac{1}{6} = \\frac{2}{15}",
-                "zh": "兩步的概率相乘就是答案：$\\frac{12}{15} \\times \\frac{1}{6} = \\frac{2}{15}$。",
-                "en": "Multiply: (12/15) × (1/6) = 2/15.",
+                "math": "P(\\text{Not red from } B) = \\frac{7}{15} \\times \\frac{1}{6} + \\frac{5}{15} \\times \\frac{1}{6}\n= \\frac{7 + 5}{15} \\times \\frac{1}{6} = \\frac{12}{15} \\times \\frac{1}{6} = \\frac{2}{15}",
+                "zh": "「A 抽藍再抽非紅」與「A 抽白再抽非紅」是互斥事件，將兩者相加：$\\frac{7}{90} + \\frac{5}{90} = \\frac{12}{90} = \\frac{2}{15}$。",
+                "en": "Because the blue and white branches are mutually exclusive, add their probabilities: 7/90 + 5/90 = 12/90 = 2/15.",
                 "marking": "(1A)",
                 "highlight": [
                   "\\frac{2}{15}"
@@ -3083,22 +3092,32 @@
               },
               {
                 "title": {
-                  "zh": "(b) 第 1 步 · 寫出期望公式",
-                  "en": "(b) Step 1 · Write the expectation"
+                  "zh": "(b) 第 1 步 · 用互補事件求抽出紅球的概率",
+                  "en": "(b) Step 1 · Find the probability of a red ball"
                 },
-                "math": "E = 40 \\times \\frac{2}{15} - 5 \\times (1 - \\frac{2}{15})",
-                "zh": "期望 $=$ 各結果「得分 $\\times$ 概率」相加。非紅得 40 分（概率 $\\frac{2}{15}$），紅扣 5 分（概率 $1 - \\frac{2}{15} = \\frac{13}{15}$）。",
-                "en": "Expectation = Σ (points × probability). Non-red gives +40 (probability 2/15); red gives -5 (probability 1 - 2/15 = 13/15).",
-                "marking": "(1M)(1M)"
+                "math": "P(\\text{Red from } B) = 1 - \\frac{2}{15} = \\frac{13}{15}",
+                "zh": "從盒 $B$ 抽出的球不是「非紅」便是「紅」，兩者為互補事件，因此抽出紅球的概率為 $1 - \\frac{2}{15} = \\frac{13}{15}$。",
+                "en": "Drawing a red ball is the complement of drawing a non-red ball from box B, so its probability is 1 − 2/15 = 13/15.",
+                "marking": "(1M)"
               },
               {
                 "title": {
-                  "zh": "(b) 第 2 步 · 計算",
-                  "en": "(b) Step 2 · Evaluate"
+                  "zh": "(b) 第 2 步 · 列出期望得分的算式",
+                  "en": "(b) Step 2 · Set up the expected points expression"
                 },
-                "math": "E = \\frac{80}{15} - \\frac{65}{15} = 1",
-                "zh": "逐項計算：$40 \\times \\frac{2}{15} = \\frac{80}{15}$，而扣分項是 $5 \\times \\frac{13}{15} = \\frac{65}{15}$，相減得 $\\frac{15}{15} = 1$ 分。",
-                "en": "40 × 2/15 = 80/15 and 5 × 13/15 = 65/15, so the difference is 15/15 = 1 point.",
+                "math": "E = 40 \\times \\frac{2}{15} + (-5) \\times \\frac{13}{15}",
+                "zh": "期望值等於每個可能結果的「得分 $\\times$ 概率」之和：非紅得 $+40$ 分（概率 $\\frac{2}{15}$），紅色扣 $5$ 分即 $-5$ 分（概率 $\\frac{13}{15}$）。",
+                "en": "Multiply each outcome's point value by its probability and sum them: +40 points with probability 2/15, and −5 points with probability 13/15.",
+                "marking": "(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(b) 第 3 步 · 化簡求出期望得分",
+                  "en": "(b) Step 3 · Evaluate the expected points"
+                },
+                "math": "E = \\frac{80}{15} - \\frac{65}{15} = \\frac{15}{15} = 1",
+                "zh": "將兩項得分乘以概率後相減化簡，得 $\\frac{80}{15} - \\frac{65}{15} = \\frac{15}{15} = 1$ 分，因此遊戲的期望得分為 $1$ 分。",
+                "en": "Evaluating gives 80/15 − 65/15 = 15/15 = 1 point.",
                 "marking": "(1A)",
                 "highlight": [
                   "1"
@@ -3107,26 +3126,128 @@
             ],
             "traps": [
               {
-                "label": "(a) 忽略第一階段",
-                "labelEn": "Ignoring the first stage",
-                "zh": "直接當「從盒 B 抽非紅」概率 $\\frac{1}{6}$ 係錯；要乘返「盒 A 抽到非紅」的 $\\frac{12}{15}$。",
-                "en": "Taking the probability as 1/6 directly ignores that box A must first contribute a non-red (probability 12/15)."
+                "label": "(a) 忽略第一階段的抽球概率",
+                "labelEn": "(a) Ignoring the first-stage probability",
+                "zh": "看到盒 B 有 5 紅 1 非紅就直接寫 $\\frac{1}{6}$，忘記要先從盒 A 抽到藍或白球（概率 $\\frac{12}{15}$），必須沿樹狀圖把兩階段概率相乘。",
+                "en": "Writing 1/6 directly ignores that a blue or white ball must first be drawn from box A (probability 12/15); you must multiply along both stages."
               },
               {
-                "label": "(b) 扣分方向錯",
-                "labelEn": "Wrong sign for the deduction",
-                "zh": "紅球是「扣 5 分」，期望中要寫 $-5 \\times \\frac{13}{15}$，唔係 $+5$。",
-                "en": "A red ball deducts 5 points, so the expectation uses -5 × 13/15, not +5."
+                "label": "(a) 忘記盒 B 的總球數由 5 個增至 6 個",
+                "labelEn": "(a) Forgetting box B increases from 5 to 6 balls",
+                "zh": "從盒 A 放進 1 個球後，盒 B 共有 $5 + 1 = 6$ 個球而非 5 個，第二階段分母應是 6。",
+                "en": "Once one ball is moved from box A, box B holds 5 + 1 = 6 balls rather than 5, so the second-stage denominator is 6."
+              },
+              {
+                "label": "(b) 把扣 5 分當成加 5 分",
+                "labelEn": "(b) Using +5 instead of -5 for the deduction",
+                "zh": "題目列明抽出紅球「扣 5 分」，計算期望得分時該項必須帶負號，寫作 $(-5) \\times \\frac{13}{15}$。",
+                "en": "Because drawing a red ball deducts 5 points, its term in the expectation must be negative: (−5) × 13/15."
               }
             ],
             "tip": {
-              "zh": "「先抽 A 再抽 B」的兩階段概率：沿路徑相乘；期望＝每個結果（得分 × 概率）相加，扣分要用負號。",
-              "en": "For a two-stage draw (A then B), multiply along the path; expectation sums (points × probability) over outcomes, with deductions taking a negative sign."
+              "zh": "兩階段抽球先畫樹狀圖列明每支概率：同路徑用乘，不同可行路徑用加；期望值中「扣分」項要用負數。",
+              "en": "For two-stage draws, sketch a tree diagram: multiply along each branch and add across valid branches. For expectation, give any point deduction a negative sign."
             },
             "figures": [
               "q15-tree"
             ]
-          }
+          },
+          "keywords": [
+            {
+              "en": "randomly drawn and put into box B",
+              "zh": "兩階段抽球：第一階段結果會改變盒 B 球數，沿樹枝相乘再把可行路徑相加"
+            },
+            {
+              "en": "not red",
+              "zh": "不是紅色＝藍球或白球（共 7 + 5 = 12 個），只有這兩支能令盒 B 出現非紅球"
+            },
+            {
+              "en": "expected points awarded",
+              "zh": "期望得分＝各結果「得分 × 概率」相加，扣分項取負號"
+            }
+          ],
+          "parse": [
+            {
+              "from": "",
+              "en": "Box $A$ contains 3 red balls, 7 blue balls and 5 white balls,",
+              "zh": "盒 A 內有 3 個紅球、7 個藍球和 5 個白球，",
+              "move": {
+                "zh": "記下盒 A 共有 15 個球，其中 12 個不是紅色。",
+                "en": "Note box A has 15 balls in total, with 12 non-red."
+              },
+              "step": 1
+            },
+            {
+              "from": "",
+              "en": "while box $B$ contains 5 red balls only.",
+              "zh": "而盒 B 起初只有 5 個紅球。",
+              "move": {
+                "zh": "確認盒 B 原先沒有非紅球，全靠第一抽決定是否出現非紅球。",
+                "en": "Note box B starts with 5 red balls and no non-red balls."
+              },
+              "step": 1
+            },
+            {
+              "from": "",
+              "en": "In a game, a ball from box $A$ is randomly drawn and put into box $B$,",
+              "zh": "遊戲中先從盒 A 隨機抽 1 球放入盒 B，",
+              "move": {
+                "zh": "這是第一階段，放進後盒 B 總球數變成 6 個。",
+                "en": "This is stage 1; afterwards box B has 6 balls in total."
+              },
+              "step": 2
+            },
+            {
+              "from": "",
+              "en": "and then a ball is randomly drawn from box $B$.",
+              "zh": "然後從盒 B 隨機抽 1 個球。",
+              "move": {
+                "zh": "這是第二階段，將兩階段概率沿樹枝相乘。",
+                "en": "This is stage 2; multiply probabilities along each path."
+              },
+              "step": 2
+            },
+            {
+              "from": "(a)",
+              "en": "Find the probability that the ball drawn from box $B$ is not red.",
+              "zh": "求從盒 B 抽出的球不是紅色的概率。",
+              "move": {
+                "zh": "只保留「A 抽藍 → B 抽非紅」與「A 抽白 → B 抽非紅」兩支相加。",
+                "en": "Add the two valid paths: blue-then-non-red and white-then-non-red."
+              },
+              "step": 3
+            },
+            {
+              "from": "(b)",
+              "en": "In the game, 40 points will be awarded if the ball drawn from box $B$ is not red,",
+              "zh": "若從盒 B 抽出非紅球便得 40 分，",
+              "move": {
+                "zh": "把 +40 乘以第 (a) 題所得概率 2/15。",
+                "en": "Multiply +40 by the probability 2/15 from part (a)."
+              },
+              "step": 5
+            },
+            {
+              "from": "(b)",
+              "en": "and 5 points will be deducted if the ball drawn from box $B$ is red,",
+              "zh": "若從盒 B 抽出紅球便扣 5 分，",
+              "move": {
+                "zh": "紅球概率為 1 − 2/15 = 13/15，得分記作 −5。",
+                "en": "Use −5 for the deduction and 1 − 2/15 = 13/15 for its probability."
+              },
+              "step": 4
+            },
+            {
+              "from": "(b)",
+              "en": "find the expected points awarded in the game.",
+              "zh": "求遊戲的期望得分。",
+              "move": {
+                "zh": "把兩項「得分 × 概率」相加化簡。",
+                "en": "Sum both (points × probability) terms and simplify."
+              },
+              "step": 6
+            }
+          ]
         },
         {
           "id": "sb-p1-q16",
@@ -3174,22 +3295,31 @@
             "steps": [
               {
                 "title": {
-                  "zh": "(a) 第 1 步 · 換底",
-                  "en": "(a) Step 1 · Change the base"
+                  "zh": "(a) 第 1 步 · 用換底公式將兩項轉為以 7 為底",
+                  "en": "(a) Step 1 · Convert both logarithms to base 7"
                 },
-                "math": "\\frac{3}{u} + \\frac{1}{\\log_7 y} = \\frac{5}{2}",
-                "zh": "用換底公式把兩個對數都換成以 $7$ 為底：$\\log_x 343 = \\frac{\\log_7 343}{\\log_7 x} = \\frac{3}{u}$（因為 $343 = 7^3$），而 $\\log_y 7 = \\frac{\\log_7 7}{\\log_7 y} = \\frac{1}{\\log_7 y}$。",
-                "en": "By change of base: logₓ343 = log₇343/log₇x = 3/u (since 343 = 7³), and logᵧ7 = log₇7/log₇y = 1/log₇y.",
+                "math": "\\log_x 343 = \\frac{\\log_7 7^3}{\\log_7 x} = \\frac{3}{u}\n\\log_y 7 = \\frac{\\log_7 7}{\\log_7 y} = \\frac{1}{\\log_7 y}\n\\Rightarrow \\frac{3}{u} + \\frac{1}{\\log_7 y} = \\frac{5}{2}",
+                "zh": "因為 $343 = 7^3$，利用換底公式 $\\log_a b = \\frac{\\log_7 b}{\\log_7 a}$ 並設 $u = \\log_7 x$，把第一式轉為以 $7$ 為底：$\\frac{3}{u} + \\frac{1}{\\log_7 y} = \\frac{5}{2}$。",
+                "en": "Since 343 = 7³, use the change-of-base formula to rewrite both terms in base 7 with u = log₇x. This converts the first equation into 3/u + 1/log₇y = 5/2.",
                 "marking": "(1M)"
               },
               {
                 "title": {
-                  "zh": "(a) 第 2 步 · 用第二式消去 log₇y 並整理",
-                  "en": "(a) Step 2 · Eliminate log₇y and rearrange"
+                  "zh": "(a) 第 2 步 · 用第二式以 u 表示 log₇y 並代入",
+                  "en": "(a) Step 2 · Substitute log₇y = u − 1 from the second equation"
                 },
-                "math": "\\frac{3}{u} + \\frac{1}{u-1} = \\frac{5}{2} \\Rightarrow 5u^2 - 13u + 6 = 0",
-                "zh": "由 $\\log_7 x - \\log_7 y = 1$ 得 $\\log_7 y = u - 1$。代入：$\\frac{3}{u} + \\frac{1}{u-1} = \\frac{5}{2}$，通分整理得 $5u^2 - 13u + 6 = 0$。",
-                "en": "From log₇x - log₇y = 1 we get log₇y = u - 1. Substituting gives 3/u + 1/(u-1) = 5/2; clearing denominators yields 5u² - 13u + 6 = 0.",
+                "math": "\\log_7 x - \\log_7 y = 1 \\Rightarrow \\log_7 y = u - 1\n\\frac{3}{u} + \\frac{1}{u - 1} = \\frac{5}{2}",
+                "zh": "由第二條方程 $\\log_7 x - \\log_7 y = 1$ 移項得 $\\log_7 y = u - 1$，代入上式便消去 $y$，只剩單一未知數 $u$。",
+                "en": "Rearrange the second equation to get log₇y = u − 1, and substitute it into the equation from Step 1 to obtain an equation in u alone."
+              },
+              {
+                "title": {
+                  "zh": "(a) 第 3 步 · 通分去分母並化簡成二次方程",
+                  "en": "(a) Step 3 · Clear denominators and simplify to a quadratic"
+                },
+                "math": "\\frac{3(u - 1) + u}{u(u - 1)} = \\frac{5}{2}\n\\Rightarrow \\frac{4u - 3}{u^2 - u} = \\frac{5}{2}\n\\Rightarrow 2(4u - 3) = 5(u^2 - u)\n\\Rightarrow 8u - 6 = 5u^2 - 5u\n\\Rightarrow 5u^2 - 13u + 6 = 0",
+                "zh": "左邊以公分母 $u(u-1)$ 通分得 $\\frac{4u - 3}{u^2 - u} = \\frac{5}{2}$，交叉相乘並把所有項移至右邊，便證得 $5u^2 - 13u + 6 = 0$。",
+                "en": "Combine the fractions over the common denominator u(u − 1) to get (4u − 3)/(u² − u) = 5/2, cross-multiply, and collect all terms on one side to prove 5u² − 13u + 6 = 0.",
                 "marking": "(1A)",
                 "highlight": [
                   "5u^2 - 13u + 6 = 0"
@@ -3197,41 +3327,118 @@
               },
               {
                 "title": {
-                  "zh": "(b) 第 1 步 · 解 u",
-                  "en": "(b) Step 1 · Solve for u"
+                  "zh": "(b) 第 1 步 · 因式分解求出 u",
+                  "en": "(b) Step 1 · Factorise to solve for u"
                 },
-                "math": "u = 2 \\text{ or } \\frac{3}{5}",
-                "zh": "因式分解 $5u^2 - 13u + 6 = (5u - 3)(u - 2) = 0$，所以得 $u = \\frac{3}{5}$ 或 $u = 2$。",
-                "en": "Factorising: 5u² - 13u + 6 = (5u-3)(u-2) = 0, giving u = 3/5 or u = 2.",
+                "math": "(5u - 3)(u - 2) = 0\n\\Rightarrow u = \\frac{3}{5} \\text{ or } u = 2",
+                "zh": "將 $5u^2 - 13u + 6 = 0$ 十字相乘分解為 $(5u - 3)(u - 2) = 0$，解得 $u = \\frac{3}{5}$ 或 $u = 2$。",
+                "en": "Factorise 5u² − 13u + 6 = 0 into (5u − 3)(u − 2) = 0, giving u = 3/5 or u = 2.",
                 "marking": "(1M)"
               },
               {
                 "title": {
-                  "zh": "(b) 第 2 步 · 揀符合條件的解並求 y",
-                  "en": "(b) Step 2 · Pick the valid root and find y"
+                  "zh": "(b) 第 2 步 · 根據 1 < y < x 檢驗兩個根",
+                  "en": "(b) Step 2 · Check both roots against 1 < y < x"
                 },
-                "math": "x = 49,\\ y = 7",
-                "zh": "$u = 2$ 時 $x = 7^2 = 49$、$\\log_7 y = 1$，$y = 7$，符合 $1 < y < x$。$u = \\frac{3}{5}$ 時 $\\log_7 y = \\frac{3}{5} - 1 = -\\frac{2}{5}$，$y = 7^{-2/5} < 1$，不符合，捨去。所以 $y = 7$。",
-                "en": "For u = 2: x = 7² = 49 and log₇y = 1, so y = 7, satisfying 1 < y < x. For u = 3/5: log₇y = 3/5 - 1 = -2/5, giving y = 7⁻²ᐟ⁵ < 1, which fails; reject. Hence y = 7.",
+                "math": "\\text{For } u = \\frac{3}{5}:\\ \\log_7 y = \\frac{3}{5} - 1 = -\\frac{2}{5}\n\\Rightarrow y = 7^{-2/5} < 1 \\text{ (rejected)}\n\\text{For } u = 2:\\ \\log_7 y = 2 - 1 = 1 \\Rightarrow y = 7^1 = 7",
+                "zh": "題目要求 $1 < y < x$。當 $u = \\frac{3}{5}$ 時，$\\log_7 y = -\\frac{2}{5} < 0$，即 $y = 7^{-2/5} < 1$，違反 $1 < y$ 而必須捨去；當 $u = 2$ 時，$\\log_7 y = 1 \\Rightarrow y = 7$（且 $x = 7^2 = 49$）。",
+                "en": "We need 1 < y < x. When u = 3/5, log₇y = −2/5 < 0 gives y = 7^(−2/5) < 1, which violates 1 < y and must be rejected. When u = 2, log₇y = 1 gives y = 7 (and x = 7² = 49)."
+              },
+              {
+                "title": {
+                  "zh": "(b) 第 3 步 · 確認條件並寫出答案 y = 7",
+                  "en": "(b) Step 3 · Confirm the inequality and state y"
+                },
+                "math": "x = 49,\\quad y = 7 \\quad (1 < 7 < 49)",
+                "zh": "驗證 $1 < 7 < 49$ 成立，故唯一符合題意的解為 $y = 7$。",
+                "en": "Since 1 < 7 < 49 holds, the unique valid solution is y = 7.",
                 "marking": "(1A)",
                 "highlight": [
-                  "7"
+                  "y = 7"
                 ]
               }
             ],
             "traps": [
               {
-                "label": "(b) 唔記得驗證 1<y<x",
-                "labelEn": "Forgetting to verify 1 < y < x",
-                "zh": "解出兩個 $u$ 後要代返檢查；$u=\\frac35$ 令 $y<1$ 要捨去，只留 $y=7$。",
-                "en": "After solving for u, substitute back to check; u = 3/5 gives y < 1 and must be rejected, leaving y = 7."
+                "label": "(a) 誤把 log₇x − log₇y = 1 寫成 x − y = 1",
+                "labelEn": "(a) Treating log₇x − log₇y = 1 as x − y = 1",
+                "zh": "$\\log_7 x - \\log_7 y = 1$ 等價於 $\\log_7 \\frac{x}{y} = 1$（即 $\\frac{x}{y} = 7$），並非 $x - y = 1$；直接用 $\\log_7 y = u - 1$ 代入比換回 $x = 7y$ 更不容易出錯。",
+                "en": "The equation log₇x − log₇y = 1 means log₇(x/y) = 1 (so x/y = 7), not x − y = 1. Substituting log₇y = u − 1 directly is much cleaner than converting to x = 7y."
+              },
+              {
+                "label": "(b) 忘記用 1 < y < x 檢驗而漏去捨根",
+                "labelEn": "(b) Forgetting to verify 1 < y < x and keeping both roots",
+                "zh": "解出 $u = \\frac{3}{5}$ 和 $u = 2$ 後必須代回求 $y$ 並檢驗範圍；$u = \\frac{3}{5}$ 會得出 $y = 7^{-2/5} < 1$，不符 $1 < y < x$，必須寫明捨去。",
+                "en": "After finding u = 3/5 and u = 2, substitute back to check y against 1 < y < x; u = 3/5 yields y = 7^(−2/5) < 1 and must be explicitly rejected."
               }
             ],
             "tip": {
-              "zh": "對數方程先「換底」化成同一底，再設未知數 $u$ 化簡；解出後一定要用題目給的範圍（如 $1<y<x$）驗證。",
-              "en": "Change all logarithms to one base, then introduce u to simplify; after solving, always verify against the given range (e.g. 1 < y < x)."
+              "zh": "對數聯立方程先用換底公式化成同一底，再用線性關係代入消元；求得根後一定要檢查底數與範圍條件（如 $1 < y < x$）。",
+              "en": "Convert all logarithms to a common base, use the linear log relation to eliminate one variable, and always check your roots against domain inequalities like 1 < y < x."
             }
-          }
+          },
+          "keywords": [
+            {
+              "en": "$\\log_x 343 + \\log_y 7$",
+              "zh": "不同底的對數：用換底公式全部化成同一底（以 7 為底）再設 u = log₇x"
+            },
+            {
+              "en": "$1 < y < x$",
+              "zh": "範圍限制：y > 1 代表 log₇y > 0，解出兩個 u 後必須代入檢查並捨去不合適的根"
+            }
+          ],
+          "parse": [
+            {
+              "from": "",
+              "en": "It is given that $\\begin{cases} \\log_x 343 + \\log_y 7 = \\dfrac{5}{2} \\\\ \\log_7 x - \\log_7 y = 1 \\end{cases}$,",
+              "zh": "已知一組含不同底對數的聯立方程，",
+              "move": {
+                "zh": "用換底公式把以 x 和 y 為底的對數都轉成以 7 為底。",
+                "en": "Change bases x and y to base 7 so all logs share the same base."
+              },
+              "step": 1
+            },
+            {
+              "from": "",
+              "en": "where $1 < y < x$.",
+              "zh": "其中 1 < y < x。",
+              "move": {
+                "zh": "表示 log₇y > 0 且 log₇x > log₇y，最後用以捨去不合適的根。",
+                "en": "Note this implies log₇y > 0, which filters out extraneous roots at the end."
+              },
+              "step": 5
+            },
+            {
+              "from": "(a)",
+              "en": "Let $u = \\log_7 x$.",
+              "zh": "設代數變量 u 等於 log₇x。",
+              "move": {
+                "zh": "將 logₓ343 寫成 3/u，並從第二式得出 log₇y = u − 1。",
+                "en": "Rewrite logₓ343 as 3/u and express log₇y as u − 1."
+              },
+              "step": 2
+            },
+            {
+              "from": "(a)",
+              "en": "Prove that $5u^2 - 13u + 6 = 0$.",
+              "zh": "證明 5u² − 13u + 6 = 0。",
+              "move": {
+                "zh": "通分後去分母，把所有項移到同一邊整理。",
+                "en": "Combine fractions over a common denominator, clear it, and rearrange."
+              },
+              "step": 3
+            },
+            {
+              "from": "(b)",
+              "en": "Find $y$.",
+              "zh": "求出 y 的值。",
+              "move": {
+                "zh": "先因式分解解出 u，剔除令 y < 1 的解，再由 log₇y = u − 1 求 y。",
+                "en": "Solve the quadratic for u, reject the root giving y < 1, and compute y."
+              },
+              "step": 6
+            }
+          ]
         },
         {
           "id": "sb-p1-q17",
@@ -3279,32 +3486,32 @@
             "steps": [
               {
                 "title": {
-                  "zh": "(a) 第 1 步 · 用 Sₙ − Sₙ₋₁ 求 T(n)",
-                  "en": "(a) Step 1 · T(n) = Sₙ − Sₙ₋₁"
+                  "zh": "(a) 第 1 步 · 用 T(n) = Sₙ − Sₙ₋₁ 寫出第 n 項",
+                  "en": "(a) Step 1 · Express T(n) as Sₙ − Sₙ₋₁"
                 },
-                "math": "T(n) = (-n^2+4n) - [-(n-1)^2 + 4(n-1)]",
-                "zh": "第 $n$ 項 = 前 $n$ 項和 − 前 $n-1$ 項和：$T(n) = S_n - S_{n-1}$。代 $S_n = -n^2+4n$、$S_{n-1} = -(n-1)^2 + 4(n-1)$。",
-                "en": "The nth term is the sum to n terms minus the sum to n-1 terms: T(n) = Sₙ − Sₙ₋₁. Substitute Sₙ = -n²+4n and Sₙ₋₁ = -(n-1)²+4(n-1).",
+                "math": "T(n) = S_n - S_{n-1}\n= (-n^2 + 4n) - [-(n - 1)^2 + 4(n - 1)]",
+                "zh": "設前 $n$ 項和為 $S_n = -n^2 + 4n$。對 $n \\ge 2$，第 $n$ 項等於前 $n$ 項和減去前 $n - 1$ 項和，即 $T(n) = S_n - S_{n-1}$。",
+                "en": "Let Sₙ = −n² + 4n be the sum of the first n terms. For n ≥ 2, the nth term equals Sₙ − Sₙ₋₁, so substitute n and n − 1 into the formula for Sₙ.",
                 "marking": "(1M)"
               },
               {
                 "title": {
-                  "zh": "(a) 第 2 步 · 化簡得通項",
-                  "en": "(a) Step 2 · Simplify to the general term"
+                  "zh": "(a) 第 2 步 · 展開並化簡通項 T(n)",
+                  "en": "(a) Step 2 · Expand and simplify T(n)"
                 },
-                "math": "T(n) = -2n + 5",
-                "zh": "展開化簡：$T(n) = -n^2+4n + (n-1)^2 - 4(n-1) = -2n + 5$。所以首項 $T(1) = 3$。",
-                "en": "Expanding: T(n) = -n²+4n + (n-1)² - 4(n-1) = -2n + 5, so the first term is T(1) = 3.",
+                "math": "T(n) = -n^2 + 4n - [-(n^2 - 2n + 1) + 4n - 4]\n= -n^2 + 4n + n^2 - 6n + 5 = -2n + 5",
+                "zh": "小心處理中括號內的負號：$-(n-1)^2 + 4(n-1) = -n^2 + 6n - 5$，相減後 $n^2$ 抵銷，得 $T(n) = -2n + 5$。檢驗 $n = 1$：$T(1) = 3 = S_1$，故通項對所有正整數 $n$ 成立。",
+                "en": "Expand carefully inside the brackets: −(n − 1)² + 4(n − 1) = −n² + 6n − 5. Subtracting this from −n² + 4n cancels n² and leaves T(n) = −2n + 5, which also matches T(1) = 3 = S₁.",
                 "marking": "(1A)"
               },
               {
                 "title": {
-                  "zh": "(a) 第 3 步 · 讀出公差",
-                  "en": "(a) Step 3 · Read off the common difference"
+                  "zh": "(a) 第 3 步 · 求等差數列的公差 d",
+                  "en": "(a) Step 3 · Find the common difference d"
                 },
-                "math": "d = T(n+1) - T(n) = -2",
-                "zh": "通項 $T(n) = -2n + 5$ 是線性式，$n$ 的係數 $-2$ 就是公差。",
-                "en": "The general term T(n) = -2n + 5 is linear, and the coefficient of n, -2, is the common difference.",
+                "math": "d = T(n + 1) - T(n)\n= [-2(n + 1) + 5] - (-2n + 5) = -2",
+                "zh": "將相鄰兩項相減 $T(n + 1) - T(n) = (-2n + 3) - (-2n + 5) = -2$（或直接讀出 $n$ 的係數），得公差 $d = -2$。",
+                "en": "Subtract consecutive terms: T(n + 1) − T(n) = (−2n + 3) − (−2n + 5) = −2 (or read off the coefficient of n), so the common difference is d = −2.",
                 "marking": "(1A)",
                 "highlight": [
                   "-2"
@@ -3312,32 +3519,42 @@
               },
               {
                 "title": {
-                  "zh": "(b) 第 1 步 · 求等比數列首兩項與公比",
-                  "en": "(b) Step 1 · Find the first two terms and the ratio"
+                  "zh": "(b) 第 1 步 · 求等比數列的首項與第二項",
+                  "en": "(b) Step 1 · Find the first two terms of the geometric sequence"
                 },
-                "math": "T(55) = -105,\\ T(20) = -35,\\ r = \\frac{1}{3}",
-                "zh": "$T(55) = -2(55)+5 = -105$，$T(20) = -2(20)+5 = -35$。等比數列首項 $-105$、第二項 $-35$，公比 $r = \\frac{-35}{-105} = \\frac{1}{3}$。",
-                "en": "T(55) = -2(55)+5 = -105 and T(20) = -2(20)+5 = -35. The geometric sequence has first term -105, second -35, so ratio r = (-35)/(-105) = 1/3.",
-                "marking": "(1M)(1M)"
-              },
-              {
-                "title": {
-                  "zh": "(b) 第 2 步 · 求首 k 項和的下界",
-                  "en": "(b) Step 2 · Bound the sum to k terms"
-                },
-                "math": "S_k = \\frac{-105[1-(1/3)^k]}{1-1/3} \\ge -157.5",
-                "zh": "首 $k$ 項和 $S_k = \\frac{-105(1-(1/3)^k)}{1-1/3}$。因各項皆負，$S_k$ 隨 $k$ 遞減，極限是無窮和 $S_\\infty = \\frac{-105}{1-1/3} = -157.5$。",
-                "en": "The sum to k terms is Sₖ = -105(1-(1/3)ᵏ)/(1-1/3). Since every term is negative, Sₖ decreases with k and its limit is the infinite sum S∞ = -105/(1-1/3) = -157.5.",
+                "math": "T(55) = -2(55) + 5 = -105\nT(20) = -2(20) + 5 = -35",
+                "zh": "把 $n = 55$ 與 $n = 20$ 代入 $T(n) = -2n + 5$，分別求出等比數列的首項 $T(55) = -105$ 與第 2 項 $T(20) = -35$。",
+                "en": "Substitute n = 55 and n = 20 into T(n) = −2n + 5 to find the geometric sequence's 1st term T(55) = −105 and 2nd term T(20) = −35.",
                 "marking": "(1M)"
               },
               {
                 "title": {
-                  "zh": "(b) 第 3 步 · 比較並下結論",
-                  "en": "(b) Step 3 · Compare and conclude"
+                  "zh": "(b) 第 2 步 · 求等比數列的公比 r",
+                  "en": "(b) Step 2 · Find the common ratio r"
                 },
-                "math": "-157.5 > -160 \\Rightarrow \\text{agree}",
-                "zh": "因為 $S_k \\ge S_\\infty = -157.5 > -160$，所以首 $k$ 項和永遠大於 $-160$，聲稱正確，同意。",
-                "en": "Since Sₖ ≥ S∞ = -157.5 > -160, the sum to any k terms is always greater than -160; the claim is correct, so agree.",
+                "math": "r = \\frac{T(20)}{T(55)} = \\frac{-35}{-105} = \\frac{1}{3}",
+                "zh": "等比數列的公比等於第 2 項除以第 1 項，即 $r = \\frac{-35}{-105} = \\frac{1}{3}$。",
+                "en": "Divide the second term by the first term to get the common ratio r = (−35)/(−105) = 1/3.",
+                "marking": "(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(b) 第 3 步 · 寫出首 k 項和並推導其下界",
+                  "en": "(b) Step 3 · Express Sₖ and establish its lower bound"
+                },
+                "math": "S_k = \\frac{-105\\left[1 - \\left(\\frac{1}{3}\\right)^k\\right]}{1 - \\frac{1}{3}}\n= -\\frac{315}{2}\\left[1 - \\left(\\frac{1}{3}\\right)^k\\right]\n> -\\frac{315}{2} = -157.5",
+                "zh": "由於 $\\left(\\frac{1}{3}\\right)^k > 0$ 對所有正整數 $k$ 皆成立，故 $1 - \\left(\\frac{1}{3}\\right)^k < 1$。兩邊同乘負數 $-\\frac{315}{2}$ 時不等號反轉，得 $S_k > -157.5$（亦可理解為各項皆負、部分和隨 $k$ 遞減，並以無窮和 $S_\\infty = \\frac{-105}{1 - 1/3} = -157.5$ 為極限下界）。",
+                "en": "Because (1/3)ᵏ > 0 for every positive integer k, we have 1 − (1/3)ᵏ < 1. Multiplying by −315/2 reverses the inequality sign, giving Sₖ > −157.5 (equivalently, since all terms are negative, Sₖ decreases strictly toward S∞ = −105/(1 − 1/3) = −157.5 as its lower bound).",
+                "marking": "(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(b) 第 4 步 · 與 −160 比較並作結論",
+                  "en": "(b) Step 4 · Compare with −160 and conclude"
+                },
+                "math": "S_k > -157.5 > -160 \\Rightarrow \\text{agree}",
+                "zh": "因為對任何正整數 $k$ 都有 $S_k > -157.5 > -160$，首 $k$ 項之和不可能少於 $-160$，因此同意該聲稱。",
+                "en": "Since Sₖ > −157.5 > −160 for every positive integer k, the sum of the first k terms can never be less than −160. Hence, agree with the claim.",
                 "marking": "(1A)",
                 "highlight": [
                   "-157.5"
@@ -3346,23 +3563,105 @@
             ],
             "traps": [
               {
-                "label": "(a) 直接當 T(n)=S_n",
-                "labelEn": "Taking T(n) as Sₙ",
-                "zh": "$T(n)$ 是第 $n$ 項，唔係前 $n$ 項和；要用 $T(n)=S_n-S_{n-1}$ 先求得通項。",
-                "en": "T(n) is the nth term, not the sum of n terms; use T(n) = Sₙ − Sₙ₋₁ to get the general term."
+                "label": "(a) 直接把 Sₙ 當成第 n 項 T(n)",
+                "labelEn": "(a) Confusing Sₙ with the nth term T(n)",
+                "zh": "$-n^2 + 4n$ 是前 n 項之和 $S_n$ 而非第 n 項 $T(n)$，必須透過 $T(n) = S_n - S_{n-1}$ 才能求出通項。",
+                "en": "The expression −n² + 4n is the sum Sₙ, not the nth term T(n); you must apply T(n) = Sₙ − Sₙ₋₁ first."
               },
               {
-                "label": "(b) 用 T(55) 和 T(20) 做等差項",
-                "labelEn": "Using T(55), T(20) as arithmetic terms",
-                "zh": "$T(55)$、$T(20)$ 是「等比數列」的首兩項，唔係等差數列的相鄰項；要重新用等比求和公式。",
-                "en": "T(55) and T(20) are the first two terms of the geometric sequence, not adjacent terms of the arithmetic one; use the geometric sum formula."
+                "label": "(b) 把 T(55) 與 T(20) 當成等差項或將公比上下倒轉",
+                "labelEn": "(b) Treating T(55) and T(20) as arithmetic terms or inverting r",
+                "zh": "$T(55)$ 與 $T(20)$ 是新等比數列的第 1 項和第 2 項，公比應為 $\\frac{T(20)}{T(55)} = \\frac{1}{3}$，而非 $\\frac{T(55)}{T(20)} = 3$。",
+                "en": "T(55) and T(20) are the 1st and 2nd terms of the geometric sequence, so r = T(20)/T(55) = 1/3, not 3."
+              },
+              {
+                "label": "(b) 比較負數時方向出錯或漏寫變號原因",
+                "labelEn": "(b) Miscomparing negative bounds",
+                "zh": "在數線上 $-157.5$ 在 $-160$ 右邊，即 $-157.5 > -160$；若只求出 $S_\\infty = -157.5$ 而沒指出「各項皆負故 $S_k > S_\\infty$」，解釋並不完整。",
+                "en": "On the number line −157.5 > −160. Also explain why Sₖ > S∞ (because every term is negative, or (1/3)ᵏ > 0 reverses the sign when multiplied by −157.5)."
               }
             ],
             "tip": {
-              "zh": "「已知前 n 項和」求通項用 $T(n)=S_n-S_{n-1}$；等比各項皆負時，和單調遞減、以無窮和為下界。",
-              "en": "Given the sum to n terms, the general term is T(n) = Sₙ − Sₙ₋₁; when all geometric terms are negative, the sum decreases monotonically toward the infinite sum as its lower bound."
+              "zh": "已知前 n 項和 $S_n$ 時，先用 $T(n) = S_n - S_{n-1}$ 還原通項；當等比數列首項為負且 $0 < r < 1$ 時，部分和嚴格遞減並恆大於 $S_\\infty$。",
+              "en": "When given Sₙ, recover the general term via T(n) = Sₙ − Sₙ₋₁. When a geometric sequence has a negative first term and 0 < r < 1, its partial sums decrease monotonically and stay strictly above S∞."
             }
-          }
+          },
+          "keywords": [
+            {
+              "en": "sum of first $n$ terms",
+              "zh": "已知前 n 項和 Sₙ：用 T(n) = Sₙ − Sₙ₋₁ 求第 n 項（再核對 n = 1 時 T(1) = S₁）"
+            },
+            {
+              "en": "1st and the 2nd terms of a geometric sequence",
+              "zh": "等比數列的首兩項：先代出 T(55) 與 T(20)，公比 r = 第 2 項 ÷ 第 1 項"
+            },
+            {
+              "en": "cannot be less than $-160$",
+              "zh": "不能少於 −160：因各項皆負且 |r| < 1，首 k 項和隨 k 遞減但始終大於無窮和 S∞"
+            }
+          ],
+          "parse": [
+            {
+              "from": "",
+              "en": "Let $T(n)$ be the $n$th term of an arithmetic sequence such that the sum of first $n$ terms is $-n^2 + 4n$.",
+              "zh": "設 T(n) 為等差數列的第 n 項，且其前 n 項和為 −n² + 4n。",
+              "move": {
+                "zh": "記下 Sₙ = −n² + 4n，用 T(n) = Sₙ − Sₙ₋₁ 求出通項公式。",
+                "en": "Record Sₙ = −n² + 4n and apply T(n) = Sₙ − Sₙ₋₁ to find T(n)."
+              },
+              "step": 1
+            },
+            {
+              "from": "",
+              "en": "It is given that $T(55)$ and $T(20)$ are the 1st and the 2nd terms of a geometric sequence.",
+              "zh": "已知 T(55) 與 T(20) 是一個等比數列的第 1 項與第 2 項。",
+              "move": {
+                "zh": "先代入求出 T(55) 和 T(20)，再用 r = T(20) ÷ T(55) 求公比。",
+                "en": "Evaluate T(55) and T(20), then compute r = T(20) / T(55)."
+              },
+              "step": 4
+            },
+            {
+              "from": "(a)",
+              "en": "Find the common difference of the arithmetic sequence.",
+              "zh": "求該等差數列的公差。",
+              "move": {
+                "zh": "化簡得線性通項 T(n) = −2n + 5 後，取 T(n + 1) − T(n) 即得 d。",
+                "en": "Simplify T(n) to −2n + 5 and evaluate T(n + 1) − T(n)."
+              },
+              "step": 3
+            },
+            {
+              "from": "(b)",
+              "en": "Someone claims that the sum of the first $k$ terms of the geometric sequence cannot be less than $-160$.",
+              "zh": "有人聲稱該等比數列首 k 項之和不能少於 −160。",
+              "move": {
+                "zh": "寫出 Sₖ 並利用 (1/3)ᵏ > 0 證明 Sₖ > S∞ = −157.5。",
+                "en": "Write Sₖ and use (1/3)ᵏ > 0 to prove Sₖ > S∞ = −157.5."
+              },
+              "step": 6
+            },
+            {
+              "from": "(b)",
+              "en": "Do you agree?",
+              "zh": "你是否同意？",
+              "move": {
+                "zh": "比較 −157.5 與 −160 的大小後明確作答同意。",
+                "en": "Compare −157.5 with −160 and state clearly whether you agree."
+              },
+              "step": 7
+            },
+            {
+              "from": "(b)",
+              "en": "Explain your answer.",
+              "zh": "試解釋你的答案。",
+              "move": {
+                "zh": "必須列出不等式 Sₖ > −157.5 > −160 作為依據。",
+                "en": "Support your conclusion with the inequality Sₖ > −157.5 > −160."
+              },
+              "step": 7
+            }
+          ]
         },
         {
           "id": "sb-p1-q18",
@@ -3424,22 +3723,22 @@
             "steps": [
               {
                 "title": {
-                  "zh": "(a)(i) 餘弦定理求 PR",
-                  "en": "(a)(i) Cosine rule for PR"
+                  "zh": "(a)(i) 第 1 步 · 在 △PQR 用餘弦定理求 PR",
+                  "en": "(a)(i) Step 1 · Apply the cosine rule in △PQR"
                 },
                 "math": "PR^2 = 90^2 + 26^2 - 2(90)(26)\\cos 55^\\circ",
-                "zh": "在 $\\triangle PQR$（平面三角形）用餘弦定理：$PR^2 = QR^2 + PQ^2 - 2(QR)(PQ)\\cos\\angle PQR$。",
-                "en": "In the plane triangle PQR, use the cosine rule: PR² = QR² + PQ² - 2(QR)(PQ)cos∠PQR.",
+                "zh": "在平面三角形 $\\triangle PQR$ 中，已知兩邊 $PQ = 26\\text{ cm}$、$QR = 90\\text{ cm}$ 及其夾角 $\\angle PQR = 55^\\circ$，利用餘弦定理列出 $PR^2$ 的算式。",
+                "en": "In the plane triangle PQR, two sides (PQ = 26 cm, QR = 90 cm) and their included angle (∠PQR = 55°) are given, so apply the cosine rule to set up PR².",
                 "marking": "(1M)"
               },
               {
                 "title": {
-                  "zh": "(a)(i) 計算",
-                  "en": "(a)(i) Evaluate"
+                  "zh": "(a)(i) 第 2 步 · 計算 PR（保留未捨入數值備用）",
+                  "en": "(a)(i) Step 2 · Evaluate PR and store the unrounded value"
                 },
-                "math": "PR = 78.0 \\text{ cm}",
-                "zh": "代數得 $PR = \\sqrt{90^2+26^2-2(90)(26)\\cos55^\\circ} = 78.049\\ldots$，準確至 3 位有效數字是 $78.0$ cm。",
-                "en": "Substituting gives PR = √(90²+26²-2(90)(26)cos55°) = 78.049…, i.e. 78.0 cm to 3 s.f.",
+                "math": "PR = \\sqrt{8776 - 4680\\cos 55^\\circ}\n\\approx 78.0491\\text{ cm} \\approx 78.0\\text{ cm}",
+                "zh": "計算得 $PR = \\sqrt{6091.6623\\ldots} \\approx 78.0491\\text{ cm}$，準確至 3 位有效數字為 $78.0\\text{ cm}$。請在計算機記憶中保留未捨入值 $78.0491\\ldots$，切勿將已捨入數字代回後續步驟。",
+                "en": "Computing gives PR = √(6091.6623…) ≈ 78.0491 cm, which rounds to 78.0 cm (3 s.f.). Store the unrounded value 78.0491… in calculator memory for the remaining parts.",
                 "marking": "(1A)",
                 "highlight": [
                   "78.0"
@@ -3447,22 +3746,22 @@
               },
               {
                 "title": {
-                  "zh": "(a)(ii) 正弦定理求角",
-                  "en": "(a)(ii) Sine rule for the angle"
+                  "zh": "(a)(ii) 第 1 步 · 在 △PQR 用正弦定理列出 sin∠QPR",
+                  "en": "(a)(ii) Step 1 · Set up sin∠QPR using the sine rule"
                 },
-                "math": "\\frac{90}{\\sin \\angle QPR} = \\frac{PR}{\\sin 55^\\circ}",
-                "zh": "用正弦定理：$\\frac{QR}{\\sin\\angle QPR} = \\frac{PR}{\\sin\\angle PQR}$，把已知的 $QR=90$、$PR$ 和 $\\angle PQR=55^\\circ$ 代入即可。",
-                "en": "By the sine rule: QR/sin∠QPR = PR/sin∠PQR.",
+                "math": "\\frac{90}{\\sin \\angle QPR} = \\frac{PR}{\\sin 55^\\circ}\n\\Rightarrow \\sin \\angle QPR = \\frac{90\\sin 55^\\circ}{PR}",
+                "zh": "在 $\\triangle PQR$ 中應用正弦定理：$\\frac{QR}{\\sin\\angle QPR} = \\frac{PR}{\\sin\\angle PQR}$。算式保留 $PR$（不代入 (a)(i) 已四捨五入至 3 位有效數字的數值），避免累積誤差。",
+                "en": "Apply the sine rule in △PQR: QR/sin∠QPR = PR/sin∠PQR. Keep PR exact in the expression rather than substituting the 3 s.f. rounded answer from (a)(i).",
                 "marking": "(1M)"
               },
               {
                 "title": {
-                  "zh": "(a)(ii) 揀鈍角並求值",
-                  "en": "(a)(ii) Choose the obtuse angle"
+                  "zh": "(a)(ii) 第 2 步 · 用精確 PR 計出角並揀選鈍角",
+                  "en": "(a)(ii) Step 2 · Compute with unrounded PR and pick the obtuse angle"
                 },
-                "math": "\\angle QPR = 109^\\circ",
-                "zh": "解 $\\sin\\angle QPR = \\frac{90\\sin55^\\circ}{78.0}$ 得 $70.8^\\circ$ 或 $109.2^\\circ$。因 $QR=90$ 是最長邊，對着的 $\\angle QPR$ 是最大角，取鈍角 $109^\\circ$（準確至 3 位有效數字）。",
-                "en": "Solving sin∠QPR = 90sin55°/78.0 gives 70.8° or 109.2°. Since QR = 90 is the longest side, the opposite angle ∠QPR is the largest, so take the obtuse angle 109° (3 s.f.).",
+                "math": "\\sin \\angle QPR \\approx \\frac{90\\sin 55^\\circ}{78.049102} \\approx 0.94458\n\\Rightarrow \\angle QPR \\approx 70.8357^\\circ \\text{ or } 109.1643^\\circ\n\\therefore \\angle QPR \\approx 109^\\circ",
+                "zh": "代入未捨入的 $PR \\approx 78.049102\\text{ cm}$，得 $\\sin\\angle QPR \\approx 0.94458$，對應銳角 $70.8357^\\circ$ 或鈍角 $109.1643^\\circ$。因 $QR = 90\\text{ cm}$ 是 $\\triangle PQR$ 的最長邊，其對角 $\\angle QPR$ 必為最大角；再核對 $PQ^2 + PR^2 \\approx 6767.66 < 90^2 = 8100$，確認 $\\angle QPR$ 為鈍角，即 $109^\\circ$（3 位有效數字）。",
+                "en": "Substituting unrounded PR ≈ 78.049102 cm gives sin∠QPR ≈ 0.94458, yielding 70.8357° or 109.1643°. Since QR = 90 cm is the longest side, ∠QPR is the largest angle, and PQ² + PR² ≈ 6767.66 < 90² confirms it is obtuse: ∠QPR ≈ 109.1643° ≈ 109° (3 s.f.).",
                 "marking": "(1A)",
                 "highlight": [
                   "109^\\circ"
@@ -3470,32 +3769,32 @@
               },
               {
                 "title": {
-                  "zh": "(b) 第 1 步 · 求 M 離地的高度",
-                  "en": "(b) Step 1 · Find M's height above the ground"
+                  "zh": "(b) 第 1 步 · 求中點 M 的離地高度",
+                  "en": "(b) Step 1 · Find the height of M above the ground"
                 },
-                "math": "MM' = \\frac12 \\times 90\\sin 20^\\circ",
-                "zh": "$R$ 離地高度是 $QR \\sin 20^\\circ = 90\\sin20^\\circ$。$P$ 在地面、$M$ 是 $PR$ 中點，所以 $M$ 的高度是 $R$ 高度的一半：$MM' = \\frac12 \\times 90\\sin20^\\circ$。",
-                "en": "R is 90sin20° above the ground. Since P is on the ground and M is the midpoint of PR, M's height is half of R's: MM' = ½ × 90sin20°.",
+                "math": "RR' = 90\\sin 20^\\circ\nMM' = \\frac{1}{2} RR' = 45\\sin 20^\\circ \\approx 15.3909\\text{ cm}",
+                "zh": "分別設 $R'$ 和 $M'$ 為 $R$ 和 $M$ 在水平地面的垂直投影。由 $QR$ 與地面夾角為 $20^\\circ$，得 $R$ 離地高度為 $RR' = 90\\sin 20^\\circ$。因 $P$ 在地面且 $M$ 是 $PR$ 的中點，按相似三角形比例，$M$ 離地高度為 $R$ 的一半：$MM' = 45\\sin 20^\\circ \\approx 15.3909\\text{ cm}$。",
+                "en": "Let R' and M' be the projections of R and M onto the horizontal ground. Since QR makes 20° with the ground, R has height RR' = 90 sin 20°. Because P lies on the ground and M is the mid-point of PR, M's height is half of R's by similar triangles: MM' = 45 sin 20° ≈ 15.3909 cm.",
                 "marking": "(1M)"
               },
               {
                 "title": {
-                  "zh": "(b) 第 2 步 · 求 QM 的長度",
-                  "en": "(b) Step 2 · Find the length QM"
+                  "zh": "(b) 第 2 步 · 在 △PQM 用餘弦定理求 QM",
+                  "en": "(b) Step 2 · Apply the cosine rule in △PQM to find QM"
                 },
-                "math": "QM = 53.6 \\text{ cm}",
-                "zh": "$QM$ 是 $\\triangle PQR$ 中由 $Q$ 到 $PR$ 中點的中線。用中線公式（Apollonius）：$QM^2 = \\frac{2PQ^2+2QR^2-PR^2}{4}$，代數得 $QM = 53.58\\ldots$，約 $53.6$ cm。",
-                "en": "QM is the median from Q to the midpoint of PR. By Apollonius's theorem: QM² = (2PQ² + 2QR² - PR²)/4, giving QM = 53.58…, about 53.6 cm.",
+                "math": "PM = \\frac{1}{2}PR \\approx 39.0246\\text{ cm}\nQM^2 = PQ^2 + PM^2 - 2(PQ)(PM)\\cos\\angle QPR\n\\approx 26^2 + 39.0246^2 - 2(26)(39.0246)\\cos 109.1643^\\circ\n\\Rightarrow QM \\approx 53.5265\\text{ cm}",
+                "zh": "在平面三角形 $\\triangle PQM$ 中，已知 $PQ = 26\\text{ cm}$、$PM = \\frac{1}{2}PR \\approx 39.0246\\text{ cm}$，夾角 $\\angle QPM = \\angle QPR \\approx 109.1643^\\circ$（全用未捨入記憶值）。用餘弦定理計算得 $QM^2 \\approx 2865.0844$，故 $QM \\approx 53.5265\\text{ cm}$。",
+                "en": "In △PQM, we have PQ = 26 cm, PM = ½PR ≈ 39.0246 cm, and the included angle ∠QPM = ∠QPR ≈ 109.1643° (using unrounded stored values). Applying the cosine rule gives QM² ≈ 2865.0844, so QM ≈ 53.5265 cm.",
                 "marking": "(1M)"
               },
               {
                 "title": {
-                  "zh": "(b) 第 3 步 · 求夾角並下結論",
-                  "en": "(b) Step 3 · Find the angle and conclude"
+                  "zh": "(b) 第 3 步 · 求 QM 與地面的夾角並下結論",
+                  "en": "(b) Step 3 · Find the angle of inclination and conclude"
                 },
-                "math": "\\sin\\theta = \\frac{MM'}{QM} \\Rightarrow \\theta = 16.7^\\circ > 16^\\circ",
-                "zh": "設 $\\theta$ 為 $QM$ 與地面的夾角，$\\sin\\theta = \\frac{MM'}{QM} = \\frac{45\\sin20^\\circ}{53.6} \\approx 0.2875$，得 $\\theta = 16.71^\\circ > 16^\\circ$，所以同意。",
-                "en": "Let θ be the angle between QM and the ground: sinθ = MM'/QM = 45sin20°/53.6 ≈ 0.2875, giving θ = 16.71° > 16°, so agree.",
+                "math": "\\sin\\theta = \\frac{MM'}{QM} \\approx \\frac{45\\sin 20^\\circ}{53.5265} \\approx 0.28754\n\\Rightarrow \\theta \\approx 16.71^\\circ > 16^\\circ \\Rightarrow \\text{agree}",
+                "zh": "因為 $Q$ 在地面而 $M'$ 是 $M$ 在地面的投影，所以 $QM$ 與水平地面的夾角是 $\\theta = \\angle MQM'$。在直角 $\\triangle QM'M$ 中，$\\sin\\theta = \\frac{MM'}{QM} \\approx 0.28754$，解得 $\\theta \\approx 16.71^\\circ$（即 $16.7^\\circ$）$> 16^\\circ$，因此同意該聲稱。",
+                "en": "Because Q lies on the ground and M' is the projection of M, the angle between QM and the ground is θ = ∠MQM'. In the right-angled triangle QM'M, sin θ = MM'/QM ≈ 0.28754, giving θ ≈ 16.71° > 16°. Thus, agree with the claim.",
                 "marking": "(1A)",
                 "highlight": [
                   "16.7^\\circ"
@@ -3503,27 +3802,149 @@
                 "figure": "q18b-cross"
               }
             ],
+            "alt": [
+              {
+                "name": {
+                  "zh": "另一個做法：(b) 用 Apollonius 中線公式求 QM",
+                  "en": "Alternative: (b) Use Apollonius's median theorem for QM"
+                },
+                "zh": "由於 $QM$ 是 $\\triangle PQR$ 由 $Q$ 到對邊 $PR$ 中點的中線，可用課綱外的中線定理 $QM^2 = \\frac{2PQ^2 + 2QR^2 - PR^2}{4}$。代入 $PQ = 26$、$QR = 90$ 與未捨入值 $PR^2 = 8776 - 4680\\cos 55^\\circ \\approx 6091.6623$，得 $QM^2 \\approx 2865.0844$，即 $QM \\approx 53.5265\\text{ cm}$。代回 $\\sin\\theta = \\frac{45\\sin 20^\\circ}{53.5265} \\approx 0.28754$，同樣得 $\\theta \\approx 16.71^\\circ > 16^\\circ$。",
+                "en": "Since QM is the median from Q to the mid-point of PR in △PQR, Apollonius's median theorem (outside the HKDSE Compulsory syllabus) gives QM² = (2PQ² + 2QR² − PR²)/4. Substituting PQ = 26, QR = 90, and unrounded PR² ≈ 6091.6623 yields QM² ≈ 2865.0844, so QM ≈ 53.5265 cm. Then sin θ = (45 sin 20°)/53.5265 ≈ 0.28754 gives θ ≈ 16.71° > 16°, matching the cosine rule result."
+              }
+            ],
             "traps": [
               {
-                "label": "(a)(ii) 取咗銳角",
-                "labelEn": "Taking the acute angle in (a)(ii)",
-                "zh": "正弦定理會出兩個角；$QR$ 最長所以 $\\angle QPR$ 是最大角，要取鈍角 $109^\\circ$ 而非 $70.8^\\circ$。",
-                "en": "The sine rule gives two angles; since QR is longest, ∠QPR is the largest angle, so take the obtuse 109° rather than 70.8°."
+                "label": "(a)(ii) 錯取銳角或代入已捨入的 PR",
+                "labelEn": "(a)(ii) Picking the acute angle or substituting rounded PR",
+                "zh": "正弦定理會得出 $70.8^\\circ$ 和 $109.2^\\circ$ 兩個解；由於 $QR = 90$ 最長且 $PQ^2 + PR^2 < QR^2$，必須取鈍角 $109^\\circ$。另外計算時須用未捨入的 $PR \\approx 78.0491$，不要代 3 位有效數字的捨入值。",
+                "en": "The sine rule gives two candidates (70.8° and 109.2°); because QR = 90 is longest and PQ² + PR² < QR², you must pick the obtuse angle 109°. Also use unrounded PR ≈ 78.0491 instead of the rounded 3 s.f. value."
               },
               {
-                "label": "(b) 誤以為 M 高度等於 R 高度",
-                "labelEn": "Taking M's height as R's height",
-                "zh": "$M$ 是 $PR$ 中點，其離地高度是 $R$ 的一半（P 在地面），唔係成個 $90\\sin20^\\circ$。",
-                "en": "M is the midpoint of PR, so its height is half of R's (P is on the ground), not the full 90sin20°."
+                "label": "(b) 誤以為 M 的離地高度等於 R 的高度",
+                "labelEn": "(b) Taking M's height as R's full height",
+                "zh": "$M$ 是 $PR$ 的中點而 $P$ 在地面，因此 $M$ 離地高度是 $R$ 的一半（$45\\sin 20^\\circ$），不可直接用 $90\\sin 20^\\circ$。",
+                "en": "Because P is on the ground and M is the mid-point of PR, M's height is half of R's (45 sin 20°), not the full 90 sin 20°."
+              },
+              {
+                "label": "(b) 把已捨入的 3 s.f. 中間值代回餘弦定理",
+                "labelEn": "(b) Carrying 3 s.f. rounded values into the cosine rule",
+                "zh": "用計算機記憶功能保留未捨入的 $PM \\approx 39.0246$ 及 $\\angle QPR \\approx 109.1643^\\circ$，才可保證求出的 $QM \\approx 53.5265\\text{ cm}$ 與夾角 $\\theta \\approx 16.7^\\circ$ 準確無誤。",
+                "en": "Keep unrounded intermediate values (PM ≈ 39.0246 and ∠QPR ≈ 109.1643°) in calculator memory so that QM ≈ 53.5265 cm and θ ≈ 16.7° remain accurate."
               }
             ],
             "tip": {
-              "zh": "3D 三角題分兩步：先在「平面三角形」用餘弦/正弦定理求邊角，再用「離地高度」與長度求與地面的夾角。",
-              "en": "For 3D trigonometry, work in the plane triangle first (cosine/sine rule), then use the height above the ground and a length to find the angle to the ground."
+              "zh": "3D 三角題先在平面三角形用餘弦／正弦定理求邊角，再作垂線求離地高度與斜邊算線面角；所有中間數值務必用計算機記憶保留未捨入值。",
+              "en": "In 3D trigonometry, solve lengths and angles inside the plane triangle first, then drop a perpendicular to the ground to find the angle of inclination. Always store unrounded intermediate values in calculator memory."
             }
           },
           "figures": [
             "q18-triangle"
+          ],
+          "keywords": [
+            {
+              "en": "lies on the horizontal ground",
+              "zh": "PQ 在水平地面上：P 與 Q 高度為 0，只須找出 R 的離地高度便可按比例求中點 M 的高度"
+            },
+            {
+              "en": "angle between $QR$ and the horizontal ground",
+              "zh": "線與平面的夾角：從 R 作垂線至地面 R'，直角三角形 △QR'R 中的 ∠RQR' = 20°"
+            },
+            {
+              "en": "mid-point of $PR$",
+              "zh": "中點性質：PM = ½PR，且 M 離地高度是 R 的一半；在平面 △PQM 用餘弦定理求 QM"
+            }
+          ],
+          "parse": [
+            {
+              "from": "",
+              "en": "In the figure, the triangular paper card $PQR$ is held such that $PQ$ lies on the horizontal ground.",
+              "zh": "如圖，三角形紙卡 PQR 使 PQ 置於水平地面上。",
+              "move": {
+                "zh": "確認 P 和 Q 高度為 0，從 R 向地面作垂線即可得 R 與 M 的高度關係。",
+                "en": "Note P and Q are at height 0, so dropping a perpendicular from R links R's and M's heights."
+              },
+              "step": 5
+            },
+            {
+              "from": "",
+              "en": "It is given that $PQ = 26$ cm, $QR = 90$ cm and $\\angle PQR = 55^\\circ$.",
+              "zh": "已知 PQ = 26 cm、QR = 90 cm 及 ∠PQR = 55°。",
+              "move": {
+                "zh": "兩邊一夾角齊備，可直接在平面 △PQR 用餘弦定理。",
+                "en": "Two sides and the included angle are given, ready for the cosine rule in △PQR."
+              },
+              "step": 1
+            },
+            {
+              "from": "",
+              "en": "It is given that the angle between $QR$ and the horizontal ground is $20^\\circ$.",
+              "zh": "已知 QR 與水平地面的夾角為 20°。",
+              "move": {
+                "zh": "算出 R 的離地高度 RR' = 90 sin 20°，再取一半得 M 高度。",
+                "en": "Compute R's height 90 sin 20° and halve it for M's height."
+              },
+              "step": 5
+            },
+            {
+              "from": "(a)(i)",
+              "en": "Find the length of $PR$.",
+              "zh": "求 PR 的長度。",
+              "move": {
+                "zh": "算出 PR 並將未捨入數值存進計算機記憶。",
+                "en": "Compute PR and save the unrounded value in calculator memory."
+              },
+              "step": 2
+            },
+            {
+              "from": "(a)(ii)",
+              "en": "Find $\\angle QPR$.",
+              "zh": "求角 ∠QPR 的度數。",
+              "move": {
+                "zh": "用未捨入的 PR 代入正弦定理，並根據最長邊 QR 選取鈍角。",
+                "en": "Apply the sine rule with unrounded PR and choose the obtuse angle opposite the longest side QR."
+              },
+              "step": 4
+            },
+            {
+              "from": "(b)",
+              "en": "Let $M$ be the mid-point of $PR$.",
+              "zh": "設 M 為 PR 的中點。",
+              "move": {
+                "zh": "得 PM = ½PR 且 M 高度是 R 的一半，再在 △PQM 用餘弦定理求 QM。",
+                "en": "Use PM = ½PR and half of R's height, then apply the cosine rule in △PQM for QM."
+              },
+              "step": 6
+            },
+            {
+              "from": "(b)",
+              "en": "Someone claims that the angle between $QM$ and the horizontal ground exceeds $16^\\circ$.",
+              "zh": "有人聲稱 QM 與水平地面的夾角超過 16°。",
+              "move": {
+                "zh": "在直角三角形 △QM'M 用 sin θ = MM'/QM 求出夾角 θ。",
+                "en": "Find the inclination θ using sin θ = MM'/QM in right triangle QM'M."
+              },
+              "step": 7
+            },
+            {
+              "from": "(b)",
+              "en": "Do you agree?",
+              "zh": "你是否同意？",
+              "move": {
+                "zh": "比較 θ ≈ 16.71° 與 16° 並明確回答同意。",
+                "en": "Compare θ ≈ 16.71° with 16° and state whether you agree."
+              },
+              "step": 7
+            },
+            {
+              "from": "(b)",
+              "en": "Explain your answer.",
+              "zh": "試解釋你的答案。",
+              "move": {
+                "zh": "寫出夾角約 16.7° > 16° 作為理由。",
+                "en": "Support your conclusion with θ ≈ 16.7° > 16°."
+              },
+              "step": 7
+            }
           ]
         },
         {
@@ -3614,12 +4035,12 @@
             "steps": [
               {
                 "title": {
-                  "zh": "(a) 配方求頂點 Q",
-                  "en": "(a) Complete the square for Q"
+                  "zh": "(a) 第 1 步 · 用配方法求頂點 Q",
+                  "en": "(a) Step 1 · Complete the square to find Q"
                 },
-                "math": "f(x) = (x - 2k^2)^2 + 2k \\Rightarrow Q = (2k^2,\\ 2k)",
-                "zh": "配方：$f(x) = x^2 - 4k^2x + (2k^2)^2 - (2k^2)^2 + 4k^4 + 2k = (x-2k^2)^2 + 2k$，所以頂點 $Q$ 的坐標是 $(2k^2, 2k)$。",
-                "en": "Completing the square: f(x) = x² - 4k²x + (2k²)² - (2k²)² + 4k⁴ + 2k = (x-2k²)² + 2k. The vertex is (2k², 2k).",
+                "math": "\\mathrm{f}(x) = x^2 - 4k^2 x + (2k^2)^2 - (2k^2)^2 + 4k^4 + 2k\n= (x - 2k^2)^2 + 2k\n\\Rightarrow Q = (2k^2,\\ 2k)",
+                "zh": "將 $x$ 的係數 $-4k^2$ 折半得 $-2k^2$，補上並減去 $(2k^2)^2 = 4k^4$。常數項 $-4k^4 + 4k^4$ 抵銷後得 $\\mathrm{f}(x) = (x - 2k^2)^2 + 2k$，因此頂點為 $Q(2k^2, 2k)$。",
+                "en": "Take half of the x-coefficient (−2k²), then add and subtract (2k²)² = 4k⁴. The 4k⁴ terms cancel to leave f(x) = (x − 2k²)² + 2k, so the vertex is Q(2k², 2k).",
                 "marking": "(1M)(1A)",
                 "highlight": [
                   "(2k^2,\\ 2k)"
@@ -3627,25 +4048,25 @@
               },
               {
                 "title": {
-                  "zh": "(b) 求 R 的坐標",
-                  "en": "(b) Find R"
+                  "zh": "(b) 第 1 步 · 用圖像變換直接寫出 R 的坐標",
+                  "en": "(b) Step 1 · Write down R by graph transformation"
                 },
-                "math": "R = (\\frac{2k^2}{3},\\ -2k)",
-                "zh": "$y = -f(3x) = -(9x^2 - 12k^2x + 4k^4 + 2k)$，其頂點的 $x$ 坐標 $= \\frac{-(-12k^2)}{2\\times(-9)} = \\frac{2k^2}{3}$，代返得 $y = -2k$，所以 $R = (\\frac{2k^2}{3}, -2k)$。",
-                "en": "y = -f(3x) = -(9x² - 12k²x + 4k⁴ + 2k). Its vertex has x-coordinate -(-12k²)/(2×-9) = 2k²/3, and substituting gives y = -2k.",
+                "math": "Q(2k^2,\\ 2k) \\mapsto \\left(\\frac{2k^2}{3},\\ 2k\\right) \\mapsto R\\left(\\frac{2k^2}{3},\\ -2k\\right)",
+                "zh": "由 $y = \\mathrm{f}(x)$ 變換至 $y = -\\mathrm{f}(3x)$，圖像先沿水平方向壓縮至 $\\frac{1}{3}$（橫坐標除以 $3$），再沿 $x$ 軸反射（縱坐標取負）。因此頂點 $Q(2k^2, 2k)$ 直接變換為 $R\\left(\\frac{2k^2}{3}, -2k\\right)$。",
+                "en": "Transforming y = f(x) into y = −f(3x) compresses the graph horizontally by a factor of 3 (dividing x by 3) and reflects it across the x-axis (negating y). Thus vertex Q(2k², 2k) maps directly to R(2k²/3, −2k).",
                 "marking": "(1A)",
                 "highlight": [
-                  "(\\frac{2k^2}{3},\\ -2k)"
+                  "\\left(\\frac{2k^2}{3},\\ -2k\\right)"
                 ]
               },
               {
                 "title": {
-                  "zh": "(c) 求直線 OR 的方程",
-                  "en": "(c) Find the line through O and R"
+                  "zh": "(c) 第 1 步 · 求通過 O 和 R 的直線方程",
+                  "en": "(c) Step 1 · Find the slope and equation of line OR"
                 },
-                "math": "3x + ky = 0",
-                "zh": "直線 $OR$ 過原點，斜率 $= \\frac{-2k - 0}{2k^2/3 - 0} = -\\frac{3}{k}$，所以方程 $y = -\\frac{3}{k}x$，即 $3x + ky = 0$。",
-                "en": "The line OR passes through the origin with slope (-2k)/(2k²/3) = -3/k, so y = -(3/k)x, i.e. 3x + ky = 0.",
+                "math": "m_{OR} = \\frac{-2k - 0}{\\frac{2k^2}{3} - 0} = -\\frac{3}{k}\n\\Rightarrow y = -\\frac{3}{k}x \\Rightarrow 3x + ky = 0",
+                "zh": "直線 $OR$ 通過原點 $O(0, 0)$ 與 $R\\left(\\frac{2k^2}{3}, -2k\\right)$（其中 $k > 0$），斜率 $m_{OR} = -\\frac{3}{k}$，故直線方程為 $y = -\\frac{3}{k}x$，整理得 $3x + ky = 0$。",
+                "en": "Line OR passes through O(0, 0) and R(2k²/3, −2k) with k > 0, so its slope is −3/k. Its equation is y = −(3/k)x, which rearranges to 3x + ky = 0.",
                 "marking": "(1M)(1A)",
                 "highlight": [
                   "3x + ky = 0"
@@ -3653,22 +4074,22 @@
               },
               {
                 "title": {
-                  "zh": "(d)(i) 第 1 步 · 外心到三頂點等距",
-                  "en": "(d)(i) Step 1 · The circumcentre is equidistant from the vertices"
+                  "zh": "(d)(i) 第 1 步 · 利用外心到 O 與 Q 等距建立方程",
+                  "en": "(d)(i) Step 1 · Equate distances from the circumcentre to O and Q"
                 },
-                "math": "\\frac{4k^2}{3} = \\sqrt{\\frac{4k^4}{9} + 4k^2}",
-                "zh": "外心 $(\\frac{4k^2}{3}, 0)$ 到 $O$ 的距離是 $\\frac{4k^2}{3}$；到 $Q(2k^2, 2k)$ 的距離是 $\\sqrt{(\\frac{4k^2}{3}-2k^2)^2 + (2k)^2} = \\sqrt{\\frac{4k^4}{9}+4k^2}$。外心到三頂點等距，令兩者相等。",
-                "en": "The distance from the circumcentre (4k²/3, 0) to O is 4k²/3; its distance to Q(2k², 2k) is √((4k²/3-2k²)² + (2k)²) = √(4k⁴/9 + 4k²). Equate the two distances.",
+                "math": "PO = PQ\n\\Rightarrow \\frac{4k^2}{3} = \\sqrt{\\left(\\frac{4k^2}{3} - 2k^2\\right)^2 + (0 - 2k)^2}\n= \\sqrt{\\frac{4k^4}{9} + 4k^2}",
+                "zh": "設外心為 $P\\left(\\frac{4k^2}{3}, 0\\right)$。外心到三頂點 $O$、$Q$、$R$ 等距（$PO = PQ = PR$）。因 $k > 0$，$PO = \\frac{4k^2}{3}$，令 $PO = PQ$ 即可建立含 $k$ 的方程。",
+                "en": "Let P(4k²/3, 0) be the circumcentre of △QRO. Because P is equidistant from O, Q, and R (and PO = 4k²/3 since k > 0), equating PO = PQ gives an equation in k.",
                 "marking": "(1M)"
               },
               {
                 "title": {
-                  "zh": "(d)(i) 第 2 步 · 解 k",
-                  "en": "(d)(i) Step 2 · Solve for k"
+                  "zh": "(d)(i) 第 2 步 · 兩邊平方解出正常數 k",
+                  "en": "(d)(i) Step 2 · Square both sides and solve for k"
                 },
-                "math": "k = \\sqrt{3}",
-                "zh": "兩邊平方：$\\frac{16k^4}{9} = \\frac{4k^4}{9} + 4k^2$，得 $\\frac{4k^4}{3} = 4k^2$，即 $k^2 = 3$。因 $k$ 是正常數，$k = \\sqrt{3}$。",
-                "en": "Squaring: 16k⁴/9 = 4k⁴/9 + 4k², so 4k⁴/3 = 4k², giving k² = 3. Since k is positive, k = √3.",
+                "math": "\\frac{16k^4}{9} = \\frac{4k^4}{9} + 4k^2\n\\Rightarrow \\frac{4k^4}{3} = 4k^2\n\\Rightarrow k^2 = 3 \\Rightarrow k = \\sqrt{3}",
+                "zh": "兩邊平方並移項得 $\\frac{12k^4}{9} = \\frac{4k^4}{3} = 4k^2$。由於 $k > 0$，兩邊同除以 $4k^2$ 得 $k^2 = 3$，故 $k = \\sqrt{3}$。",
+                "en": "Squaring both sides and subtracting 4k⁴/9 gives 4k⁴/3 = 4k². Dividing by 4k² (since k > 0) yields k² = 3, so k = √3.",
                 "marking": "(1M)(1A)",
                 "highlight": [
                   "\\sqrt{3}"
@@ -3676,58 +4097,204 @@
               },
               {
                 "title": {
-                  "zh": "(d)(ii) 第 1 步 · 代 k 求三頂點與邊長",
-                  "en": "(d)(ii) Step 1 · Find the vertices and side lengths"
+                  "zh": "(d)(ii) 第 1 步 · 代入 k 求三頂點與邊長，驗證 ∠QOR = 90°",
+                  "en": "(d)(ii) Step 1 · Find vertices, side lengths, and verify ∠QOR = 90°"
                 },
-                "math": "O=(0,0),\\ Q=(6,2\\sqrt3),\\ R=(2,-2\\sqrt3);\\quad OQ=4\\sqrt3,\\ OR=4,\\ QR=8",
-                "zh": "代 $k=\\sqrt3$：$Q=(6, 2\\sqrt3)$、$R=(2, -2\\sqrt3)$。邊長 $OQ=4\\sqrt3$、$OR=4$、$QR=8$，且 $8^2 = (4\\sqrt3)^2 + 4^2$，故 $\\triangle QRO$ 在 $O$ 處是直角。",
-                "en": "With k = √3: Q = (6, 2√3), R = (2, -2√3). The sides are OQ = 4√3, OR = 4, QR = 8, and 8² = (4√3)² + 4², so △QRO is right-angled at O.",
+                "math": "Q = (6,\\ 2\\sqrt{3}),\\quad R = (2,\\ -2\\sqrt{3})\nOQ = \\sqrt{6^2 + (2\\sqrt{3})^2} = 4\\sqrt{3}\nOR = \\sqrt{2^2 + (-2\\sqrt{3})^2} = 4\nQR = \\sqrt{(6 - 2)^2 + (2\\sqrt{3} + 2\\sqrt{3})^2} = 8\nOQ^2 + OR^2 = 48 + 16 = 64 = QR^2 \\Rightarrow \\angle QOR = 90^\\circ",
+                "zh": "代入 $k = \\sqrt{3}$ 得 $Q(6, 2\\sqrt{3})$ 及 $R(2, -2\\sqrt{3})$。計算三邊長得 $OQ = 4\\sqrt{3}$、$OR = 4$、$QR = 8$。因 $OQ^2 + OR^2 = 48 + 16 = 64 = QR^2$（或檢查斜率 $m_{OQ} \\cdot m_{OR} = \\frac{1}{\\sqrt{3}}(-\\sqrt{3}) = -1$），證得 $\\triangle QRO$ 在 $O$ 處為直角。",
+                "en": "Substituting k = √3 gives Q(6, 2√3) and R(2, −2√3), with side lengths OQ = 4√3, OR = 4, and QR = 8. Since OQ² + OR² = 48 + 16 = 64 = QR² (or m_OQ · m_OR = −1), △QRO is right-angled at O.",
                 "marking": "(1M)",
                 "figure": "graph-q19"
               },
               {
                 "title": {
-                  "zh": "(d)(ii) 第 2 步 · 求內切圓半徑與圓心",
-                  "en": "(d)(ii) Step 2 · Find the inradius and incenter"
+                  "zh": "(d)(ii) 第 2 步 · 用切線性質求內切圓半徑 r",
+                  "en": "(d)(ii) Step 2 · Find the inradius r via tangent properties"
                 },
-                "math": "r = 2\\sqrt3 - 2,\\ \\ \\text{incenter} = (2,\\ 2\\sqrt3 - 4)",
-                "zh": "直角三角形內切圓半徑 $r = \\frac{a+b-c}{2} = \\frac{4\\sqrt3 + 4 - 8}{2} = 2\\sqrt3 - 2$。圓心（內心）用加權平均 $= \\frac{8O + 4Q + 4\\sqrt3 R}{8+4+4\\sqrt3} = (2,\\ 2\\sqrt3 - 4)$。",
-                "en": "For a right triangle the inradius is r = (a+b-c)/2 = (4√3+4-8)/2 = 2√3-2. The incenter (weighted average) = (8O + 4Q + 4√3 R)/(8+4+4√3) = (2, 2√3-4).",
-                "marking": "(1M)(1M)"
+                "math": "OD = OE = r,\\quad QD = QF = 4\\sqrt{3} - r,\\quad RE = RF = 4 - r\n(4\\sqrt{3} - r) + (4 - r) = QR = 8\n\\Rightarrow 4\\sqrt{3} + 4 - 2r = 8 \\Rightarrow r = 2\\sqrt{3} - 2",
+                "zh": "設內切圓 $C$ 圓心為 $I$、半徑為 $r$，分別與 $OQ$、$OR$、$QR$ 相切於 $D$、$E$、$F$。由於 $ID \\perp OQ$、$IE \\perp OR$、$\\angle QOR = 90^\\circ$ 且 $ID = IE = r$，四邊形 $ODIE$ 為邊長 $r$ 的正方形，故 $OD = OE = r$。由切線性質得 $QF = QD = 4\\sqrt{3} - r$ 及 $RF = RE = 4 - r$，兩者相加等於 $QR = 8$，解得 $r = 2\\sqrt{3} - 2$。",
+                "en": "Let circle C have centre I and radius r, touching OQ, OR, and QR at D, E, and F respectively. Since ID ⊥ OQ, IE ⊥ OR, ∠QOR = 90°, and ID = IE = r, ODIE is a square of side r, so OD = OE = r. By equal tangents from Q and R, QF = 4√3 − r and RF = 4 − r. Summing QF + RF = QR = 8 gives r = 2√3 − 2.",
+                "marking": "(1M)"
               },
               {
                 "title": {
-                  "zh": "(d)(ii) 第 3 步 · 寫出內切圓方程",
-                  "en": "(d)(ii) Step 3 · Write the circle's equation"
+                  "zh": "(d)(ii) 第 3 步 · 利用正方形 ODIE 求內心 I 的坐標",
+                  "en": "(d)(ii) Step 3 · Locate the incenter I using square ODIE"
                 },
-                "math": "(x-2)^2 + (y-2\\sqrt3+4)^2 = 16 - 8\\sqrt3",
-                "zh": "內切圓 $C$：圓心 $(2,\\ 2\\sqrt3-4)$、半徑 $2\\sqrt3-2$，所以方程 $(x-2)^2 + (y-(2\\sqrt3-4))^2 = (2\\sqrt3-2)^2 = 16 - 8\\sqrt3$。",
-                "en": "The inscribed circle C has centre (2, 2√3-4) and radius 2√3-2, so its equation is (x-2)² + (y-(2√3-4))² = (2√3-2)² = 16 - 8√3.",
+                "math": "D = \\frac{r}{OQ} Q = \\frac{2\\sqrt{3} - 2}{4\\sqrt{3}}(6,\\ 2\\sqrt{3})\n= (3 - \\sqrt{3},\\ \\sqrt{3} - 1)\nE = \\frac{r}{OR} R = \\frac{2\\sqrt{3} - 2}{4}(2,\\ -2\\sqrt{3})\n= (\\sqrt{3} - 1,\\ \\sqrt{3} - 3)\nI = (x_D + x_E,\\ y_D + y_E) = (2,\\ 2\\sqrt{3} - 4)",
+                "zh": "點 $D$ 在 $OQ$ 上且距 $O(0,0)$ 為 $r$，按比例 $\\frac{OD}{OQ} = \\frac{2\\sqrt{3}-2}{4\\sqrt{3}} = \\frac{3-\\sqrt{3}}{6}$ 求得 $D = (3 - \\sqrt{3},\\ \\sqrt{3} - 1)$；同理點 $E$ 在 $OR$ 上按比例 $\\frac{OE}{OR} = \\frac{\\sqrt{3}-1}{2}$ 求得 $E = (\\sqrt{3} - 1,\\ \\sqrt{3} - 3)$。因正方形 $ODIE$ 的對角線 $OI$ 與 $DE$ 互相平分（中點相同），即 $\\frac{x_I + 0}{2} = \\frac{x_D + x_E}{2}$、$\\frac{y_I + 0}{2} = \\frac{y_D + y_E}{2}$，故圓心為 $I(2,\\ 2\\sqrt{3} - 4)$。",
+                "en": "Point D lies on segment OQ at distance r from O(0, 0), so scaling Q by r/OQ = (3 − √3)/6 gives D = (3 − √3, √3 − 1). Similarly, scaling R by r/OR = (√3 − 1)/2 gives E = (√3 − 1, √3 − 3). Because diagonals OI and DE of square ODIE share the same mid-point, I = (x_D + x_E, y_D + y_E) = (2, 2√3 − 4).",
+                "marking": "(1M)"
+              },
+              {
+                "title": {
+                  "zh": "(d)(ii) 第 4 步 · 寫出內切圓 C 的方程",
+                  "en": "(d)(ii) Step 4 · Write the equation of circle C"
+                },
+                "math": "(x - 2)^2 + (y - (2\\sqrt{3} - 4))^2 = (2\\sqrt{3} - 2)^2\n\\Rightarrow (x - 2)^2 + (y - 2\\sqrt{3} + 4)^2 = 16 - 8\\sqrt{3}",
+                "zh": "將圓心 $I(2,\\ 2\\sqrt{3} - 4)$ 與半徑 $r = 2\\sqrt{3} - 2$ 代入圓的標準式，並展開右邊 $r^2 = (2\\sqrt{3} - 2)^2 = 12 - 8\\sqrt{3} + 4 = 16 - 8\\sqrt{3}$，即得內切圓方程。",
+                "en": "Substitute centre (2, 2√3 − 4) and radius r = 2√3 − 2 into the standard circle form, and expand r² = (2√3 − 2)² = 12 − 8√3 + 4 = 16 − 8√3.",
                 "marking": "(1A)",
                 "highlight": [
                   "(x-2)^2 + (y-2\\sqrt3+4)^2 = 16 - 8\\sqrt3"
                 ]
               }
             ],
+            "alt": [
+              {
+                "name": {
+                  "zh": "另一個做法：(d)(ii) 用邊長加權平均公式直接求內心",
+                  "en": "Alternative: (d)(ii) Weighted-average incenter formula"
+                },
+                "zh": "求得三頂點 $O(0,0)$、$Q(6, 2\\sqrt{3})$、$R(2, -2\\sqrt{3})$ 及三邊長 $a = QR = 8$、$b = OR = 4$、$c = OQ = 4\\sqrt{3}$ 後，可用課綱外的內心加權平均公式：$I = \\frac{8O + 4Q + 4\\sqrt{3}R}{8 + 4 + 4\\sqrt{3}} = \\frac{(24 + 8\\sqrt{3},\\ 8\\sqrt{3} - 24)}{12 + 4\\sqrt{3}}$。分子分母約簡並有理化後，同樣可得圓心 $(2,\\ 2\\sqrt{3} - 4)$。",
+                "en": "Once O(0, 0), Q(6, 2√3), R(2, −2√3) and side lengths QR = 8, OR = 4, OQ = 4√3 are known, the weighted-average incenter formula (outside the HKDSE Compulsory syllabus) gives I = (8O + 4Q + 4√3 R)/(8 + 4 + 4√3) = ((24 + 8√3, 8√3 − 24))/(12 + 4√3). Simplifying and rationalizing the denominator yields the same centre (2, 2√3 − 4)."
+              }
+            ],
             "traps": [
               {
-                "label": "(d)(i) 只令外心到 O、Q 等距唔夠",
-                "labelEn": "Only equating two distances in (d)(i)",
-                "zh": "外心要「到 O、Q、R 三點都等距」；但 $Q$、$R$ 對外心的距離剛好相同，所以再令它等於到 $O$ 的距離即可。",
-                "en": "The circumcentre must be equidistant from O, Q and R; since Q and R happen to be equally far, equate that to the distance to O."
+                "label": "(b) 把橫向壓縮 y = -f(3x) 的 x 坐標誤當成乘以 3",
+                "labelEn": "(b) Multiplying x by 3 instead of dividing by 3 in y = -f(3x)",
+                "zh": "$y = -\\mathrm{f}(3x)$ 中括號內的 $3x$ 代表橫向壓縮為原來的 $\\frac{1}{3}$，因此頂點的 $x$ 坐標應由 $2k^2$ 除以 $3$ 變成 $\\frac{2k^2}{3}$，而非乘以 $3$ 變成 $6k^2$。",
+                "en": "In y = −f(3x), the 3x inside compresses horizontally by a factor of 3, so divide the vertex x-coordinate 2k² by 3 to get 2k²/3 instead of multiplying by 3."
               },
               {
-                "label": "(d)(ii) 半徑平方展開錯",
-                "labelEn": "Expanding the radius wrong in (d)(ii)",
-                "zh": "$(2\\sqrt3-2)^2 = 12 - 8\\sqrt3 + 4 = 16 - 8\\sqrt3$，唔好漏咗中間項 $-8\\sqrt3$。",
-                "en": "(2√3-2)² = 12 - 8√3 + 4 = 16 - 8√3; do not drop the middle term -8√3."
+                "label": "(d)(i) 誤以為只令兩段相等不足以求外心",
+                "labelEn": "(d)(i) Overlooking symmetry in (d)(i)",
+                "zh": "外心須與 $O$、$Q$、$R$ 三點等距；本題 $P\\left(\\frac{4k^2}{3}, 0\\right)$ 令 $PQ = PR$ 自動成立（兩者橫距與縱距的平方和相同），因此再令 $PO = PQ$ 便能唯一求出 $k = \\sqrt{3}$。",
+                "en": "The circumcentre must be equidistant from O, Q, and R. Here (4k²/3 − 2k²)² + (2k)² = 4k⁴/9 + 4k² equals (4k²/3 − 2k²/3)² + (−2k)², so PQ = PR holds automatically, and equating PO = PQ uniquely solves for k."
+              },
+              {
+                "label": "(d)(ii) 展開半徑平方 (2√3 − 2)² 時漏掉交叉項",
+                "labelEn": "(d)(ii) Dropping the middle term when expanding (2√3 − 2)²",
+                "zh": "計算 $r^2$ 時必須用完全平方公式 $(a - b)^2 = a^2 - 2ab + b^2$：$(2\\sqrt{3} - 2)^2 = 12 - 8\\sqrt{3} + 4 = 16 - 8\\sqrt{3}$，切勿錯算成 $12 - 4 = 8$ 或 $12 + 4 = 16$。",
+                "en": "Expand r² using (a − b)² = a² − 2ab + b²: (2√3 − 2)² = 12 − 8√3 + 4 = 16 − 8√3. Do not omit the −8√3 middle term."
               }
             ],
             "tip": {
-              "zh": "二次函數頂點用配方；$y=-f(3x)$ 是「$x$ 乘 3 再取負」，頂點 $x$ 坐標除以 3、$y$ 取負；直角三角形內切圓半徑 $r=\\frac{a+b-c}{2}$。",
-              "en": "Find a quadratic's vertex by completing the square; y = -f(3x) divides the vertex x by 3 and negates y; a right triangle's inradius is r = (a+b-c)/2."
+              "zh": "頂點配方法與圖像變換 $y = -\\mathrm{f}(3x)$（$x$ 除 3、$y$ 取負）可秒出 $R$ 坐標；直角三角形的內切圓與兩直角邊構成正方形 $ODIE$，既能求出半徑 $r = \\frac{a + b - c}{2}$，也能直接定出內心位置。",
+              "en": "Pair completing the square with graph transformations (y = −f(3x) divides x by 3 and negates y) to read off R directly. In a right-angled triangle, the incircle forms a square ODIE with the legs, giving both r = (a + b − c)/2 and the incenter coordinates."
             }
-          }
+          },
+          "keywords": [
+            {
+              "en": "completing the square",
+              "zh": "配方法：將二次式寫成 (x − h)² + v 形式，直接讀出頂點坐標 (h, v)"
+            },
+            {
+              "en": "$y = -\\mathrm{f}(3x)$",
+              "zh": "圖像變換：水平壓縮為 1/3 倍（x 坐標除以 3），並沿 x 軸反射（y 坐標取負）"
+            },
+            {
+              "en": "circumcentre of $\\triangle QRO$",
+              "zh": "外心性質：外心到三個頂點 O、Q、R 的距離全部相等"
+            },
+            {
+              "en": "inscribed circle of $\\triangle QRO$",
+              "zh": "內切圓：先驗證 ∠QOR = 90°，利用正方形 ODIE 與切線等長求半徑 r 及圓心 I"
+            }
+          ],
+          "parse": [
+            {
+              "from": "",
+              "en": "Let $\\mathrm{f}(x) = x^2 - 4k^2x + 4k^4 + 2k$, where $k$ is a positive constant.",
+              "zh": "設 f(x) = x² − 4k²x + 4k⁴ + 2k，其中 k 為正常數。",
+              "move": {
+                "zh": "記下 k > 0（後面開方取正根用），並準備對 f(x) 配方。",
+                "en": "Note k > 0 (needed when taking positive roots) and prepare to complete the square."
+              },
+              "step": 1
+            },
+            {
+              "from": "",
+              "en": "On the same rectangular coordinate system, denote the vertex of the graph of $y = \\mathrm{f}(x)$ and the vertex of the graph of $y = -\\mathrm{f}(3x)$ by $Q$ and $R$ respectively.",
+              "zh": "在同一直角坐標系上，分別記 y = f(x) 與 y = −f(3x) 圖像的頂點為 Q 和 R。",
+              "move": {
+                "zh": "先以配方法求 Q，再用圖像變換由 Q 直接寫出 R。",
+                "en": "Find Q by completing the square, then transform Q directly to get R."
+              },
+              "step": 2
+            },
+            {
+              "from": "",
+              "en": "Let $O$ be the origin.",
+              "zh": "設 O 為原點。",
+              "move": {
+                "zh": "記下 O = (0, 0)，用來求直線 OR 方程及三角形三邊長。",
+                "en": "Record O = (0, 0) for finding line OR and the side lengths of △QRO."
+              },
+              "step": 3
+            },
+            {
+              "from": "(a)",
+              "en": "Using the method of completing the square, express, in terms of $k$, the coordinates of $Q$.",
+              "zh": "用配方法，以 k 表示 Q 的坐標。",
+              "move": {
+                "zh": "寫成 (x − 2k²)² + 2k 後讀出頂點 (2k², 2k)。",
+                "en": "Rewrite as (x − 2k²)² + 2k and read off the vertex (2k², 2k)."
+              },
+              "step": 1
+            },
+            {
+              "from": "(b)",
+              "en": "Write down, in terms of $k$, the coordinates of $R$.",
+              "zh": "以 k 寫出 R 的坐標。",
+              "move": {
+                "zh": "按 y = −f(3x) 的變換把 Q 的 x 除以 3、y 取負。",
+                "en": "Divide Q's x-coordinate by 3 and negate its y-coordinate."
+              },
+              "step": 2
+            },
+            {
+              "from": "(c)",
+              "en": "Express, in terms of $k$, the equation of the straight line which passes through $O$ and $R$.",
+              "zh": "以 k 表示通過 O 與 R 的直線方程。",
+              "move": {
+                "zh": "先計斜率 m_OR = −3/k，再寫成過原點的直線方程 3x + ky = 0。",
+                "en": "Compute slope m_OR = −3/k and write the line through O as 3x + ky = 0."
+              },
+              "step": 3
+            },
+            {
+              "from": "(d)(i)",
+              "en": "Given that the circumcentre of $\\triangle QRO$ is at $(\\frac{4k^2}{3}, 0)$.",
+              "zh": "已知 △QRO 的外心在 (4k²/3, 0)。",
+              "move": {
+                "zh": "利用外心到 O 與到 Q 的距離相等，列出方程求解 k。",
+                "en": "Equate distances from the circumcentre to O and Q to solve for k."
+              },
+              "step": 4
+            },
+            {
+              "from": "(d)(i)",
+              "en": "Denote the inscribed circle of $\\triangle QRO$ by $C$.",
+              "zh": "記 △QRO 的內切圓為 C。",
+              "move": {
+                "zh": "內切圓 C 與三邊相切，半徑為 r、圓心為內心 I。",
+                "en": "Circle C is tangent to all three sides with radius r and centre I."
+              },
+              "step": 7
+            },
+            {
+              "from": "(d)(i)",
+              "en": "Find $k$.",
+              "zh": "求出常數 k 的值。",
+              "move": {
+                "zh": "兩邊平方並由 k > 0 解出 k = √3。",
+                "en": "Square both sides and use k > 0 to obtain k = √3."
+              },
+              "step": 5
+            },
+            {
+              "from": "(d)(ii)",
+              "en": "Express, in surd form, the equation of the inscribed circle $C$.",
+              "zh": "以根式形式表示內切圓 C 的方程。",
+              "move": {
+                "zh": "先證 ∠QOR = 90°，求出半徑 r 與圓心 I 後代入圓的標準式。",
+                "en": "Verify ∠QOR = 90°, find r and centre I, then write the standard circle equation."
+              },
+              "step": 9
+            }
+          ]
         }
       ]
     }

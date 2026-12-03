@@ -247,10 +247,7 @@
     "dots": [
       {
         "x": 0,
-        "y": 0,
-        "label": "O",
-        "dx": -12,
-        "dy": 18
+        "y": 0
       },
       {
         "x": 6,
@@ -263,8 +260,8 @@
         "x": 2,
         "y": -3.464,
         "label": "R(2, -2√3)",
-        "dx": 6,
-        "dy": -6
+        "dx": 10,
+        "dy": 8
       }
     ],
     "caption": {
@@ -274,7 +271,7 @@
   },
   "q18b-cross": {
     "type": "svg",
-    "svg": "<svg viewBox=\"0 0 320 190\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><line x1=\"30\" y1=\"150\" x2=\"300\" y2=\"150\" stroke=\"#1a1a1a\" stroke-width=\"2\"/><g fill=\"none\" stroke=\"#1a1a1a\"><line x1=\"50\" y1=\"150\" x2=\"250\" y2=\"150\" stroke-width=\"2\"/><line x1=\"250\" y1=\"150\" x2=\"250\" y2=\"70\" stroke-width=\"2\"/><line x1=\"50\" y1=\"150\" x2=\"250\" y2=\"70\" stroke-width=\"2\"/></g><path d=\"M82 150 A32 32 0 0 0 82 118\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\"1.5\"/><g font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#1a1a1a\"><text x=\"34\" y=\"168\">Q</text><text x=\"250\" y=\"168\">M&#8242;</text><text x=\"258\" y=\"64\">M</text><text x=\"92\" y=\"140\">θ</text><text x=\"120\" y=\"164\" font-size=\"13\" fill=\"#555\">ground (QM&#8242;)</text></g></svg>",
+    "svg": "<svg viewBox=\"0 0 320 190\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><line x1=\"30\" y1=\"150\" x2=\"300\" y2=\"150\" stroke=\"#1a1a1a\" stroke-width=\"2\"/><g fill=\"none\" stroke=\"#1a1a1a\"><line x1=\"50\" y1=\"150\" x2=\"250\" y2=\"150\" stroke-width=\"2\"/><line x1=\"250\" y1=\"150\" x2=\"250\" y2=\"70\" stroke-width=\"2\"/><line x1=\"50\" y1=\"150\" x2=\"250\" y2=\"70\" stroke-width=\"2\"/></g><path d=\"M86 150 A36 36 0 0 0 83.4 136.6\" fill=\"none\" stroke=\"#1a1a1a\" stroke-width=\"1.5\"/><g font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#1a1a1a\"><text x=\"34\" y=\"168\">Q</text><text x=\"250\" y=\"168\">M&#8242;</text><text x=\"258\" y=\"64\">M</text><text x=\"94\" y=\"144\">θ</text><text x=\"120\" y=\"164\" font-size=\"13\" fill=\"#555\">ground (QM&#8242;)</text></g></svg>",
     "caption": {
       "zh": "$M'$ 是 $M$ 在地面的投影：$QM$ 與地面的夾角 $\\theta$ 由 $\\sin\\theta = \\frac{MM'}{QM}$ 求出（$MM'$ 是 $M$ 離地高度，$QM$ 是中線長）。",
       "en": "M' is the projection of M on the ground: the angle θ between QM and the ground satisfies sinθ = MM'/QM (MM' is M's height, QM the median length)."
