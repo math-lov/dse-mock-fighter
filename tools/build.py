@@ -131,12 +131,18 @@ def marking_count(marking: str) -> int:
     return total
 
 
+BANNED_LABEL_RE = re.compile(r"補底|落後|後進生|基礎較弱|\bweak students?\b", re.IGNORECASE)
+
+
 def check_text(label: str, s: str, min_len: int = 0, need_zh: bool = False) -> None:
     if not isinstance(s, str) or not s.strip():
         err("S5 %s：文字不可空" % label)
         return
     if "**" in s:
         err("S6 %s：不可用 Markdown `**`（前端不支援）" % label)
+    m_lbl = BANNED_LABEL_RE.search(s)
+    if m_lbl:
+        err("S6 %s：不可出現標籤化字眼「%s」" % (label, m_lbl.group(0)))
     # $ 要成對（貨幣寫 \\$ 不在此限；\$ 不可包在 $...$ 內，否則前端會先替換成 .cur 而截斷數式）
     if any("\\$" in m.group(1) for m in re.finditer(r"(?<!\\)\$((?:\\\$|[^$])*)\$", s)):
         err("S6 %s：`\\$` 貨幣符號不可寫在 `$...$` 裡面，請直接寫 \\$：%s" % (label, s[:60]))

@@ -7,6 +7,7 @@
     "build": "python3 tools/build.py",
     "check": "python3 tools/build.py --check",
     "figures": "python3 tools/preview_figures.py",
+    "serve": "python3 -m http.server 8767 --bind 0.0.0.0",
     "test": "node --max-old-space-size=8192 tools/smoke_test.js"
   },
   "devDependencies": {

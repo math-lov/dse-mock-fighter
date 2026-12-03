@@ -862,6 +862,10 @@ const oneTrap = runBuildGateFixture("q0['solution']['traps'] = q0['solution']['t
 ok(oneTrap.status !== 0 && /S4.*traps/.test((oneTrap.stdout || "") + (oneTrap.stderr || "")),
   "build.py S4 拒絕少於 2 條 traps 的題目（non-zero exit）");
 
+const bannedLabel = runBuildGateFixture("q0['solution']['tip']['zh'] += '，適合補底學生'");
+ok(bannedLabel.status !== 0 && /S6.*標籤化字眼/.test((bannedLabel.stdout || "") + (bannedLabel.stderr || "")),
+  "build.py S6 拒絕學生標籤化字眼（補底 / weak students）");
+
 console.log("\n──────────────────────────────");
 if (failures) {
   console.log("✗ " + failures + " 個失敗（共 " + checks + " 項檢查）");

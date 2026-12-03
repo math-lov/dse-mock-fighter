@@ -20,7 +20,7 @@ Judgement-call standards for `/code-review` and future **Mock Paper** authoring 
 
 ## 3. Content Writing Rules (9 Rules from `s5a-maths`)
 
-> Mechanical gates in `tools/build.py` already enforce: S1–S3 schema & options, S4 non-empty `keywords` & `>= 2` **Common Traps** (no trap on correct MC option), S5–S6 non-empty bilingual text, `zh >= 8` chars, paired `$`, no `**`, no `\\cmd` double-escaping, no `\t`/`\b`/`\f`/`\r` control chars, no embedded `←`/`→`/`✓`/`✗` in bilingual strings, S7 degrees not radians, S8 valid figure IDs, S17 verbatim **Sentence Breakdown** join, S18 trap order, S19 `answerInput`, and S22 `inequalityAnim`. Review these human-judgement rules carefully:
+> Mechanical gates live in `tools/build.py` (see `S1`–`S22` header) and `tools/smoke_test.js`. Review these human-judgement rules carefully:
 
 1. **Formulas in pure English**: `math`, `highlight[]`, and `$...$` segments must contain zero Chinese characters (write `\text{or}`, never `或`); Chinese belongs only in prose.
 2. **Line length & line breaking**: Keep each formula line `<= ~44` display characters. Separate distinct sub-parts on new lines or with `;`; break long equations **before** `=` or `\Rightarrow` / `\implies` so the operator starts the continuation line.
@@ -36,6 +36,7 @@ Judgement-call standards for `/code-review` and future **Mock Paper** authoring 
 
 - **CSS design tokens only**: Use `:root` variables in `assets/style.css` (1 primary `#4f46e5`, 1 accent `#f97316`, semantic status `--ok`/`--err`/`--warn`, neutral `--bg`/`--card`/`--line`, 8px scale `--sp-1..--sp-7`). Never hardcode raw hex colors or leave unbalanced braces (`tools/smoke_test.js` validates brace balance and computed styles).
 - **Role color bars vs status strips**: Keep `.part-btn::before` for paper completion status only; keep left borders on `.step`, `.trap`, `.tip`/`.answer-box`, and `.alt-box` strictly semantic.
+- **Side-by-side 3D + 2D split**: Multi-plane 3D geometry **Interactive Figures** must use the side-by-side layout (`assets/trig3d.js`: 3D stage left, 2D plane right), avoiding small PIP overlays.
 - **Bilingual helper selection (`assets/app.js`)**:
   - `setPair(node, obj)`: inline short labels (buttons, chips, question numbers).
   - `setPairLines(node, obj)`: block-level sentences, legends, and section titles (`.bi` wrapper prevents Chinese and English running together in `both` mode).
@@ -55,9 +56,5 @@ Judgement-call standards for `/code-review` and future **Mock Paper** authoring 
 
 1. Transcribe and verify the source paper + marking scheme into `data/raw/<paper>-source.md` first.
 2. Author or upgrade **3–5 Questions per batch** in `data/src/<paper>.json` (plus any new figure specs in `data/src/figures.json`).
-3. Before requesting `/code-review`, run the local verification suite until completely green:
-   - `python3 tools/build.py`
-   - `python3 tools/build.py --check` (must exit `0` with **0 errors, 0 warnings**)
-   - `python3 tools/preview_figures.py` (when figures changed; inspect `tools/_preview/*.png`)
-   - `NODE_PATH=/home/t073/CodeBuddy/mock/node_modules node --max-old-space-size=8192 tools/smoke_test.js`
+3. Before requesting `/code-review`, run `npm run check`, `npm run figures` (when figures changed; inspect `tools/_preview/*.png`), and `npm test` (commands defined in `package.json`) until completely green.
 4. During `/code-review`, focus reviewer attention on mathematical accuracy, HKDSE Compulsory syllabus alignment, exact intermediate values, **Sentence Breakdown** usefulness, and the 9 writing rules above.
