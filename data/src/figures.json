@@ -350,10 +350,10 @@
   },
   "q18-card": {
     "type": "svg",
-    "svg": "<svg viewBox=\"0 0 560 420\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><g fill=\"none\" stroke=\"#1a1a1a\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"114\" y1=\"340\" x2=\"60\" y2=\"153\" stroke-width=\"2\"/><line x1=\"60\" y1=\"153\" x2=\"465\" y2=\"227\" stroke-width=\"2\"/><line x1=\"465\" y1=\"227\" x2=\"506\" y2=\"340\" stroke-width=\"2\"/><line x1=\"506\" y1=\"340\" x2=\"114\" y2=\"340\" stroke-width=\"2\"/><line x1=\"310\" y1=\"340\" x2=\"465\" y2=\"227\" stroke-width=\"2\" stroke-dasharray=\"7 6\"/></g><g font-family=\"Georgia, serif\" font-size=\"19\" fill=\"#1a1a1a\"><text x=\"474\" y=\"222\">A</text><text x=\"514\" y=\"362\">B</text><text x=\"96\" y=\"362\">C</text><text x=\"50\" y=\"140\">D</text><text x=\"302\" y=\"364\">E</text></g></svg>",
+    "svg": "<svg viewBox=\"0 0 580 405\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><g fill=\"none\" stroke=\"#1a1a1a\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"45\" y1=\"320\" x2=\"355\" y2=\"90\" stroke-width=\"2\"/><line x1=\"355\" y1=\"90\" x2=\"520\" y2=\"155\" stroke-width=\"2\"/><line x1=\"520\" y1=\"155\" x2=\"545\" y2=\"320\" stroke-width=\"2\"/><line x1=\"545\" y1=\"320\" x2=\"45\" y2=\"320\" stroke-width=\"2\"/><line x1=\"355\" y1=\"90\" x2=\"295\" y2=\"320\" stroke-width=\"1\"/><line x1=\"520\" y1=\"155\" x2=\"295\" y2=\"320\" stroke-width=\"2\" stroke-dasharray=\"9 7\"/></g><g font-family=\"Times New Roman, serif\" font-size=\"20\" fill=\"#1a1a1a\" font-style=\"italic\"><text x=\"24\" y=\"345\">C</text><text x=\"283\" y=\"345\">E</text><text x=\"554\" y=\"345\">B</text><text x=\"340\" y=\"72\">D</text><text x=\"532\" y=\"159\">A</text></g><text x=\"295\" y=\"385\" font-family=\"Times New Roman, serif\" font-size=\"14\" fill=\"#1a1a1a\" text-anchor=\"middle\">Figure (a)</text></svg>",
     "caption": {
-      "zh": "圖 (a)：四邊形紙卡 $ABCD$，$AB=AD$，$AE$ 平分 $\\angle DAB$，$E$ 是 $BC$ 的中點。",
-      "en": "Figure (a): quadrilateral card ABCD with AB = AD, AE bisecting ∠DAB, and E the mid-point of BC."
+      "zh": "四邊形紙卡 $ABCD$：$AB=AD$，$AE$ 平分 $\\angle DAB$，$E$ 是 $BC$ 的中點。",
+      "en": "Quadrilateral card ABCD: AB = AD, AE bisects ∠DAB, and E is the mid-point of BC."
     }
   }
 }
