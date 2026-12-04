@@ -58,3 +58,23 @@ Judgement-call standards for `/code-review` and future **Mock Paper** authoring 
 2. Author or upgrade **3–5 Questions per batch** in `data/src/<paper>.json` (plus any new figure specs in `data/src/figures.json`).
 3. Before requesting `/code-review`, run `npm run check`, `npm run figures` (when figures changed; inspect `tools/_preview/*.png`), and `npm test` (commands defined in `package.json`) until completely green.
 4. During `/code-review`, focus reviewer attention on mathematical accuracy, HKDSE Compulsory syllabus alignment, exact intermediate values, **Sentence Breakdown** usefulness, and the 9 writing rules above.
+
+## 6. Figure Placement & Geometry Fidelity
+
+> `tools/build.py` S8 only checks that a referenced figure **exists**; it cannot judge *where* a figure belongs or whether its *geometry* matches the source. These are review-time judgement calls.
+
+### 6.1 Question vs solution placement
+
+- Put a figure in the question (`q.figures[]`) **only** when the source paper shows it in the question itself (signalled by "In the figure", "below", "Figure (a) shows", a table/leaf diagram embedded in the stem) **and** it does not reveal the answer.
+- Attach via `step.figure` (inside `solution.steps[]`) instead when:
+  - the figure is a computed result and would spoil the answer (e.g. transformed/reflected points, derived locus lines), or
+  - the source paper has **no** figure in the question and the figure is an author-added aid.
+- Check the source PDF first; never guess placement from the topic alone.
+
+### 6.2 Geometry must be transcribed, not reconstructed
+
+- Every geometry figure in `data/src/figures.json` must be **copied from the source paper's actual diagram**: same vertex positions/topology, same solid vs dashed edges, same labels, same angle marks. Do **not** rebuild the shape from the algebra (slope/length/angle computations), which produced wrong-topology figures (e.g. a triangle drawn with the wrong orientation, an intersection point off its lines).
+- Prefer exact user-specified coordinates when given.
+- Verify against the source by rendering `npm run figures` and eyeballing `tools/_preview/*.png` before finishing a batch.
+- Keep figures minimal and exam-style: plain white background, no grid/axes/angle markers/shading unless the source shows them.
+- For a table figure, check columns do not overlap (header labels, cell text); for a graph figure, check point labels do not overlap the points.
