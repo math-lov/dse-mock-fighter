@@ -822,7 +822,8 @@
                 "marking": "(1A)",
                 "highlight": [
                   "\\left(-\\dfrac{17}{5}, -1\\right)"
-                ]
+                ],
+                "figure": "graph-q6"
               }
             ],
             "traps": [
@@ -895,9 +896,6 @@
               },
               "step": 3
             }
-          ],
-          "figures": [
-            "graph-q6"
           ]
         },
         {
