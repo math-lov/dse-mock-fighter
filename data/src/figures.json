@@ -95,46 +95,68 @@
   "graph-q14": {
     "type": "graph",
     "x": [
-      -6,
-      3
+      -4,
+      18
     ],
     "y": [
-      -6,
-      3
+      -8,
+      10
     ],
     "lines": [
       {
-        "x1": -5,
-        "y1": 1,
-        "x2": 2,
-        "y2": -6,
-        "label": "Γ"
+        "x1": -3,
+        "y1": 9.6,
+        "x2": 17,
+        "y2": -1.07,
+        "label": "L₁",
+        "lx": 12,
+        "ly": -4
+      },
+      {
+        "x1": -3,
+        "y1": 2.6,
+        "x2": 17,
+        "y2": -8.07,
+        "label": "Γ",
+        "lx": 12,
+        "ly": -4
+      },
+      {
+        "x1": -3,
+        "y1": -4.4,
+        "x2": 7,
+        "y2": -9.73,
+        "label": "L₂",
+        "lx": 12,
+        "ly": -4
       }
     ],
     "dots": [
       {
         "x": 0,
-        "y": 0,
-        "label": ""
-      },
-      {
-        "x": -4,
-        "y": 0,
-        "label": "A(-4, 0)",
-        "dx": 8,
-        "dy": -12
-      },
-      {
-        "x": -4,
-        "y": -4,
-        "label": "B(-4, -4)",
+        "y": 8,
+        "label": "A(0, 8)",
         "dx": 10,
-        "dy": 5
+        "dy": -6
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "label": "Q(0, 1)",
+        "dx": 10,
+        "dy": -6
+      },
+      {
+        "x": 15,
+        "y": 0,
+        "label": "B(15, 0)",
+        "dx": 8,
+        "dy": -14
       }
     ],
     "caption": {
-      "zh": "$O(0,0)$、$A(-4,0)$、$B(-4,-4)$；軌跡 $\\Gamma$ 是 $OB$ 的垂直平分線 $y=-x-4$，$C$ 在第四象限的一段上。",
-      "en": "O(0,0), A(-4,0), B(-4,-4); the locus Γ is the perpendicular bisector of OB, y = -x - 4, with C on the part in quadrant IV."
+      "zh": "$L_1$（y 截距 8）、$\\Gamma$（y 截距 1）與 $L_2$（y 截距 −6）三條平行線；$Q(0,1)$ 到 $L_1$ 的距離是 $\\frac{105}{17}$。",
+      "en": "Parallel lines L₁ (y-intercept 8), Γ (y-intercept 1) and L₂ (y-intercept −6); the distance from Q(0,1) to L₁ is 105/17."
     }
   },
   "q18-triangle": {
@@ -279,18 +301,70 @@
   },
   "graph-q6": {
     "type": "graph",
-    "x": [-6, 5],
-    "y": [-5, 6],
+    "x": [
+      -6,
+      5
+    ],
+    "y": [
+      -5,
+      6
+    ],
     "lines": [
-      { "x1": -2, "y1": 4, "x2": 3, "y2": 1, "label": "PQ", "lx": 12, "ly": -4 },
-      { "x1": -4, "y1": -2, "x2": -3.4, "y2": -1, "label": "P'Q''", "lx": -8, "ly": 10 }
+      {
+        "x1": -2,
+        "y1": 4,
+        "x2": 3,
+        "y2": 1,
+        "label": "PQ",
+        "lx": 12,
+        "ly": -4
+      },
+      {
+        "x1": -4,
+        "y1": -2,
+        "x2": -3.4,
+        "y2": -1,
+        "label": "P'Q''",
+        "lx": -8,
+        "ly": 10
+      }
     ],
     "dots": [
-      { "x": -2, "y": 4, "label": "P(-2, 4)", "dx": -10, "dy": -8 },
-      { "x": 3, "y": 1, "label": "Q(3, 1)", "dx": 8, "dy": -6 },
-      { "x": -4, "y": -2, "label": "P'(-4, -2)", "dx": -12, "dy": 10 },
-      { "x": 3, "y": -1, "label": "Q'(3, -1)", "dx": 8, "dy": 8 },
-      { "x": -3.4, "y": -1, "label": "Q''(-17/5, -1)", "dx": -12, "dy": -8 }
+      {
+        "x": -2,
+        "y": 4,
+        "label": "P(-2, 4)",
+        "dx": -10,
+        "dy": -8
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "label": "Q(3, 1)",
+        "dx": 8,
+        "dy": -6
+      },
+      {
+        "x": -4,
+        "y": -2,
+        "label": "P'(-4, -2)",
+        "dx": -12,
+        "dy": 10
+      },
+      {
+        "x": 3,
+        "y": -1,
+        "label": "Q'(3, -1)",
+        "dx": 8,
+        "dy": 8
+      },
+      {
+        "x": -3.4,
+        "y": -1,
+        "label": "Q''(-17/5, -1)",
+        "dx": -12,
+        "dy": -8
+      }
     ],
     "caption": {
       "zh": "$P(-2,4)$ 逆時針轉 $90^\\circ$ 到 $P'(-4,-2)$；$Q(3,1)$ 對 x 軸反射到 $Q'(3,-1)$；$Q'$ 水平平移至 $Q''(-\\frac{17}{5},-1)$ 使 $PQ \\perp P'Q''$。",
@@ -329,31 +403,211 @@
       "en": "VABCD is a right pyramid; plane EFGH // ABCD cuts it at E, F, G, H."
     }
   },
-  "graph-q14": {
-    "type": "graph",
-    "x": [-4, 18],
-    "y": [-8, 10],
-    "lines": [
-      { "x1": -3, "y1": 9.6, "x2": 17, "y2": -1.07, "label": "L₁", "lx": 12, "ly": -4 },
-      { "x1": -3, "y1": 2.6, "x2": 17, "y2": -8.07, "label": "Γ", "lx": 12, "ly": -4 },
-      { "x1": -3, "y1": -4.4, "x2": 7, "y2": -9.73, "label": "L₂", "lx": 12, "ly": -4 }
-    ],
-    "dots": [
-      { "x": 0, "y": 8, "label": "A(0, 8)", "dx": 10, "dy": -6 },
-      { "x": 0, "y": 1, "label": "Q(0, 1)", "dx": 10, "dy": -6 },
-      { "x": 15, "y": 0, "label": "B(15, 0)", "dx": 8, "dy": -14 }
-    ],
-    "caption": {
-      "zh": "$L_1$（y 截距 8）、$\\Gamma$（y 截距 1）與 $L_2$（y 截距 −6）三條平行線；$Q(0,1)$ 到 $L_1$ 的距離是 $\\frac{105}{17}$。",
-      "en": "Parallel lines L₁ (y-intercept 8), Γ (y-intercept 1) and L₂ (y-intercept −6); the distance from Q(0,1) to L₁ is 105/17."
-    }
-  },
   "q18-card": {
     "type": "svg",
     "svg": "<svg viewBox=\"0 0 580 405\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><g fill=\"none\" stroke=\"#1a1a1a\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"45\" y1=\"320\" x2=\"355\" y2=\"90\" stroke-width=\"2\"/><line x1=\"355\" y1=\"90\" x2=\"520\" y2=\"155\" stroke-width=\"2\"/><line x1=\"520\" y1=\"155\" x2=\"545\" y2=\"320\" stroke-width=\"2\"/><line x1=\"545\" y1=\"320\" x2=\"45\" y2=\"320\" stroke-width=\"2\"/><line x1=\"355\" y1=\"90\" x2=\"295\" y2=\"320\" stroke-width=\"1\"/><line x1=\"520\" y1=\"155\" x2=\"295\" y2=\"320\" stroke-width=\"2\" stroke-dasharray=\"9 7\"/></g><g font-family=\"Times New Roman, serif\" font-size=\"20\" fill=\"#1a1a1a\" font-style=\"italic\"><text x=\"24\" y=\"345\">C</text><text x=\"283\" y=\"345\">E</text><text x=\"554\" y=\"345\">B</text><text x=\"340\" y=\"72\">D</text><text x=\"532\" y=\"159\">A</text></g><text x=\"295\" y=\"385\" font-family=\"Times New Roman, serif\" font-size=\"14\" fill=\"#1a1a1a\" text-anchor=\"middle\">Figure (a)</text></svg>",
     "caption": {
       "zh": "四邊形紙卡 $ABCD$：$AB=AD$，$AE$ 平分 $\\angle DAB$，$E$ 是 $BC$ 的中點。",
       "en": "Quadrilateral card ABCD: AB = AD, AE bisects ∠DAB, and E is the mid-point of BC."
+    }
+  },
+  "numline-sc-q5": {
+    "type": "numline",
+    "min": -9,
+    "max": -2,
+    "ticks": [
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3
+    ],
+    "labels": [
+      {
+        "v": -7.8,
+        "text": "-39/5"
+      }
+    ],
+    "segments": [
+      {
+        "from": -7.8,
+        "to": -3,
+        "startClosed": false,
+        "endClosed": true
+      }
+    ],
+    "caption": {
+      "zh": "「同時滿足（and）」＝交集：$-\\frac{39}{5}<x\\le-3$（$-\\frac{39}{5}$ 空心、$-3$ 實心）。",
+      "en": "'Both (and)' takes the intersection: −39/5 < x ≤ −3 (open at −39/5, closed at −3)."
+    }
+  },
+  "graph-sc-q7": {
+    "type": "graph",
+    "x": [
+      -16,
+      20
+    ],
+    "y": [
+      -14,
+      8
+    ],
+    "vlines": [
+      {
+        "x": 3,
+        "label": "x = 3"
+      }
+    ],
+    "lines": [
+      {
+        "x1": 0,
+        "y1": 0,
+        "x2": 6,
+        "y2": 3
+      },
+      {
+        "x1": 0,
+        "y1": 0,
+        "x2": 5,
+        "y2": -10
+      }
+    ],
+    "dots": [
+      {
+        "x": 0,
+        "y": 0,
+        "label": "O"
+      },
+      {
+        "x": 3,
+        "y": -6,
+        "label": "S(3, -6)",
+        "dx": 8,
+        "dy": -6
+      },
+      {
+        "x": -7,
+        "y": -10,
+        "label": "T(-7, -10)",
+        "dx": -10,
+        "dy": 10
+      },
+      {
+        "x": 6,
+        "y": 3,
+        "label": "P(6, 3)",
+        "dx": 8,
+        "dy": -6
+      },
+      {
+        "x": 13,
+        "y": -10,
+        "label": "Q(13, -10)",
+        "dx": 8,
+        "dy": 10
+      },
+      {
+        "x": 5,
+        "y": -10,
+        "label": "A(5, -10)",
+        "dx": 8,
+        "dy": 6
+      }
+    ],
+    "caption": {
+      "zh": "$S(3,-6)$ 順時針轉 $270^\\circ$ 到 $P(6,3)$；$T(-7,-10)$ 對 $x=3$ 反射到 $Q(13,-10)$；$Q$ 左移 $k=8$ 到 $A(5,-10)$，使 $OP\\perp OA$。",
+      "en": "S(3,-6) rotates 270° clockwise to P(6,3); T(-7,-10) reflects in x=3 to Q(13,-10); Q shifts left k=8 to A(5,-10) so OP ⟂ OA."
+    }
+  },
+  "sc-q8-figure1": {
+    "type": "svg",
+    "svg": "<svg viewBox=\"0 0 400 320\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><g fill=\"none\" stroke=\"#1a1a1a\"><line x1=\"70\" y1=\"50\" x2=\"230\" y2=\"50\" stroke-width=\"2.4\"/><line x1=\"70\" y1=\"50\" x2=\"110\" y2=\"250\" stroke-width=\"2\"/><line x1=\"230\" y1=\"50\" x2=\"270\" y2=\"250\" stroke-width=\"2\"/><line x1=\"70\" y1=\"50\" x2=\"270\" y2=\"250\" stroke-width=\"2\"/><line x1=\"230\" y1=\"50\" x2=\"110\" y2=\"250\" stroke-width=\"2\"/></g><circle cx=\"170\" cy=\"150\" r=\"3.5\" fill=\"#1a1a1a\"/><g font-family=\"Georgia, serif\" font-size=\"17\" fill=\"#1a1a1a\"><text x=\"52\" y=\"44\">A</text><text x=\"240\" y=\"44\">B</text><text x=\"92\" y=\"278\">D</text><text x=\"280\" y=\"278\">C</text><text x=\"184\" y=\"142\">E</text></g><text x=\"200\" y=\"312\" font-family=\"Georgia, serif\" font-size=\"13\" fill=\"#555\" text-anchor=\"middle\">Figure 1</text></svg>",
+    "caption": {
+      "zh": "$AC$ 與 $BD$ 相交於 $E$。",
+      "en": "AC and BD intersect at E."
+    }
+  },
+  "sc-q9-table": {
+    "type": "svg",
+    "svg": "<svg viewBox=\"0 0 395 130\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><g font-family=\"Georgia, serif\" font-size=\"15\" fill=\"#1a1a1a\"><line x1=\"195\" y1=\"30\" x2=\"195\" y2=\"100\" stroke=\"#1a1a1a\" stroke-width=\"1.2\"/><line x1=\"15\" y1=\"62\" x2=\"380\" y2=\"62\" stroke=\"#1a1a1a\" stroke-width=\"1.2\"/><text x=\"185\" y=\"52\" text-anchor=\"end\">Number of books read</text><text x=\"185\" y=\"90\" text-anchor=\"end\">Number of students</text><text x=\"220\" y=\"52\" text-anchor=\"middle\">2</text><text x=\"255\" y=\"52\" text-anchor=\"middle\">3</text><text x=\"290\" y=\"52\" text-anchor=\"middle\">4</text><text x=\"325\" y=\"52\" text-anchor=\"middle\">5</text><text x=\"360\" y=\"52\" text-anchor=\"middle\">6</text><text x=\"220\" y=\"90\" text-anchor=\"middle\">11</text><text x=\"255\" y=\"90\" text-anchor=\"middle\">9</text><text x=\"290\" y=\"90\" text-anchor=\"middle\">8</text><text x=\"325\" y=\"90\" text-anchor=\"middle\">8</text><text x=\"360\" y=\"90\" text-anchor=\"middle\">4</text></g></svg>",
+    "caption": {
+      "zh": "上月閱讀書本數目的分佈。",
+      "en": "Distribution of the numbers of books read last month."
+    }
+  },
+  "sc-q10-stemleaf": {
+    "type": "svg",
+    "svg": "<svg viewBox=\"0 0 300 200\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><g font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#1a1a1a\"><text x=\"40\" y=\"24\">Stem (tens)</text><text x=\"170\" y=\"24\">Leaf (units)</text><line x1=\"120\" y1=\"34\" x2=\"120\" y2=\"180\" stroke=\"#1a1a1a\" stroke-width=\"1.6\"/><text x=\"86\" y=\"60\">6</text><text x=\"170\" y=\"60\">a 4 5 7 9 9</text><text x=\"86\" y=\"90\">7</text><text x=\"170\" y=\"90\">3 8 8 8</text><text x=\"86\" y=\"120\">8</text><text x=\"170\" y=\"120\">0 0 4 4 7 9</text><text x=\"86\" y=\"150\">9</text><text x=\"170\" y=\"150\">1 2 5 b</text></g></svg>",
+    "caption": {
+      "zh": "跳遠成績莖葉圖：例如「7 | 8」代表 78 cm。",
+      "en": "Stem-and-leaf of the long-jump results: '7 | 8' means 78 cm."
+    }
+  },
+  "sc-q10-boxplot": {
+    "type": "svg",
+    "svg": "<svg viewBox=\"0 0 520 160\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><line x1=\"50\" y1=\"120\" x2=\"470\" y2=\"120\" stroke=\"#1a1a1a\" stroke-width=\"1.6\"/><g stroke=\"#1a1a1a\" stroke-width=\"2\"><line x1=\"78\" y1=\"90\" x2=\"78\" y2=\"120\"/><line x1=\"442\" y1=\"90\" x2=\"442\" y2=\"120\"/><line x1=\"78\" y1=\"105\" x2=\"171\" y2=\"105\"/><line x1=\"377\" y1=\"105\" x2=\"442\" y2=\"105\"/><rect x=\"171\" y=\"82\" width=\"206\" height=\"46\" fill=\"none\"/><line x1=\"246\" y1=\"82\" x2=\"246\" y2=\"128\"/></g><g font-family=\"Georgia, serif\" font-size=\"14\" fill=\"#1a1a1a\" text-anchor=\"middle\"><text x=\"78\" y=\"142\">68</text><text x=\"171\" y=\"142\">78</text><text x=\"246\" y=\"142\">86</text><text x=\"377\" y=\"142\">100</text><text x=\"442\" y=\"142\">107</text></g><text x=\"260\" y=\"24\" font-family=\"Georgia, serif\" font-size=\"14\" fill=\"#555\" text-anchor=\"middle\">Long jump result (cm)</text></svg>",
+    "caption": {
+      "zh": "訓練後的盒形圖：min 68、$Q_1$ 78、median 86、$Q_3$ 100、max 107。",
+      "en": "Box-and-whisker after training: min 68, Q₁ 78, median 86, Q₃ 100, max 107."
+    }
+  },
+  "sc-q14-pyramid": {
+    "type": "svg",
+    "svg": "<svg viewBox=\"0 0 340 300\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><g fill=\"none\" stroke=\"#1a1a1a\"><polygon points=\"170,250 250,190 170,130 90,190\" stroke-width=\"2\"/><line x1=\"170\" y1=\"40\" x2=\"170\" y2=\"250\" stroke-width=\"1.4\"/><line x1=\"170\" y1=\"40\" x2=\"250\" y2=\"190\" stroke-width=\"1.4\"/><line x1=\"170\" y1=\"40\" x2=\"170\" y2=\"130\" stroke-width=\"1.4\"/><line x1=\"170\" y1=\"40\" x2=\"90\" y2=\"190\" stroke-width=\"1.4\"/><polygon points=\"170,166 218,130 170,94 122,130\" stroke-dasharray=\"5 4\" stroke-width=\"1.6\"/></g><g font-family=\"Georgia, serif\" font-size=\"15\" fill=\"#1a1a1a\"><text x=\"162\" y=\"30\">Apex</text><text x=\"150\" y=\"268\">base</text><text x=\"163\" y=\"78\">Q</text><text x=\"212\" y=\"182\">P</text></g></svg>",
+    "caption": {
+      "zh": "直立角錐被平行於底的平面分為平截頭體 $P$ 與相似角錐 $Q$。",
+      "en": "A right pyramid cut by a plane parallel to its base into frustum P and similar pyramid Q."
+    }
+  },
+  "sc-q15-tree": {
+    "type": "tree",
+    "rootLabel": "Bag",
+    "groups": [
+      {
+        "label": "Both white",
+        "prob": "3/28",
+        "items": [
+          {
+            "label": "4 white",
+            "prob": "21/55",
+            "leaf": "9/220"
+          }
+        ]
+      },
+      {
+        "label": "Both grey",
+        "prob": "5/14",
+        "items": [
+          {
+            "label": "4 same",
+            "prob": "6/55",
+            "leaf": "3/77"
+          }
+        ]
+      },
+      {
+        "label": "One each",
+        "prob": "15/28",
+        "items": [
+          {
+            "label": "4 white",
+            "prob": "7/33",
+            "leaf": "5/44"
+          }
+        ]
+      }
+    ],
+    "caption": {
+      "zh": "先分「袋抽到兩白／兩灰／一白一灰」三支，再算盒內抽出 4 粒同色的概率。",
+      "en": "Branch on the bag's two-marble outcome (both white / both grey / one each), then the probability of drawing 4 same-colour from the box."
+    }
+  },
+  "sc-q18-figure2": {
+    "type": "svg",
+    "svg": "<svg viewBox=\"0 0 460 320\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><g fill=\"none\" stroke=\"#1a1a1a\"><line x1=\"200\" y1=\"60\" x2=\"60\" y2=\"280\" stroke-width=\"2\"/><line x1=\"200\" y1=\"60\" x2=\"400\" y2=\"280\" stroke-width=\"2\"/><line x1=\"60\" y1=\"280\" x2=\"400\" y2=\"280\" stroke-width=\"2\"/><line x1=\"200\" y1=\"60\" x2=\"290\" y2=\"210\" stroke-width=\"2\"/><line x1=\"290\" y1=\"210\" x2=\"400\" y2=\"280\" stroke-width=\"2\"/></g><g fill=\"none\" stroke=\"#1a1a1a\" stroke-dasharray=\"6 5\"><line x1=\"60\" y1=\"280\" x2=\"160\" y2=\"180\" stroke-width=\"1.6\"/><line x1=\"160\" y1=\"180\" x2=\"290\" y2=\"210\" stroke-width=\"1.6\"/><line x1=\"200\" y1=\"60\" x2=\"160\" y2=\"180\" stroke-width=\"1.6\"/></g><g font-family=\"Georgia, serif\" font-size=\"18\" fill=\"#1a1a1a\"><text x=\"190\" y=\"46\">C</text><text x=\"40\" y=\"300\">A</text><text x=\"408\" y=\"300\">B</text><text x=\"140\" y=\"168\">D</text><text x=\"298\" y=\"206\">E</text></g><text x=\"230\" y=\"316\" font-family=\"Georgia, serif\" font-size=\"13\" fill=\"#555\" text-anchor=\"middle\">Figure 2</text></svg>",
+    "caption": {
+      "zh": "摺起後的金字塔：$C$ 升離平面 $ABED$，$CD$ 垂直於平面。",
+      "en": "The folded pyramid: C is raised off plane ABED, with CD perpendicular to the plane."
     }
   }
 }

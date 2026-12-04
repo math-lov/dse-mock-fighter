@@ -239,7 +239,7 @@ ok(index && index.site, "index.site 存在");
 ok(index.site.llmPrompt === true, "編譯後 index.site.llmPrompt 為 true");
 ok(index.site.name && index.site.name.zh === "文憑試模擬卷精研站", "站名正確（中文）");
 ok(index.site.name.en === "DSE Mock Fighter", "站名正確（英文）");
-ok(Array.isArray(index.parts) && index.parts.length === 2, "有 2 份課題");
+ok(Array.isArray(index.parts) && index.parts.length === 3, "有 3 份課題");
 const meta = index.parts[0];
 ok(meta && meta.id === "school-b-p1", "課題 id 是 school-b-p1");
 ok(meta.stats && meta.stats.questions === 19 && meta.stats.marks === 105, "題數 19、分數 105");
@@ -309,7 +309,7 @@ ok(Array.isArray(findQ("Q8").figures) && findQ("Q8").figures[0] === "q8-triangle
 /* ── 3. 首頁 DOM 檢查 ──────────────────────────────────────────────────── */
 section("首頁 DOM（index.html）");
 const home = boot("index.html", "");
-ok(home.$$("#parts .part-btn").length === 2, "首頁「模擬卷檢討」列 2 份模擬卷");
+ok(home.$$("#parts .part-btn").length === 3, "首頁「模擬卷檢討」列 3 份模擬卷");
 ok(!!home.$(".hero h1 .l-zh") && /文憑試模擬卷精研站/.test(home.$(".hero h1 .l-zh").textContent) &&
   /DSE Mock Fighter/.test(home.$(".hero h1 .l-en").textContent), "首頁主標題中英正確");
 ok(!!home.$(".part-btn .ring"), "課題卡有進度環");
@@ -913,6 +913,84 @@ for (const langMode of ["both", "zh", "en"]) {
   ok(t3.$$(".katex-error").length === 0, "School A Q18（" + langMode + "）3D 拆解器零 KaTeX 錯誤");
   t3.dom.window.close();
 }
+
+/* ── 11f. School C 互動動畫（inequalityAnim / trig3dAnim / coordAnim） ────── */
+section("School C 互動動畫（inequalityAnim / trig3dAnim / coordAnim）");
+const scPart = loadJsData("data/school-c-p1.js").S5A_PART_SCHOOL_C_P1;
+ok(scPart && scPart.id === "school-c-p1", "school-c-p1 part id 正確");
+const scQuestions = [];
+scPart.sections.forEach((s) => scQuestions.push(...(s.questions || [])));
+ok(scQuestions.length === 19, "School C 全卷 19 題");
+const scQ = (code) => scQuestions.find((q) => q.code === code);
+
+// Q5 inequalityAnim（'and' 交集，實心端點 -3）
+const scIneq = scQ("Q5").inequalityAnim;
+ok(!!scIneq && scIneq.layout === "side-by-side" && Array.isArray(scIneq.steps) && scIneq.steps.length >= 5,
+  "School C Q5 具備 side-by-side inequalityAnim 規格與步驟");
+const scIneqPage = bootCss("quiz.html", "?c=school-c-p1&p=5", null, "hide");
+ok(!!scIneqPage.$(".anim-card .iq-player"), "School C Q5 掛載 .anim-card 與 .iq-player");
+for (let i = 0; i < scIneq.steps.length; i++) scIneqPage.$(".iq-player .cg-next").click();
+ok(scIneqPage.$$(".anim-card .katex-error").length === 0 &&
+  !!scIneqPage.$('.iq-svg .iq-endpoint[data-value="-3"][data-closed="true"]'),
+  "School C Q5 最後一步數線顯示實心端點 -3（and 交集）且 KaTeX 零錯誤");
+scIneqPage.dom.window.close();
+
+// Q18 trig3dAnim（5 步，標註 ∠CBD ≈ 13.9°）
+for (const langMode of ["zh", "en"]) {
+  const scT3 = bootCss("quiz.html", "?c=school-c-p1&p=18", null, "hide", langMode);
+  ok(!!scT3.$(".anim-card .t3d-split"), "School C Q18（" + langMode + "）掛載 .anim-card .t3d-split 3D 平面拆解卡");
+  ok(scT3.$$(".t3d-roadmap-btn").length === 3, "School C Q18（" + langMode + "）Step 0 顯示 3 個平面路線按鈕");
+  scT3.$("[data-t3d-restart]").click();
+  for (let s = 1; s <= 5; s++) scT3.$("[data-t3d-next]").click();
+  ok(scT3.$("[data-t3d-next]").disabled, "School C Q18（" + langMode + "）最後一步 Next 停用");
+  ok(/13\.9/.test((scT3.$(".t3d-svg-3d").textContent || "") + (scT3.$(".t3d-2d-slot").textContent || "")),
+    "School C Q18（" + langMode + "）3D／2D 標註 ∠CBD ≈ 13.9°");
+  ok(scT3.$$(".katex-error").length === 0, "School C Q18（" + langMode + "）3D 拆解器零 KaTeX 錯誤");
+  scT3.dom.window.close();
+}
+
+// Q19 coordAnim（4 步，標註 r=15 與 R=62.5）
+for (const langMode of ["zh", "en"]) {
+  const scC2 = bootCss("quiz.html", "?c=school-c-p1&p=19", null, "hide", langMode);
+  ok(!!scC2.$(".anim-card .c2d-split"), "School C Q19（" + langMode + "）掛載 .anim-card .c2d-split 互動坐標平面卡");
+  ok(scC2.$(".c2d-counter").textContent === "Step 0 / 3", "School C Q19（" + langMode + "）初始在 Step 0 / 3");
+  for (let s = 1; s <= 4; s++) scC2.$("[data-c2d-next]").click();
+  ok(scC2.$("[data-c2d-next]").disabled, "School C Q19（" + langMode + "）最後一步 Next 停用");
+  ok(scC2.$$(".katex-error").length === 0, "School C Q19（" + langMode + "）坐標平面零 KaTeX 錯誤");
+  scC2.dom.window.close();
+}
+
+// Q12 與 Q16 coordAnim 掛載（逐步坐標幾何）
+[[12, "Q12", "Step 0 / 2"], [16, "Q16", "Step 0 / 2"]].forEach(([pg, code, stepLabel]) => {
+  const cPage = bootCss("quiz.html", "?c=school-c-p1&p=" + pg, null, "hide", "zh");
+  ok(!!cPage.$(".anim-card .c2d-split"), "School C " + code + " 掛載 .c2d-split 坐標平面卡");
+  ok(cPage.$(".c2d-counter").textContent === stepLabel, "School C " + code + " 初始在 " + stepLabel);
+  ok(cPage.$$(".katex-error").length === 0, "School C " + code + " 坐標平面零 KaTeX 錯誤");
+  cPage.dom.window.close();
+});
+
+// School C 全卷 19 題 × both 模式 DOM 與 KaTeX 渲染
+let scRenderOk = true;
+for (let p = 1; p <= scQuestions.length; p++) {
+  const q = scQuestions[p - 1];
+  const page = boot("quiz.html", "?c=school-c-p1&p=" + p, null, "show", "both");
+  const katexCount = page.$$(".katex").length;
+  const errNodes = page.$$(".katex-error");
+  if (errNodes.length > 0) {
+    scRenderOk = false;
+    console.error("  ✗ " + q.code + " KaTeX error:", errNodes.map((n) => n.textContent));
+  }
+  const hasCard = !!page.$('.q-card[data-qid="' + q.id + '"]');
+  const hasSol = !!page.$(".sol-card");
+  const stepCount = page.$$(".sol-card .steps .step").length;
+  if (!hasCard || !hasSol || katexCount === 0 || stepCount !== q.solution.steps.length) {
+    scRenderOk = false;
+    console.error("  ✗ " + q.code + " DOM mismatch: card=" + hasCard + " sol=" + hasSol +
+      " steps=" + stepCount + "/" + q.solution.steps.length + " katex=" + katexCount);
+  }
+  page.dom.window.close();
+}
+ok(scRenderOk, "School C 全卷 19 題 both 模式 DOM 與 KaTeX 渲染零錯誤");
 
 /* ── 12. 建置閘門：build.py --check 0 錯 0 警 + S4 keywords / traps 硬閘門 ─── */
 section("建置內容完整度閘門（build.py S4 hard gates）");
