@@ -1845,7 +1845,8 @@
                 "math": "\\frac{VE}{VA} = \\sqrt{\\frac{9}{25}} = \\frac{3}{5}",
                 "zh": "$VABCD$ 與 $VEFGH$ 是相似錐體，相似圖形的面積比等於線性比的平方。故線性比 $\\frac{VE}{VA} = \\sqrt{\\frac{9}{25}} = \\frac{3}{5}$。",
                 "en": "VABCD and VEFGH are similar pyramids; the area ratio equals the square of the linear ratio, so VE/VA = √(9/25) = 3/5.",
-                "marking": "(1M)"
+                "marking": "(1M)",
+                "figure": "q12-pyramid"
               },
               {
                 "title": {
@@ -1974,9 +1975,6 @@
               },
               "step": 5
             }
-          ],
-          "figures": [
-            "q12-pyramid"
           ]
         },
         {
