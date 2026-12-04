@@ -5307,7 +5307,372 @@
               },
               "step": 9
             }
-          ]
+          ],
+          "coordAnim": {
+            "id": "sb-p1-q19",
+            "ariaLabel": {
+              "zh": "Q19 直角坐標平面逐步圖解",
+              "en": "Q19 interactive rectangular coordinate plane"
+            },
+            "bounds": {
+              "x": [-1.8, 8.8],
+              "y": [-5.2, 6.0]
+            },
+            "presets": [
+              {
+                "id": "incircle",
+                "zh": "放大 △QRO 與內切圓",
+                "en": "Zoom △QRO & incircle",
+                "x": [-0.8, 6.6],
+                "y": [-3.9, 3.8]
+              }
+            ],
+            "points": {
+              "O": [0, 0],
+              "Q": [6, 3.46410],
+              "Qp": [2, 3.46410],
+              "R": [2, -3.46410],
+              "P": [4, 0],
+              "Qx": [6, 0],
+              "Qy": [0, 3.46410],
+              "I": [2, -0.53590],
+              "D": [1.26795, 0.73205],
+              "E": [0.73205, -1.26795],
+              "F": [3.26795, -1.26795],
+              "M": [1, -0.26795]
+            },
+            "labels": {
+              "O": "O(0, 0)",
+              "Q": "Q(6, 2√3)",
+              "Qp": "Q'(2k²/3, 2k)",
+              "R": "R(2, -2√3)",
+              "P": "P(4, 0)",
+              "I": "I",
+              "D": "D",
+              "E": "E",
+              "F": "F",
+              "M": "M"
+            },
+            "labelOffsets": {
+              "O": [-10, 14],
+              "Q": [10, -8],
+              "Qp": [0, -12],
+              "R": [10, 14],
+              "P": [10, -10],
+              "I": [10, 4],
+              "D": [-10, -10],
+              "E": [-12, 8],
+              "F": [12, 6],
+              "M": [-10, -6]
+            },
+            "steps": [
+              {
+                "pill": { "zh": "總覽", "en": "All" },
+                "partBadge": { "zh": "全題地圖", "en": "Full Overview" },
+                "title": {
+                  "zh": "同一個坐標平面串起 (a) 至 (d)(ii) 全部物件",
+                  "en": "One coordinate plane links every part from (a) to (d)(ii)"
+                },
+                "zh": "整題都在這個坐標平面上展開：先由兩條拋物線找出頂點 Q 和 R，畫出直線 OR，再用外心 P 定出 k = √3，最後在直角 △QRO 內求出內切圓 C。按「下一步」逐段亮起正在計算的部份。",
+                "en": "Everything in Q19 lives on this single coordinate plane: find vertices Q and R from the two parabolas, form line OR, use circumcentre P to solve k = √3, and finally find the inscribed circle C inside right triangle △QRO. Press Next to highlight each calculation in turn.",
+                "math": "Q(2k^2, 2k) \\;\\to\\; R\\left(\\tfrac{2k^2}{3}, -2k\\right) \\;\\to\\; k = \\sqrt{3} \\;\\to\\; C",
+                "visiblePts": ["O", "Q", "R", "P", "I"],
+                "pointLabels": {
+                  "Q": "Q",
+                  "R": "R",
+                  "P": "P",
+                  "I": "I"
+                },
+                "knownPts": ["O", "Q", "R"],
+                "polygons": [
+                  { "verts": ["O", "Q", "R"], "kind": "known", "fillOpacity": 0.08 }
+                ],
+                "curves": [
+                  { "fn": "parabola", "a": 1, "h": 6, "v": 3.46410, "xMin": 4.2, "xMax": 7.8, "kind": "context", "label": "y = f(x)", "labelPos": [7.5, 5.2] },
+                  { "fn": "parabola", "a": -9, "h": 2, "v": -3.46410, "xMin": 1.5, "xMax": 2.5, "kind": "context", "label": "y = -f(3x)", "labelPos": [0.4, -4.4] }
+                ],
+                "circles": [
+                  { "center": "P", "r": 4, "kind": "context", "dashed": true },
+                  { "center": "I", "r": 1.46410, "kind": "context", "label": "C", "labelPos": [2.9, 0.3] }
+                ],
+                "segments": [
+                  { "a": "O", "b": "Q", "kind": "known" },
+                  { "a": "O", "b": "R", "kind": "known" },
+                  { "a": "Q", "b": "R", "kind": "known" }
+                ]
+              },
+              {
+                "pill": "(a)",
+                "partBadge": { "zh": "(a) 配方法求頂點 Q", "en": "(a) Complete square for Q" },
+                "title": {
+                  "zh": "亮起拋物線 y = f(x) 與頂點 Q(2k², 2k)",
+                  "en": "Highlight parabola y = f(x) and vertex Q(2k², 2k)"
+                },
+                "zh": "對 f(x) 配方得 (x − 2k²)² + 2k。橙色亮起的正是開口向上的拋物線 y = f(x) 及最低點（頂點）Q(2k², 2k)，兩條虛線標出它的橫坐標 2k² 與縱坐標 2k。",
+                "en": "Completing the square yields f(x) = (x − 2k²)² + 2k. The upward parabola y = f(x) and its vertex Q(2k², 2k) light up in orange, with dashed guides marking x = 2k² and y = 2k.",
+                "math": "\\mathrm{f}(x) = (x - 2k^2)^2 + 2k \\;\\Rightarrow\\; Q = (2k^2,\\ 2k)",
+                "visiblePts": ["O", "Q"],
+                "pointLabels": {
+                  "Q": "Q(2k², 2k)"
+                },
+                "knownPts": ["O"],
+                "activePts": ["Q"],
+                "curves": [
+                  { "fn": "parabola", "a": 1, "h": 6, "v": 3.46410, "xMin": 4.2, "xMax": 7.8, "kind": "target", "label": "y = f(x)", "labelPos": [7.5, 5.2] }
+                ],
+                "segments": [
+                  { "a": "Q", "b": "Qx", "kind": "target", "dashed": true, "label": "y = 2k", "dx": 28, "dy": 0 },
+                  { "a": "Q", "b": "Qy", "kind": "target", "dashed": true, "label": "x = 2k²", "dx": 0, "dy": -12 }
+                ]
+              },
+              {
+                "pill": "(b)",
+                "partBadge": { "zh": "(b) 圖像變換求頂點 R", "en": "(b) Transform Q to R" },
+                "title": {
+                  "zh": "水平壓縮至 1/3 再沿 x 軸反射，從 Q 直接移到 R",
+                  "en": "Compress x by 1/3 then reflect across x-axis to map Q to R"
+                },
+                "zh": "看橙色箭咀：由 y = f(x)（藍）變去 y = −f(3x)（橙），頂點先向左壓縮至原來 1/3 到 (2k²/3, 2k)，再沿 x 軸向下反射，直接落到 R(2k²/3, −2k)。",
+                "en": "Follow the orange arrows: transforming y = f(x) (blue) into y = −f(3x) (orange) compresses the vertex horizontally by 1/3 to (2k²/3, 2k), then reflects it across the x-axis to R(2k²/3, −2k).",
+                "math": "Q(2k^2, 2k) \\xrightarrow{\\div 3} \\left(\\tfrac{2k^2}{3}, 2k\\right) \\xrightarrow{y \\to -y} R\\left(\\tfrac{2k^2}{3}, -2k\\right)",
+                "visiblePts": ["O", "Q", "Qp", "R"],
+                "pointLabels": {
+                  "Q": "Q(2k², 2k)",
+                  "Qp": "(2k²/3, 2k)",
+                  "R": "R(2k²/3, -2k)"
+                },
+                "knownPts": ["O", "Q"],
+                "activePts": ["R"],
+                "curves": [
+                  { "fn": "parabola", "a": 1, "h": 6, "v": 3.46410, "xMin": 4.2, "xMax": 7.8, "kind": "known", "label": "y = f(x)", "labelPos": [7.5, 5.2] },
+                  { "fn": "parabola", "a": -9, "h": 2, "v": -3.46410, "xMin": 1.5, "xMax": 2.5, "kind": "target", "label": "y = -f(3x)", "labelPos": [0.2, -4.4] }
+                ],
+                "arrows": [
+                  { "from": "Q", "to": "Qp", "kind": "target", "dashed": true, "label": "x ÷ 3", "dx": 0, "dy": -14 },
+                  { "from": "Qp", "to": "R", "kind": "target", "dashed": true, "label": "y → -y", "dx": -30, "dy": -16 }
+                ]
+              },
+              {
+                "pill": "(c)",
+                "partBadge": { "zh": "(c) 直線 OR 方程", "en": "(c) Straight line OR" },
+                "title": {
+                  "zh": "亮起通過原點 O 與 R 的直線 OR",
+                  "en": "Highlight straight line OR through O and R"
+                },
+                "zh": "把原點 O(0, 0) 與剛求出的 R(2k²/3, −2k) 連成直線（橙色）。由兩點坐標求出斜率 m_OR = −3/k，代入過原點公式即得 3x + ky = 0。",
+                "en": "Connect origin O(0, 0) and R(2k²/3, −2k) with the orange line. Its slope is m_OR = −3/k, and since it passes through the origin, its equation is 3x + ky = 0.",
+                "math": "m_{OR} = \\frac{-2k - 0}{\\frac{2k^2}{3} - 0} = -\\frac{3}{k} \\;\\Rightarrow\\; 3x + ky = 0",
+                "visiblePts": ["O", "Q", "R"],
+                "pointLabels": {
+                  "Q": "Q(2k², 2k)",
+                  "R": "R(2k²/3, -2k)"
+                },
+                "knownPts": ["O", "R"],
+                "activePts": ["O", "R"],
+                "lines": [
+                  { "a": "O", "b": "R", "tMin": -1.4, "tMax": 1.45, "kind": "target", "label": "3x + ky = 0", "labelPos": [-0.3, 2.5] }
+                ],
+                "segments": [
+                  { "a": "O", "b": "R", "kind": "target", "label": "m = -3/k", "dx": 34, "dy": -6 }
+                ]
+              },
+              {
+                "pill": "(d)(i)·1",
+                "partBadge": { "zh": "(d)(i) 第 1 步 · 外心等距", "en": "(d)(i) Step 1 · Circumcentre" },
+                "title": {
+                  "zh": "標出外心 P(4k²/3, 0)，亮起等長半徑 PO 與 PQ",
+                  "en": "Plot circumcentre P(4k²/3, 0) and highlight PO = PQ"
+                },
+                "zh": "外心 P(4k²/3, 0) 是 △QRO 外接圓（藍虛線）的圓心，所以到三頂點等距。橙色亮起的兩條半徑 PO 與 PQ 必定等長，直接列出距離方程。",
+                "en": "Circumcentre P(4k²/3, 0) is the centre of the dashed blue circumcircle of △QRO, so it is equidistant from O, Q, and R. The two orange radii PO and PQ have equal length, giving the equation in k.",
+                "math": "PO = PQ \\;\\Rightarrow\\; \\frac{4k^2}{3} = \\sqrt{\\left(\\frac{4k^2}{3} - 2k^2\\right)^2 + (0 - 2k)^2}",
+                "visiblePts": ["O", "Q", "R", "P"],
+                "pointLabels": {
+                  "Q": "Q(2k², 2k)",
+                  "R": "R(2k²/3, -2k)",
+                  "P": "P(4k²/3, 0)"
+                },
+                "knownPts": ["O", "Q", "R"],
+                "activePts": ["P"],
+                "circles": [
+                  { "center": "P", "r": 4, "kind": "known", "dashed": true }
+                ],
+                "segments": [
+                  { "a": "O", "b": "Q", "kind": "context" },
+                  { "a": "O", "b": "R", "kind": "context" },
+                  { "a": "Q", "b": "R", "kind": "context" },
+                  { "a": "P", "b": "R", "kind": "known", "dashed": true, "ticks": 1 },
+                  { "a": "P", "b": "O", "kind": "target", "ticks": 1, "label": "PO = 4k²/3", "dx": 0, "dy": 16 },
+                  { "a": "P", "b": "Q", "kind": "target", "ticks": 1, "label": "PQ", "dx": 22, "dy": 6 }
+                ]
+              },
+              {
+                "pill": "(d)(i)·2",
+                "partBadge": { "zh": "(d)(i) 第 2 步 · 解出 k = √3", "en": "(d)(i) Step 2 · Solve k = √3" },
+                "title": {
+                  "zh": "解得 k = √3，所有點坐標落實為具體數值",
+                  "en": "Solving k = √3 fixes every coordinate to exact numbers"
+                },
+                "zh": "把 PO = PQ 兩邊平方並用 k > 0 化簡，解得 k = √3。代回坐標平面：外心落在 P(4, 0)，頂點定在 Q(6, 2√3) 與 R(2, −2√3)，外接圓半徑均為 4。",
+                "en": "Squaring PO = PQ and using k > 0 gives k = √3. Every point on the plane now locks to exact coordinates: P(4, 0), Q(6, 2√3), and R(2, −2√3), with circumradius PO = PQ = PR = 4.",
+                "math": "\\frac{16k^4}{9} = \\frac{4k^4}{9} + 4k^2 \\;\\Rightarrow\\; k^2 = 3 \\;\\Rightarrow\\; k = \\sqrt{3}",
+                "visiblePts": ["O", "Q", "R", "P"],
+                "knownPts": ["O", "P"],
+                "activePts": ["Q", "R", "P"],
+                "circles": [
+                  { "center": "P", "r": 4, "kind": "known", "dashed": true }
+                ],
+                "segments": [
+                  { "a": "O", "b": "Q", "kind": "context" },
+                  { "a": "O", "b": "R", "kind": "context" },
+                  { "a": "Q", "b": "R", "kind": "context" },
+                  { "a": "P", "b": "O", "kind": "target", "label": "4", "dx": 0, "dy": 14 },
+                  { "a": "P", "b": "Q", "kind": "target", "label": "4", "dx": 18, "dy": 6 },
+                  { "a": "P", "b": "R", "kind": "target", "label": "4", "dx": 18, "dy": -4 }
+                ]
+              },
+              {
+                "pill": "(d)(ii)·1",
+                "partBadge": { "zh": "(d)(ii) 第 1 步 · 驗證直角 △QRO", "en": "(d)(ii) Step 1 · Verify ∠QOR = 90°" },
+                "title": {
+                  "zh": "亮起三邊長 OQ、OR、QR 並確認 ∠QOR = 90°",
+                  "en": "Highlight sides OQ, OR, QR and verify ∠QOR = 90°"
+                },
+                "zh": "計算 △QRO 三邊長得 OQ = 4√3、OR = 4、QR = 8（P(4, 0) 正好是斜邊 QR 的中點）。因為 OQ² + OR² = 48 + 16 = 64 = QR²，橙色直角記號顯示 ∠QOR = 90°。",
+                "en": "Computing the three side lengths gives OQ = 4√3, OR = 4, and QR = 8 (with P(4, 0) as the midpoint of QR). Since OQ² + OR² = 48 + 16 = 64 = QR², the orange right-angle mark confirms ∠QOR = 90°.",
+                "math": "OQ = 4\\sqrt{3},\\; OR = 4,\\; QR = 8 \\;\\Rightarrow\\; OQ^2 + OR^2 = QR^2",
+                "visiblePts": ["O", "Q", "R", "P"],
+                "knownPts": ["Q", "R", "P"],
+                "activePts": ["O"],
+                "polygons": [
+                  { "verts": ["O", "Q", "R"], "kind": "known", "fillOpacity": 0.1 }
+                ],
+                "segments": [
+                  { "a": "O", "b": "Q", "kind": "known", "label": "OQ = 4√3", "dx": -14, "dy": -16 },
+                  { "a": "O", "b": "R", "kind": "known", "label": "OR = 4", "dx": -28, "dy": 10 },
+                  { "a": "Q", "b": "R", "kind": "target", "label": "QR = 8", "dx": 28, "dy": 6 }
+                ],
+                "rightAngles": [
+                  { "v": "O", "a": "Q", "b": "R", "size": 0.52, "kind": "target" }
+                ]
+              },
+              {
+                "pill": "(d)(ii)·2",
+                "partBadge": { "zh": "(d)(ii) 第 2 步 · 切線求半徑 r", "en": "(d)(ii) Step 2 · Inradius r" },
+                "title": {
+                  "zh": "亮起正方形 ODIE 與兩對等長切線，解出半徑 r",
+                  "en": "Highlight square ODIE and equal tangents to find r"
+                },
+                "zh": "內切圓與三邊相切於 D、E、F。因 ∠QOR = 90° 且 ID = IE = r，ODIE 是邊長 r 的正方形（OD = OE = r）。藍色切線 QD = QF = 4√3 − r，橙色切線 RE = RF = 4 − r，相加等於斜邊 QR = 8（可按「放大 △QRO 與內切圓」細看）。",
+                "en": "Circle C touches the sides at D, E, and F. Because ∠QOR = 90° and ID = IE = r, ODIE is a square of side r (OD = OE = r). Blue tangents QD = QF = 4√3 − r and orange tangents RE = RF = 4 − r add up to QR = 8 (try 'Zoom △QRO & incircle' for a closer look).",
+                "math": "(4\\sqrt{3} - r) + (4 - r) = 8 \\;\\Rightarrow\\; r = 2\\sqrt{3} - 2",
+                "visiblePts": ["O", "Q", "R", "I", "D", "E", "F"],
+                "pointLabels": {
+                  "O": "O",
+                  "Q": "Q",
+                  "R": "R"
+                },
+                "knownPts": ["D", "I"],
+                "activePts": ["D", "E", "F"],
+                "polygons": [
+                  { "verts": ["O", "D", "I", "E"], "kind": "target", "fillOpacity": 0.14 }
+                ],
+                "circles": [
+                  { "center": "I", "r": 1.46410, "kind": "known", "dashed": true }
+                ],
+                "segments": [
+                  { "a": "O", "b": "D", "kind": "target", "label": "r", "dx": -8, "dy": -10 },
+                  { "a": "O", "b": "E", "kind": "target", "label": "r", "dx": -14, "dy": 4 },
+                  { "a": "I", "b": "D", "kind": "context", "dashed": true },
+                  { "a": "I", "b": "E", "kind": "context", "dashed": true },
+                  { "a": "Q", "b": "D", "kind": "known", "ticks": 1, "label": "4√3 - r", "dx": -22, "dy": -14 },
+                  { "a": "Q", "b": "F", "kind": "known", "ticks": 1, "label": "4√3 - r", "dx": 30, "dy": -4 },
+                  { "a": "R", "b": "E", "kind": "target", "ticks": 2, "label": "4 - r", "dx": -26, "dy": 8 },
+                  { "a": "R", "b": "F", "kind": "target", "ticks": 2, "label": "4 - r", "dx": 26, "dy": 8 }
+                ],
+                "rightAngles": [
+                  { "v": "O", "a": "D", "b": "E", "size": 0.34, "kind": "target" },
+                  { "v": "D", "a": "O", "b": "I", "size": 0.30, "kind": "known" },
+                  { "v": "E", "a": "O", "b": "I", "size": 0.30, "kind": "known" }
+                ]
+              },
+              {
+                "pill": "(d)(ii)·3",
+                "partBadge": { "zh": "(d)(ii) 第 3 步 · 正方形求內心 I", "en": "(d)(ii) Step 3 · Incenter I" },
+                "title": {
+                  "zh": "亮起切點 D、E 與正方形 ODIE 對角線，定出圓心 I",
+                  "en": "Highlight D, E and diagonals of square ODIE to locate I"
+                },
+                "zh": "沿 OQ 按比例 r/OQ 求出 D，沿 OR 按比例 r/OR 求出 E。正方形 ODIE 的兩條對角線 OI 與 DE（橙色）互相平分，所以 I = (x_D + x_E, y_D + y_E) = (2, 2√3 − 4)。",
+                "en": "Scale OQ by r/OQ to find D, and scale OR by r/OR to find E. Because diagonals OI and DE (orange) of square ODIE bisect each other, I = (x_D + x_E, y_D + y_E) = (2, 2√3 − 4).",
+                "math": "I = (x_D + x_E,\\ y_D + y_E) = (2,\\ 2\\sqrt{3} - 4)",
+                "visiblePts": ["O", "Q", "R", "D", "E", "I"],
+                "pointLabels": {
+                  "O": "O",
+                  "Q": "Q",
+                  "R": "R",
+                  "I": "I(2, 2√3 - 4)"
+                },
+                "labelOffsets": {
+                  "I": [12, 4]
+                },
+                "knownPts": ["O", "D", "E"],
+                "activePts": ["I", "D", "E"],
+                "polygons": [
+                  { "verts": ["O", "D", "I", "E"], "kind": "known", "fillOpacity": 0.14 }
+                ],
+                "circles": [
+                  { "center": "I", "r": 1.46410, "kind": "context", "dashed": true }
+                ],
+                "segments": [
+                  { "a": "O", "b": "Q", "kind": "context" },
+                  { "a": "O", "b": "R", "kind": "context" },
+                  { "a": "Q", "b": "R", "kind": "context" },
+                  { "a": "O", "b": "D", "kind": "known" },
+                  { "a": "O", "b": "E", "kind": "known" },
+                  { "a": "D", "b": "I", "kind": "known" },
+                  { "a": "E", "b": "I", "kind": "known" },
+                  { "a": "O", "b": "I", "kind": "target", "dashed": true },
+                  { "a": "D", "b": "E", "kind": "target", "dashed": true }
+                ]
+              },
+              {
+                "pill": "(d)(ii)·4",
+                "partBadge": { "zh": "(d)(ii) 第 4 步 · 內切圓方程", "en": "(d)(ii) Step 4 · Equation of C" },
+                "title": {
+                  "zh": "亮起最終內切圓 C（圓心 I 與半徑 r = 2√3 − 2）",
+                  "en": "Highlight final inscribed circle C with centre I and radius r"
+                },
+                "zh": "把圓心 I(2, 2√3 − 4) 與半徑 r = 2√3 − 2（橙色線段 IF）代入圓的標準式，並展開右邊 r² = 16 − 8√3，即完成內切圓 C 的方程。",
+                "en": "Substitute centre I(2, 2√3 − 4) and radius r = 2√3 − 2 (orange segment IF) into the standard circle equation and expand r² = 16 − 8√3 to finish.",
+                "math": "(x - 2)^2 + (y - 2\\sqrt{3} + 4)^2 = 16 - 8\\sqrt{3}",
+                "visiblePts": ["O", "Q", "R", "I", "D", "E", "F"],
+                "pointLabels": {
+                  "I": "I(2, 2√3 - 4)"
+                },
+                "labelOffsets": {
+                  "I": [10, -10]
+                },
+                "knownPts": ["O", "Q", "R"],
+                "activePts": ["I", "F"],
+                "polygons": [
+                  { "verts": ["O", "Q", "R"], "kind": "known", "fillOpacity": 0.06 }
+                ],
+                "circles": [
+                  { "center": "I", "r": 1.46410, "kind": "target", "fillOpacity": 0.12, "label": "C", "labelPos": [2.8, 0.7] }
+                ],
+                "segments": [
+                  { "a": "O", "b": "Q", "kind": "known" },
+                  { "a": "O", "b": "R", "kind": "known" },
+                  { "a": "Q", "b": "R", "kind": "known" },
+                  { "a": "I", "b": "F", "kind": "target", "label": "r = 2√3 - 2", "dx": -14, "dy": 26 }
+                ],
+                "rightAngles": [
+                  { "v": "F", "a": "I", "b": "Q", "size": 0.30, "kind": "target" }
+                ]
+              }
+            ]
+          }
         }
       ]
     }

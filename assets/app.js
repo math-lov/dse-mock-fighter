@@ -2906,6 +2906,16 @@
       body.appendChild(t3Card);
       window.DMF_TRIG3D.mount(t3Holder, q.trig3dAnim);
     }
+    if (q.coordAnim && window.DMF_COORD2D) {
+      var c2Card = el("div", "card anim-card");
+      var c2Head = el("div", "section-title");
+      c2Head.appendChild(pairSpan({ zh: "逐步圖解（坐標平面同步標示）", en: "Figure, step by step (Live Coordinate Plane)" }));
+      c2Card.appendChild(c2Head);
+      var c2Holder = el("div", "anim-host");
+      c2Card.appendChild(c2Holder);
+      body.appendChild(c2Card);
+      window.DMF_COORD2D.mount(c2Holder, q.coordAnim);
+    }
     var ac = answerInputCard(q);
     if (ac) body.appendChild(ac);
     var pc = parseCard(q);

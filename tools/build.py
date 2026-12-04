@@ -409,6 +409,68 @@ def check_trig3d(spec, tag: str) -> None:
                 check_tri_cfg(tcfg, "step %d plane2D.tris[%d]" % (i, ti))
 
 
+def check_coord2d(spec, tag: str) -> None:
+    """S24: data-driven 2D interactive coordinate plane spec."""
+    if not isinstance(spec, dict):
+        err("S24 %s: coordAnim must be an object" % tag)
+        return
+    bounds = spec.get("bounds")
+    if (not isinstance(bounds, dict)
+            or not isinstance(bounds.get("x"), list) or len(bounds["x"]) != 2
+            or not isinstance(bounds.get("y"), list) or len(bounds["y"]) != 2):
+        err("S24 %s: coordAnim.bounds must have numeric x:[min,max] and y:[min,max]" % tag)
+    pts = spec.get("points")
+    if not isinstance(pts, dict) or not pts:
+        err("S24 %s: coordAnim.points must be a nonempty object" % tag)
+        return
+    for pid, coords in pts.items():
+        if (not isinstance(coords, list) or len(coords) != 2
+                or not all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in coords)):
+            err("S24 %s: point %s must be [x, y] numeric coordinates" % (tag, pid))
+    steps = spec.get("steps")
+    if not isinstance(steps, list) or not steps:
+        err("S24 %s: coordAnim.steps must be a nonempty list" % tag)
+        return
+
+    def valid_ref(ref):
+        if isinstance(ref, str):
+            return ref in pts
+        return (isinstance(ref, list) and len(ref) == 2
+                and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in ref))
+
+    for i, st in enumerate(steps):
+        s_tag = "%s coord2d step %d" % (tag, i)
+        if not isinstance(st, dict):
+            err("S24 %s: must be an object" % s_tag)
+            continue
+        for field in ("title", "partBadge"):
+            obj = st.get(field) or {}
+            check_text("%s.%s.zh" % (s_tag, field), obj.get("zh", ""))
+            check_text("%s.%s.en" % (s_tag, field), obj.get("en", ""))
+        check_text("%s.zh" % s_tag, st.get("zh", ""), min_len=8, need_zh=True)
+        check_text("%s.en" % s_tag, st.get("en", ""))
+        math = st.get("math")
+        if math is not None:
+            if not isinstance(math, str) or "$" in math or CJK_RE.search(math):
+                err("S24 %s.math: must be pure LaTeX without $ or Chinese" % s_tag)
+        for p in st.get("visiblePts") or []:
+            if p not in pts:
+                err("S24 %s.visiblePts: unknown point %s" % (s_tag, p))
+        for si, sg in enumerate(st.get("segments") or []):
+            if not isinstance(sg, dict) or not valid_ref(sg.get("a")) or not valid_ref(sg.get("b")):
+                err("S24 %s.segments[%d]: invalid point reference" % (s_tag, si))
+        for li, ln in enumerate(st.get("lines") or []):
+            if not isinstance(ln, dict) or not valid_ref(ln.get("a")) or not valid_ref(ln.get("b")):
+                err("S24 %s.lines[%d]: invalid point reference" % (s_tag, li))
+        for ri, ra in enumerate(st.get("rightAngles") or []):
+            if (not isinstance(ra, dict) or not valid_ref(ra.get("v"))
+                    or not valid_ref(ra.get("a")) or not valid_ref(ra.get("b"))):
+                err("S24 %s.rightAngles[%d]: invalid point reference" % (s_tag, ri))
+        for ci, ci_obj in enumerate(st.get("circles") or []):
+            if not isinstance(ci_obj, dict) or not valid_ref(ci_obj.get("center")):
+                err("S24 %s.circles[%d]: invalid center reference" % (s_tag, ci))
+
+
 def check_question(q: dict, where: str, fig_ids: set, need_input: bool = False) -> None:
     qid = q.get("id") or "?"
     tag = "%s / %s" % (where, qid)
@@ -453,6 +515,9 @@ def check_question(q: dict, where: str, fig_ids: set, need_input: bool = False) 
 
     if q.get("trig3dAnim") is not None:
         check_trig3d(q["trig3dAnim"], tag)
+
+    if q.get("coordAnim") is not None:
+        check_coord2d(q["coordAnim"], tag)
 
     sol = q.get("solution") or {}
     steps = sol.get("steps") or []

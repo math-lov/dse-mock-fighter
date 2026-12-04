@@ -35,6 +35,7 @@ const appJs = read("assets/app.js");
 const circleJs = read("assets/circle.js");
 const inequalitiesJs = read("assets/inequalities.js");
 const trig3dJs = read("assets/trig3d.js");
+const coord2dJs = read("assets/coord2d.js");
 const indexJs = read("data/index.js");
 const figuresJs = read("data/figures.js");
 const cssText = read("assets/style.css");
@@ -128,6 +129,7 @@ function boot(page, search, storage, solPreference, langPreference) {
   vm.runInContext(circleJs, ctx, { filename: "circle.js" });
   vm.runInContext(inequalitiesJs, ctx, { filename: "inequalities.js" });
   vm.runInContext(trig3dJs, ctx, { filename: "trig3d.js" });
+  vm.runInContext(coord2dJs, ctx, { filename: "coord2d.js" });
   vm.runInContext(appJs, ctx, { filename: "app.js" });
   if (typeof ctx.window.__S5A_START === "function") ctx.window.__S5A_START();
   const doc = dom.window.document;
@@ -186,8 +188,9 @@ ok(!/課本練習|第 17 章|測驗檢討|Classwork/.test(indexHtmlSrc),
 const quizHtmlSrc = read("quiz.html");
 ok(!quizHtmlSrc.includes("demos.js") && !quizHtmlSrc.includes("parts.js"),
   "quiz.html 不再載入 demos.js 與 parts.js");
-ok(quizHtmlSrc.includes("circle.js") && quizHtmlSrc.includes("inequalities.js") && quizHtmlSrc.includes("trig3d.js"),
-  "quiz.html 仍載入 circle.js、inequalities.js 與 trig3d.js");
+ok(quizHtmlSrc.includes("circle.js") && quizHtmlSrc.includes("inequalities.js") &&
+  quizHtmlSrc.includes("trig3d.js") && quizHtmlSrc.includes("coord2d.js"),
+  "quiz.html 仍載入 circle.js、inequalities.js、trig3d.js 與 coord2d.js");
 ok(!/^(<<<<<<<|=======|>>>>>>>)/m.test(indexHtmlSrc) &&
   !/^(<<<<<<<|=======|>>>>>>>)/m.test(quizHtmlSrc),
   "index.html 與 quiz.html 無 git 合併衝突標記");
@@ -814,6 +817,55 @@ const alt19 = pg19.$(".sol-extra .alt-box");
 ok(!!alt19 && !alt19.open, "Q19 全展開模式 .alt-box 預設摺疊");
 ok(!!pg19.$(".sol-card .steps .step .fig svg"), "Q19 全展開模式步驟內嵌圖 graph-q19 正常渲染");
 pg19.dom.window.close();
+
+/* ── 11c. Q19 互動直角坐標平面圖解（coordAnim） ───────────────────────── */
+section("Q19 互動直角坐標平面圖解（coordAnim）");
+for (const langMode of ["zh", "en", "both"]) {
+  const c2Pg = bootCss("quiz.html", "?c=school-b-p1&p=19", null, "hide", langMode);
+  const split = c2Pg.$(".anim-card .c2d-split");
+  ok(!!split, "Q19（" + langMode + "）掛載 .anim-card .c2d-split 互動坐標平面卡");
+  const svgNode = c2Pg.$(".c2d-panel-plane svg.c2d-svg");
+  ok(!!svgNode && !!c2Pg.$(".c2d-panel-read"), "Q19（" + langMode + "）左右雙欄同時渲染坐標平面與步驟欄");
+  ok(c2Pg.$(".c2d-counter").textContent === "Step 0 / 9", "Q19（" + langMode + "）初始在 Step 0 / 9");
+  ok(c2Pg.$$(".c2d-pill").length === 10, "Q19（" + langMode + "）有 10 個步驟切換按鈕（總覽 + 9 步）");
+
+  const fullSvgHtml = svgNode.innerHTML;
+  const zoomBtn = c2Pg.$('[data-c2d-view="incircle"]');
+  ok(!!zoomBtn, "Q19（" + langMode + "）提供「放大 △QRO 與內切圓」視角按鈕");
+  zoomBtn.click();
+  ok(svgNode.innerHTML !== fullSvgHtml, "Q19（" + langMode + "）切換放大視角即時重繪坐標平面");
+  c2Pg.$('[data-c2d-view="full"]').click();
+  ok(svgNode.innerHTML === fullSvgHtml, "Q19（" + langMode + "）切回全圖恢復預設坐標範圍");
+
+  for (let s = 1; s <= 9; s++) {
+    c2Pg.$("[data-c2d-next]").click();
+    ok(c2Pg.$(".c2d-counter").textContent === "Step " + s + " / 9" &&
+      c2Pg.$(".c2d-panel-plane svg.c2d-svg") === svgNode,
+      "Q19（" + langMode + "）Next 前進至 Step " + s + " 且維持同一個坐標平面");
+  }
+  ok(c2Pg.$("[data-c2d-next]").disabled, "Q19（" + langMode + "）最後一步時 Next 按鈕停用");
+  ok(/2√3 - 2/.test(svgNode.textContent) && /I\(2, 2√3 - 4\)/.test(svgNode.textContent),
+    "Q19（" + langMode + "）最終步在坐標平面標出內心 I 與半徑 r = 2√3 - 2");
+
+  c2Pg.$('[data-c2d-step="7"]').click();
+  ok(c2Pg.$(".c2d-counter").textContent === "Step 7 / 9" &&
+    c2Pg.$$(".c2d-svg polygon").length >= 1 &&
+    c2Pg.$$(".c2d-svg polyline").length >= 3,
+    "Q19（" + langMode + "）Step 7 亮起正方形 ODIE 與三個直角記號");
+
+  c2Pg.$("[data-c2d-back]").click();
+  ok(c2Pg.$(".c2d-counter").textContent === "Step 6 / 9", "Q19（" + langMode + "）Back 退回 Step 6");
+  c2Pg.$("[data-c2d-restart]").click();
+  ok(c2Pg.$(".c2d-counter").textContent === "Step 0 / 9", "Q19（" + langMode + "）Restart 回到 Step 0");
+
+  ok(c2Pg.$$(".katex-error").length === 0, "Q19（" + langMode + "）坐標平面互動圖解零 KaTeX 錯誤");
+  c2Pg.$$(".c2d-split button").forEach((b) => {
+    const txt = b.textContent || "";
+    const arwMatches = txt.match(/[←→↻]/g) || [];
+    ok(arwMatches.length <= 1, "Q19（" + langMode + "）按鈕「" + txt.trim() + "」箭頭不重複");
+  });
+  c2Pg.dom.window.close();
+}
 
 /* ── 12. 建置閘門：build.py --check 0 錯 0 警 + S4 keywords / traps 硬閘門 ─── */
 section("建置內容完整度閘門（build.py S4 hard gates）");
