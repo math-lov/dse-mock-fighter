@@ -307,8 +307,8 @@
           "marks": 3,
           "difficulty": 1,
           "stem": {
-            "en": "Factorize (a) $x^2 - 13xy - 30y^2$, (b) $x^2 - 13xy - 30y^2 - 3x + 45y$.",
-            "zh": "因式分解 (a) $x^2 - 13xy - 30y^2$，(b) $x^2 - 13xy - 30y^2 - 3x + 45y$。"
+            "en": "Factorize the following expressions.",
+            "zh": "因式分解下列各式。"
           },
           "keywords": [
             {
