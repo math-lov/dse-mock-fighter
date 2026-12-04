@@ -239,7 +239,7 @@ ok(index && index.site, "index.site 存在");
 ok(index.site.llmPrompt === true, "編譯後 index.site.llmPrompt 為 true");
 ok(index.site.name && index.site.name.zh === "文憑試模擬卷精研站", "站名正確（中文）");
 ok(index.site.name.en === "DSE Mock Fighter", "站名正確（英文）");
-ok(Array.isArray(index.parts) && index.parts.length === 1, "有 1 份課題");
+ok(Array.isArray(index.parts) && index.parts.length === 2, "有 2 份課題");
 const meta = index.parts[0];
 ok(meta && meta.id === "school-b-p1", "課題 id 是 school-b-p1");
 ok(meta.stats && meta.stats.questions === 19 && meta.stats.marks === 105, "題數 19、分數 105");
@@ -309,7 +309,7 @@ ok(Array.isArray(findQ("Q8").figures) && findQ("Q8").figures[0] === "q8-triangle
 /* ── 3. 首頁 DOM 檢查 ──────────────────────────────────────────────────── */
 section("首頁 DOM（index.html）");
 const home = boot("index.html", "");
-ok(home.$$("#parts .part-btn").length === 1, "首頁「模擬卷檢討」列 1 份模擬卷");
+ok(home.$$("#parts .part-btn").length === 2, "首頁「模擬卷檢討」列 2 份模擬卷");
 ok(!!home.$(".hero h1 .l-zh") && /文憑試模擬卷精研站/.test(home.$(".hero h1 .l-zh").textContent) &&
   /DSE Mock Fighter/.test(home.$(".hero h1 .l-en").textContent), "首頁主標題中英正確");
 ok(!!home.$(".part-btn .ring"), "課題卡有進度環");
@@ -334,7 +334,7 @@ ok(/q2/i.test((homeContinue.$("#start-panel") || {}).textContent || "") &&
   "有進度時「接下來」指向下一未掌握題 Q2");
 homeContinue.dom.window.close();
 
-const allDoneMap = Object.fromEntries(meta.qids.map((id) => [id, true]));
+const allDoneMap = Object.fromEntries(index.parts.flatMap((p) => p.qids.map((id) => [id, true])));
 const homeDone = boot("index.html", "", JSON.stringify({ done: allDoneMap }));
 const doneAct = homeDone.$("#start-panel .btn-primary");
 ok(!!doneAct && /重溫模擬卷檢討/.test(doneAct.textContent) && /Review a mock paper/.test(doneAct.textContent),
@@ -865,6 +865,53 @@ for (const langMode of ["zh", "en", "both"]) {
     ok(arwMatches.length <= 1, "Q19（" + langMode + "）按鈕「" + txt.trim() + "」箭頭不重複");
   });
   c2Pg.dom.window.close();
+}
+
+/* ── 11d. School A Q19 互動直角坐標平面圖解（coordAnim） ───────────────── */
+section("School A Q19 互動直角坐標平面圖解（coordAnim）");
+for (const langMode of ["zh", "en", "both"]) {
+  const aPg = bootCss("quiz.html", "?c=school-a-p1&p=19", null, "hide", langMode);
+  ok(!!aPg.$(".anim-card .c2d-split"), "School A Q19（" + langMode + "）掛載 .anim-card .c2d-split 互動坐標平面卡");
+  ok(aPg.$(".c2d-counter").textContent === "Step 0 / 9", "School A Q19（" + langMode + "）初始在 Step 0 / 9");
+  ok(aPg.$$(".c2d-pill").length === 10, "School A Q19（" + langMode + "）有 10 個步驟切換按鈕（總覽 + 9 步）");
+
+  const zoomBtn = aPg.$('[data-c2d-view="circle"]');
+  ok(!!zoomBtn, "School A Q19（" + langMode + "）提供「放大九點圓」視角按鈕");
+  zoomBtn.click();
+
+  for (let s = 1; s <= 9; s++) aPg.$("[data-c2d-next]").click();
+  ok(aPg.$("[data-c2d-next]").disabled, "School A Q19（" + langMode + "）最後一步 Next 按鈕停用");
+  const svgTxt = aPg.$(".c2d-panel-plane svg.c2d-svg").textContent || "";
+  ok(/10√17/.test(svgTxt) && /N\(15, 20\)/.test(svgTxt),
+    "School A Q19（" + langMode + "）最終步標出直徑 10√17 與圓心 N(15, 20)");
+
+  ok(aPg.$$(".katex-error").length === 0, "School A Q19（" + langMode + "）互動圖解零 KaTeX 錯誤");
+  aPg.dom.window.close();
+}
+
+/* ── 11e. School A Q18 3D 摺疊互動圖解（trig3dAnim） ───────────────────── */
+section("School A Q18 3D 摺疊互動圖解（trig3dAnim）");
+for (const langMode of ["both", "zh", "en"]) {
+  const t3 = bootCss("quiz.html", "?c=school-a-p1&p=18", null, "hide", langMode);
+  ok(!!t3.$(".anim-card .t3d-split"), "School A Q18（" + langMode + "）掛載 .anim-card .t3d-split 3D 平面拆解卡");
+  ok(t3.$$(".t3d-roadmap-btn").length === 3, "School A Q18（" + langMode + "）Step 0 顯示 3 個平面路線按鈕");
+
+  const roadBtns = t3.$$(".t3d-roadmap-btn");
+  roadBtns[0].click();
+  ok(t3.$(".t3d-counter").textContent === "Step 1 / 4" && !!t3.$(".t3d-2d-slot svg.t3d-svg-2d"),
+    "School A Q18（" + langMode + "）路線 1 跳至 Step 1 並渲染 2D 抽出三角形");
+
+  t3.$('[data-t3d-step="0"]').click();
+  roadBtns[2].click();
+  ok(t3.$(".t3d-counter").textContent === "Step 4 / 4" && /35\.3/.test(t3.$(".t3d-svg-3d").textContent),
+    "School A Q18（" + langMode + "）路線 3 跳至 Step 4 並於 3D 標註 35.3°");
+
+  t3.$("[data-t3d-restart]").click();
+  for (let s = 1; s <= 4; s++) t3.$("[data-t3d-next]").click();
+  ok(t3.$("[data-t3d-next]").disabled, "School A Q18（" + langMode + "）最後一步 Next 停用");
+
+  ok(t3.$$(".katex-error").length === 0, "School A Q18（" + langMode + "）3D 拆解器零 KaTeX 錯誤");
+  t3.dom.window.close();
 }
 
 /* ── 12. 建置閘門：build.py --check 0 錯 0 警 + S4 keywords / traps 硬閘門 ─── */

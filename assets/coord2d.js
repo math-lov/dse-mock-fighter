@@ -135,7 +135,8 @@
     var gGrid = svgEl("g", { class: "c2d-grid", "clip-path": "url(#" + clipId + ")" });
     var gx0 = Math.ceil(visXMin), gx1 = Math.floor(visXMax);
     var gy0 = Math.ceil(visYMin), gy1 = Math.floor(visYMax);
-    var gridStep = (visXMax - visXMin) > 12 ? 2 : 1;
+    var spanXv = visXMax - visXMin;
+    var gridStep = spanXv > 60 ? 10 : (spanXv > 24 ? 5 : (spanXv > 12 ? 2 : 1));
     var gx, gy, pA, pB;
     for (gx = gx0; gx <= gx1; gx++) {
       if (gx === 0 || gx % gridStep !== 0) continue;

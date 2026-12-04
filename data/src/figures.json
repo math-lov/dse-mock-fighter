@@ -276,5 +276,76 @@
       "zh": "$M'$ 是 $M$ 在地面的投影：$QM$ 與地面的夾角 $\\theta$ 由 $\\sin\\theta = \\frac{MM'}{QM}$ 求出（$MM'$ 是 $M$ 離地高度，$QM$ 是中線長）。",
       "en": "M' is the projection of M on the ground: the angle θ between QM and the ground satisfies sinθ = MM'/QM (MM' is M's height, QM the median length)."
     }
+  },
+  "graph-q6": {
+    "type": "graph",
+    "x": [-6, 5],
+    "y": [-5, 6],
+    "lines": [
+      { "x1": -2, "y1": 4, "x2": 3, "y2": 1, "label": "PQ", "lx": 12, "ly": -4 },
+      { "x1": -4, "y1": -2, "x2": -3.4, "y2": -1, "label": "P'Q''", "lx": -8, "ly": 10 }
+    ],
+    "dots": [
+      { "x": -2, "y": 4, "label": "P(-2, 4)", "dx": -10, "dy": -8 },
+      { "x": 3, "y": 1, "label": "Q(3, 1)", "dx": 8, "dy": -6 },
+      { "x": -4, "y": -2, "label": "P'(-4, -2)", "dx": -12, "dy": 10 },
+      { "x": 3, "y": -1, "label": "Q'(3, -1)", "dx": 8, "dy": 8 },
+      { "x": -3.4, "y": -1, "label": "Q''(-17/5, -1)", "dx": -12, "dy": -8 }
+    ],
+    "caption": {
+      "zh": "$P(-2,4)$ 逆時針轉 $90^\\circ$ 到 $P'(-4,-2)$；$Q(3,1)$ 對 x 軸反射到 $Q'(3,-1)$；$Q'$ 水平平移至 $Q''(-\\frac{17}{5},-1)$ 使 $PQ \\perp P'Q''$。",
+      "en": "P(-2,4) rotates 90° anticlockwise to P'(-4,-2); Q(3,1) reflects across the x-axis to Q'(3,-1); Q' translates horizontally to Q''(-17/5,-1) so PQ ⟂ P'Q''."
+    }
+  },
+  "q8-table": {
+    "type": "svg",
+    "svg": "<svg viewBox=\"0 0 560 215\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><g font-family=\"Georgia, serif\" fill=\"#1a1a1a\"><text x=\"140\" y=\"22\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"700\">Monthly salary ($)</text><text x=\"245\" y=\"22\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"700\">Frequency</text><text x=\"420\" y=\"22\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"700\">Monthly salary less than ($)</text><text x=\"535\" y=\"22\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"700\">Cum. Freq.</text><line x1=\"15\" y1=\"34\" x2=\"270\" y2=\"34\" stroke=\"#1a1a1a\" stroke-width=\"1.4\"/><line x1=\"295\" y1=\"34\" x2=\"550\" y2=\"34\" stroke=\"#1a1a1a\" stroke-width=\"1.4\"/><g font-size=\"14\"><text x=\"140\" y=\"58\" text-anchor=\"middle\">10000 – 19999</text><text x=\"245\" y=\"58\" text-anchor=\"middle\">4</text><text x=\"140\" y=\"86\" text-anchor=\"middle\">20000 – 29999</text><text x=\"245\" y=\"86\" text-anchor=\"middle\">a</text><text x=\"140\" y=\"114\" text-anchor=\"middle\">30000 – 39999</text><text x=\"245\" y=\"114\" text-anchor=\"middle\">5</text><text x=\"140\" y=\"142\" text-anchor=\"middle\">40000 – 49999</text><text x=\"245\" y=\"142\" text-anchor=\"middle\">2</text><text x=\"140\" y=\"170\" text-anchor=\"middle\">50000 – 59999</text><text x=\"245\" y=\"170\" text-anchor=\"middle\">b</text><text x=\"420\" y=\"58\" text-anchor=\"middle\">19999.5</text><text x=\"535\" y=\"58\" text-anchor=\"middle\">x</text><text x=\"420\" y=\"86\" text-anchor=\"middle\">29999.5</text><text x=\"535\" y=\"86\" text-anchor=\"middle\">11</text><text x=\"420\" y=\"114\" text-anchor=\"middle\">39999.5</text><text x=\"535\" y=\"114\" text-anchor=\"middle\">y</text><text x=\"420\" y=\"142\" text-anchor=\"middle\">49999.5</text><text x=\"535\" y=\"142\" text-anchor=\"middle\">z</text><text x=\"420\" y=\"170\" text-anchor=\"middle\">59999.5</text><text x=\"535\" y=\"170\" text-anchor=\"middle\">20</text></g><line x1=\"15\" y1=\"188\" x2=\"270\" y2=\"188\" stroke=\"#1a1a1a\" stroke-width=\"1.2\"/><line x1=\"295\" y1=\"188\" x2=\"550\" y2=\"188\" stroke=\"#1a1a1a\" stroke-width=\"1.2\"/><text x=\"142\" y=\"206\" font-size=\"12\" text-anchor=\"middle\">total frequency = 20</text><text x=\"422\" y=\"206\" font-size=\"12\" text-anchor=\"middle\">cumulative ends at 20</text></g></svg>",
+    "caption": {
+      "zh": "月薪頻數分佈（左）與累積頻數分佈（右）。",
+      "en": "Frequency distribution (left) and cumulative frequency distribution (right) of monthly salaries."
+    }
+  },
+  "q9-triangle": {
+    "type": "svg",
+    "svg": "<svg viewBox=\"0 0 360 280\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><g fill=\"none\" stroke=\"#1a1a1a\"><line x1=\"55\" y1=\"55\" x2=\"305\" y2=\"55\" stroke-width=\"2\"/><line x1=\"55\" y1=\"55\" x2=\"180\" y2=\"245\" stroke-width=\"2\"/><line x1=\"305\" y1=\"55\" x2=\"180\" y2=\"245\" stroke-width=\"2\"/><line x1=\"180\" y1=\"245\" x2=\"145\" y2=\"55\" stroke-width=\"1.6\"/><line x1=\"305\" y1=\"55\" x2=\"118\" y2=\"120\" stroke-width=\"1.6\"/></g><circle cx=\"152\" cy=\"118\" r=\"3.5\" fill=\"#1a1a1a\"/><g font-family=\"Georgia, serif\" font-size=\"17\" fill=\"#1a1a1a\"><text x=\"38\" y=\"48\">A</text><text x=\"314\" y=\"48\">B</text><text x=\"176\" y=\"270\">C</text><text x=\"150\" y=\"44\">D</text><text x=\"98\" y=\"112\">E</text><text x=\"162\" y=\"112\">F</text></g></svg>",
+    "caption": {
+      "zh": "$D$ 在 $AB$、$E$ 在 $AC$，$CD$ 與 $BE$ 交於 $F$。",
+      "en": "D lies on AB, E on AC, and CD meets BE at F."
+    }
+  },
+  "q11-stemleaf": {
+    "type": "svg",
+    "svg": "<svg viewBox=\"0 0 300 180\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><g font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#1a1a1a\"><text x=\"48\" y=\"24\">Stem (tens)</text><text x=\"150\" y=\"24\">Leaf (units)</text><line x1=\"100\" y1=\"34\" x2=\"100\" y2=\"160\" stroke=\"#1a1a1a\" stroke-width=\"1.6\"/><text x=\"68\" y=\"60\">2</text><text x=\"150\" y=\"60\">2 2 3 a a 6 8 9</text><text x=\"68\" y=\"90\">3</text><text x=\"150\" y=\"90\">4 4 5 7 b b</text><text x=\"68\" y=\"120\">4</text><text x=\"150\" y=\"120\">2 4 7 9</text></g></svg>",
+    "caption": {
+      "zh": "莖葉圖：例如「2 | 2」代表 $22$ 元。",
+      "en": "Stem-and-leaf: '2 | 2' means $22."
+    }
+  },
+  "q12-pyramid": {
+    "type": "svg",
+    "svg": "<svg viewBox=\"0 0 320 300\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><g fill=\"none\" stroke=\"#1a1a1a\"><polygon points=\"160,250 260,185 160,120 60,185\" stroke-width=\"2\"/><line x1=\"160\" y1=\"40\" x2=\"160\" y2=\"250\" stroke-width=\"1.6\"/><line x1=\"160\" y1=\"40\" x2=\"260\" y2=\"185\" stroke-width=\"1.6\"/><line x1=\"160\" y1=\"40\" x2=\"160\" y2=\"120\" stroke-width=\"1.6\"/><line x1=\"160\" y1=\"40\" x2=\"60\" y2=\"185\" stroke-width=\"1.6\"/><polygon points=\"160,166 220,127 160,88 100,127\" stroke-dasharray=\"5 4\" stroke-width=\"1.6\"/><line x1=\"160\" y1=\"40\" x2=\"160\" y2=\"185\" stroke-dasharray=\"5 4\" stroke-width=\"1\"/></g><g font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#1a1a1a\"><text x=\"152\" y=\"32\">V</text><text x=\"156\" y=\"268\">A</text><text x=\"268\" y=\"192\">B</text><text x=\"156\" y=\"116\">C</text><text x=\"44\" y=\"192\">D</text><text x=\"150\" y=\"176\">E</text><text x=\"226\" y=\"122\">F</text><text x=\"150\" y=\"82\">G</text><text x=\"82\" y=\"122\">H</text><text x=\"168\" y=\"196\" font-size=\"12\" fill=\"#555\">M</text></g></svg>",
+    "caption": {
+      "zh": "$VABCD$ 是正四角錐，平面 $EFGH \\mathbin{//} ABCD$ 截於 $E,F,G,H$。",
+      "en": "VABCD is a right pyramid; plane EFGH // ABCD cuts it at E, F, G, H."
+    }
+  },
+  "graph-q14": {
+    "type": "graph",
+    "x": [-4, 18],
+    "y": [-8, 10],
+    "lines": [
+      { "x1": -3, "y1": 9.6, "x2": 17, "y2": -1.07, "label": "L₁", "lx": 12, "ly": -4 },
+      { "x1": -3, "y1": 2.6, "x2": 17, "y2": -8.07, "label": "Γ", "lx": 12, "ly": -4 },
+      { "x1": -3, "y1": -4.4, "x2": 7, "y2": -9.73, "label": "L₂", "lx": 12, "ly": -4 }
+    ],
+    "dots": [
+      { "x": 0, "y": 8, "label": "A(0, 8)", "dx": 10, "dy": -6 },
+      { "x": 0, "y": 1, "label": "Q(0, 1)", "dx": 10, "dy": -6 },
+      { "x": 15, "y": 0, "label": "B(15, 0)", "dx": 8, "dy": -14 }
+    ],
+    "caption": {
+      "zh": "$L_1$（y 截距 8）、$\\Gamma$（y 截距 1）與 $L_2$（y 截距 −6）三條平行線；$Q(0,1)$ 到 $L_1$ 的距離是 $\\frac{105}{17}$。",
+      "en": "Parallel lines L₁ (y-intercept 8), Γ (y-intercept 1) and L₂ (y-intercept −6); the distance from Q(0,1) to L₁ is 105/17."
+    }
   }
 }
