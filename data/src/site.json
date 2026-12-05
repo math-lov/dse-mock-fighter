@@ -198,11 +198,71 @@
           "zh": "School C 2025–26 S6 Mock Exam Paper 1（全卷 19 題、105 分）＋ 官方評分",
           "en": "School C 2025–26 S6 Mock Exam Paper 1 (19 questions, 105 marks), with the official marking scheme"
         }
+      },
+      {
+        "id": "school-e-p1",
+        "answerInput": true,
+        "group": "quiz",
+        "kind": {
+          "zh": "模擬卷檢討",
+          "en": "Mock paper review"
+        },
+        "unit": {
+          "zh": "F.6 數學必修 · Paper 1",
+          "en": "F.6 Mathematics Compulsory Part · Paper 1"
+        },
+        "title": {
+          "zh": "School E · Paper 1 逐題檢討",
+          "en": "School E Paper 1 Review"
+        },
+        "meta": {
+          "paper": "F.6 Mathematics Compulsory Part · Paper 1",
+          "date": "2025–26",
+          "marks": 105,
+          "sections": [
+            {
+              "id": "A1",
+              "marks": 35,
+              "title": {
+                "zh": "甲(一)部 · 35 分",
+                "en": "Section A(1) · 35 marks"
+              }
+            },
+            {
+              "id": "A2",
+              "marks": 35,
+              "title": {
+                "zh": "甲(二)部 · 35 分",
+                "en": "Section A(2) · 35 marks"
+              }
+            },
+            {
+              "id": "B",
+              "marks": 35,
+              "title": {
+                "zh": "乙部 · 35 分",
+                "en": "Section B · 35 marks"
+              }
+            }
+          ]
+        },
+        "stats": {
+          "questions": 19,
+          "marks": 105,
+          "mc": 0,
+          "long": 19,
+          "bonus": 0
+        },
+        "status": "ready",
+        "source": {
+          "zh": "School E 2025–26 S6 Yearly Exam Paper 1（全卷 19 題、105 分）＋ 官方評分",
+          "en": "School E 2025–26 S6 Yearly Exam Paper 1 (19 questions, 105 marks), with the official marking scheme"
+        }
       }
     ],
     "comingSoon": {
-      "zh": "陸續加入其他學校的 HKDSE 模擬試卷（如 School E、I）及 Paper 2 多項選擇題。",
-      "en": "More HKDSE mock papers from other schools (such as Schools E and I) and Paper 2 multiple-choice papers will be added."
+      "zh": "陸續加入其他學校的 HKDSE 模擬試卷（如 School I）及 Paper 2 多項選擇題。",
+      "en": "More HKDSE mock papers from other schools (such as School I) and Paper 2 multiple-choice papers will be added."
     }
   }
 }

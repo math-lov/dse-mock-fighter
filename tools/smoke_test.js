@@ -239,7 +239,7 @@ ok(index && index.site, "index.site 存在");
 ok(index.site.llmPrompt === true, "編譯後 index.site.llmPrompt 為 true");
 ok(index.site.name && index.site.name.zh === "文憑試模擬卷精研站", "站名正確（中文）");
 ok(index.site.name.en === "DSE Mock Fighter", "站名正確（英文）");
-ok(Array.isArray(index.parts) && index.parts.length === 3, "有 3 份課題");
+ok(Array.isArray(index.parts) && index.parts.length === 4, "有 4 份課題");
 const meta = index.parts[0];
 ok(meta && meta.id === "school-b-p1", "課題 id 是 school-b-p1");
 ok(meta.stats && meta.stats.questions === 19 && meta.stats.marks === 105, "題數 19、分數 105");
@@ -309,7 +309,7 @@ ok(Array.isArray(findQ("Q8").figures) && findQ("Q8").figures[0] === "q8-triangle
 /* ── 3. 首頁 DOM 檢查 ──────────────────────────────────────────────────── */
 section("首頁 DOM（index.html）");
 const home = boot("index.html", "");
-ok(home.$$("#parts .part-btn").length === 3, "首頁「模擬卷檢討」列 3 份模擬卷");
+ok(home.$$("#parts .part-btn").length === 4, "首頁「模擬卷檢討」列 4 份模擬卷");
 ok(!!home.$(".hero h1 .l-zh") && /文憑試模擬卷精研站/.test(home.$(".hero h1 .l-zh").textContent) &&
   /DSE Mock Fighter/.test(home.$(".hero h1 .l-en").textContent), "首頁主標題中英正確");
 ok(!!home.$(".part-btn .ring"), "課題卡有進度環");
@@ -991,6 +991,143 @@ for (let p = 1; p <= scQuestions.length; p++) {
   page.dom.window.close();
 }
 ok(scRenderOk, "School C 全卷 19 題 both 模式 DOM 與 KaTeX 渲染零錯誤");
+
+/* ── 11g. School E 互動動畫（inequalityAnim / coordAnim / trig3dAnim） ───── */
+section("School E 互動動畫（inequalityAnim / coordAnim / trig3dAnim）");
+const sePart = loadJsData("data/school-e-p1.js").S5A_PART_SCHOOL_E_P1;
+ok(sePart && sePart.id === "school-e-p1", "school-e-p1 part id 正確");
+const seQuestions = [];
+sePart.sections.forEach((s) => seQuestions.push(...(s.questions || [])));
+ok(seQuestions.length === 19, "School E 全卷 19 題");
+ok(sePart.sections.reduce((n, s) => n + s.questions.reduce((m, q) => m + q.marks, 0), 0) === 105,
+  "School E 全卷 105 分");
+const seQ = (code) => seQuestions.find((q) => q.code === code);
+
+// Q5 inequalityAnim（'or' 並集，最後顯示實心端點 7）
+const seIneq = seQ("Q5").inequalityAnim;
+ok(!!seIneq && seIneq.layout === "side-by-side" && Array.isArray(seIneq.steps) &&
+  seIneq.steps.length >= 4, "School E Q5 具備 side-by-side inequalityAnim 規格與至少 4 步");
+const seQ5Page = bootCss("quiz.html", "?c=school-e-p1&p=5", null, "hide");
+ok(!!seQ5Page.$(".anim-card .iq-player"), "School E Q5 掛載 .anim-card 與 .iq-player");
+if (seQ5Page.$(".iq-player")) {
+  for (let i = 0; i < seIneq.steps.length; i++) seQ5Page.$(".iq-player .cg-next").click();
+  ok(seQ5Page.$$(".anim-card .katex-error").length === 0 &&
+    !!seQ5Page.$('.iq-svg .iq-endpoint[data-value="7"][data-closed="true"]'),
+    "School E Q5 最後一步數線顯示實心端點 7（or 並集）且 KaTeX 零錯誤");
+}
+seQ5Page.dom.window.close();
+
+// Q17 coordAnim（步數由規格讀出，k = −3 示意，正交中心 H(−11, 0)）
+const seQ17 = seQ("Q17").coordAnim;
+for (const langMode of ["zh", "en", "both"]) {
+  const sePage = bootCss("quiz.html", "?c=school-e-p1&p=17", null, "hide", langMode);
+  ok(!!sePage.$(".anim-card .c2d-split"), "School E Q17（" + langMode + "）掛載 .anim-card .c2d-split 坐標平面卡");
+  ok(sePage.$(".c2d-counter").textContent === "Step 0 / " + (seQ17.steps.length - 1),
+    "School E Q17（" + langMode + "）初始在 Step 0 / " + (seQ17.steps.length - 1));
+  ok(sePage.$$(".c2d-pill").length === seQ17.steps.length,
+    "School E Q17（" + langMode + "）步驟切換按鈕數 = " + seQ17.steps.length);
+  for (let s = 1; s < seQ17.steps.length; s++) sePage.$("[data-c2d-next]").click();
+  ok(sePage.$("[data-c2d-next]").disabled, "School E Q17（" + langMode + "）最後一步 Next 停用");
+  ok(/H\(-11, 0\)/.test(sePage.$(".c2d-panel-plane svg.c2d-svg").textContent || ""),
+    "School E Q17（" + langMode + "）最終步標出正交中心 H(-11, 0)");
+  ok(sePage.$$(".katex-error").length === 0, "School E Q17（" + langMode + "）坐標平面零 KaTeX 錯誤");
+  sePage.dom.window.close();
+}
+
+// Q18 coordAnim（步數由規格讀出：圓、兩切線、D、Γ）
+const seQ18 = seQ("Q18").coordAnim;
+const seQ18Last = seQ18.steps.length - 1;
+for (const langMode of ["zh", "en"]) {
+  const sePage = bootCss("quiz.html", "?c=school-e-p1&p=18", null, "hide", langMode);
+  ok(!!sePage.$(".anim-card .c2d-split"), "School E Q18（" + langMode + "）掛載 .anim-card .c2d-split 坐標平面卡");
+  ok(sePage.$(".c2d-counter").textContent === "Step 0 / " + seQ18Last,
+    "School E Q18（" + langMode + "）初始在 Step 0 / " + seQ18Last);
+  ok(sePage.$$(".c2d-pill").length === seQ18.steps.length,
+    "School E Q18（" + langMode + "）步驟切換按鈕數 = " + seQ18.steps.length);
+  sePage.$('[data-c2d-step="' + seQ18Last + '"]').click();
+  ok(sePage.$(".c2d-counter").textContent === "Step " + seQ18Last + " / " + seQ18Last,
+    "School E Q18（" + langMode + "）可跳至最後一步 Step " + seQ18Last + " / " + seQ18Last);
+  const planeTxt = sePage.$(".c2d-panel-plane svg.c2d-svg").textContent || "";
+  ok(/D\(10, -7\)/.test(planeTxt) && /E\(0, 17\)/.test(planeTxt),
+    "School E Q18（" + langMode + "）最後一步標出 D(10, -7) 與 E(0, 17)");
+  ok(sePage.$$(".katex-error").length === 0, "School E Q18（" + langMode + "）坐標平面零 KaTeX 錯誤");
+  sePage.dom.window.close();
+}
+
+// Q19 trig3dAnim（步數與 roadmap 由規格讀出；∠DCG ≈ 12.8°）
+const seQ19 = seQ("Q19").trig3dAnim;
+const seQ19Last = seQ19.steps.length - 1;
+for (const langMode of ["zh", "en", "both"]) {
+  const seQ19Page = bootCss("quiz.html", "?c=school-e-p1&p=19", null, "hide", langMode);
+  ok(!!seQ19Page.$(".anim-card .t3d-split"), "School E Q19（" + langMode + "）掛載 .anim-card .t3d-split 3D 平面拆解卡");
+  ok(!!seQ19Page.$(".t3d-panel-3d svg.t3d-svg-3d") && !!seQ19Page.$(".t3d-panel-2d"),
+    "School E Q19（" + langMode + "）左右並列渲染 3D 主圖與 2D 拆解面板");
+  ok(seQ19Page.$$(".t3d-roadmap-btn").length === seQ19.roadmap.length,
+    "School E Q19（" + langMode + "）Step 0 顯示 " + seQ19.roadmap.length + " 個平面路線按鈕");
+  ok(seQ19Page.$(".t3d-counter").textContent === "Step 0 / " + seQ19Last,
+    "School E Q19（" + langMode + "）初始在 Step 0 / " + seQ19Last);
+  seQ19Page.$("[data-t3d-restart]").click();
+  seQ19Page.$$(".t3d-roadmap-btn")[0].click();
+  ok(seQ19Page.$(".t3d-counter").textContent === "Step 1 / " + seQ19Last && !!seQ19Page.$(".t3d-2d-slot svg.t3d-svg-2d"),
+    "School E Q19（" + langMode + "）路線 1 跳至 Step 1 並渲染 2D 抽出三角形");
+  seQ19Page.$("[data-t3d-restart]").click();
+  for (let s = 1; s < seQ19.steps.length; s++) seQ19Page.$("[data-t3d-next]").click();
+  ok(seQ19Page.$("[data-t3d-next]").disabled, "School E Q19（" + langMode + "）最後一步 Next 停用");
+  ok(/12\.8/.test((seQ19Page.$(".t3d-svg-3d").textContent || "") + (seQ19Page.$(".t3d-2d-slot").textContent || "")),
+    "School E Q19（" + langMode + "）3D／2D 標註 θ ≈ 12.8°");
+  ok(seQ19Page.$$(".katex-error").length === 0, "School E Q19（" + langMode + "）3D 拆解器零 KaTeX 錯誤");
+  seQ19Page.$$(".t3d-split button").forEach((b) => {
+    const txt = b.textContent || "";
+    ok(!/→.*→|←.*←|↻.*↻|⟲.*⟲|⟳.*⟳/.test(txt),
+      "School E Q19（" + langMode + "）3D 按鈕無重複符號：" + txt);
+  });
+  seQ19Page.dom.window.close();
+}
+
+// School E 全卷 19 題 × both 模式 DOM 與 KaTeX 渲染（含 answerInput 提交核對）
+let seRenderOk = true;
+let seAnswerOk = true;
+let seAnswerQ = 0;
+for (let p = 1; p <= seQuestions.length; p++) {
+  const q = seQuestions[p - 1];
+  const page = boot("quiz.html", "?c=school-e-p1&p=" + p, null, "show", "both");
+  const katexCount = page.$$(".katex").length;
+  const errNodes = page.$$(".katex-error");
+  if (errNodes.length > 0) {
+    seRenderOk = false;
+    console.error("  ✗ " + q.code + " KaTeX error:", errNodes.map((n) => n.textContent));
+  }
+  const hasCard = !!page.$('.q-card[data-qid="' + q.id + '"]');
+  const hasSol = !!page.$(".sol-card");
+  const stepCount = page.$$(".sol-card .steps .step").length;
+  if (!hasCard || !hasSol || katexCount === 0 || stepCount !== q.solution.steps.length) {
+    seRenderOk = false;
+    console.error("  ✗ " + q.code + " DOM mismatch: card=" + hasCard + " sol=" + hasSol +
+      " steps=" + stepCount + "/" + q.solution.steps.length + " katex=" + katexCount);
+  }
+  const numeric = (q.answers || []).filter((a) => a.input != null);
+  if (page.$$(".ans-input").length !== numeric.length) {
+    seAnswerOk = false;
+    console.error("  ✗ " + q.code + " ans-input count " + page.$$(".ans-input").length +
+      " ≠ " + numeric.length);
+  } else if (numeric.length > 0) {
+    seAnswerQ++;
+    ansType(page, 0, "999999");
+    ansSub(page).click();
+    if ((page.store().done || {})[q.id]) seAnswerOk = false;
+    numeric.forEach((a, i) => ansType(page, i, a.input));
+    ansSub(page).click();
+    if (page.$$(".ans-input").some((n) => !n.disabled) || !(page.store().done || {})[q.id]) {
+      seAnswerOk = false;
+      console.error("  ✗ " + q.code + " answerInput 未接受正確答案 " +
+        numeric.map((a) => a.input).join(", "));
+    }
+  }
+  page.dom.window.close();
+}
+ok(seRenderOk, "School E 全卷 19 題 both 模式 DOM 與 KaTeX 渲染零錯誤");
+ok(seAnswerQ >= 8 && seAnswerOk,
+  "School E answerInput 拒絕錯誤答案並接受正確輸入（檢查 " + seAnswerQ + " 題）");
 
 /* ── 12. 建置閘門：build.py --check 0 錯 0 警 + S4 keywords / traps 硬閘門 ─── */
 section("建置內容完整度閘門（build.py S4 hard gates）");
