@@ -4816,9 +4816,9 @@
           ],
           "trig3dAnim": {
             "defaultView": {
-              "az": -62,
-              "el": 24,
-              "zoom": 1.1
+              "az": -140,
+              "el": 40,
+              "zoom": 1.0
             },
             "points": {
               "A": [
@@ -4898,29 +4898,29 @@
             },
             "ground": [
               [
-                -18,
+                -10,
                 -8,
                 0
               ],
               [
-                24,
+                40,
                 -8,
                 0
               ],
               [
-                24,
+                40,
                 30,
                 0
               ],
               [
-                -18,
+                -10,
                 30,
                 0
               ]
             ],
             "groundLabelPos": [
-              20,
-              26,
+              -8,
+              12,
               0
             ],
             "baseEdges": [
@@ -5030,7 +5030,8 @@
                     "a": "A",
                     "b": "C",
                     "text": "120°",
-                    "kind": "known"
+                    "kind": "known",
+                    "r": 8
                   }
                 ],
                 "rightAngles": [],
@@ -5089,14 +5090,16 @@
                     "a": "A",
                     "b": "C",
                     "text": "120°",
-                    "kind": "known"
+                    "kind": "known",
+                    "r": 8
                   },
                   {
                     "v": "A",
                     "a": "B",
                     "b": "C",
                     "text": "44.8°",
-                    "kind": "target"
+                    "kind": "target",
+                    "r": 6
                   }
                 ],
                 "rightAngles": [],
@@ -5131,13 +5134,15 @@
                       "v": "B",
                       "a": "A",
                       "b": "C",
-                      "text": "120°"
+                      "text": "120°",
+                      "r": 8
                     },
                     {
                       "v": "A",
                       "a": "B",
                       "b": "C",
-                      "text": "44.8°"
+                      "text": "44.8°",
+                      "r": 6
                     }
                   ],
                   "showVerts": [
@@ -5200,7 +5205,8 @@
                     "a": "C",
                     "b": "F",
                     "text": "38°",
-                    "kind": "known"
+                    "kind": "known",
+                    "r": 10
                   }
                 ],
                 "rightAngles": [
@@ -5241,7 +5247,8 @@
                       "v": "E",
                       "a": "C",
                       "b": "F",
-                      "text": "38°"
+                      "text": "38°",
+                      "r": 10
                     }
                   ],
                   "rightAngles": [
@@ -5309,7 +5316,8 @@
                     "a": "B",
                     "b": "D",
                     "text": "76.1°",
-                    "kind": "target"
+                    "kind": "target",
+                    "r": 6
                   }
                 ],
                 "rightAngles": [],
@@ -5344,7 +5352,8 @@
                       "v": "A",
                       "a": "B",
                       "b": "D",
-                      "text": "76.1°"
+                      "text": "76.1°",
+                      "r": 6
                     }
                   ],
                   "showVerts": [
@@ -5406,8 +5415,8 @@
                     "v": "C",
                     "a": "D",
                     "b": "G",
-                    "text": "12.8°",
-                    "kind": "target"
+                    "kind": "target",
+                    "r": 9
                   }
                 ],
                 "rightAngles": [
@@ -5448,7 +5457,8 @@
                       "v": "C",
                       "a": "D",
                       "b": "G",
-                      "text": "12.8°"
+                      "text": "12.8°",
+                      "r": 9
                     }
                   ],
                   "rightAngles": [
