@@ -162,7 +162,7 @@
                   "en": "Step 1 · Multiply by 3n to clear the denominator"
                 },
                 "math": "m - \\dfrac{2-m}{3n} = \\dfrac{3}{n}\n\\Rightarrow 3nm - (2-m) = 9",
-                "zh": "兩邊同乘正數 $3n$：左邊 $m \\cdot 3n = 3mn$，分式項乘 $3n$ 得 $-(2-m)$，右邊 $\\dfrac{3}{n} \\cdot 3n = 9$。",
+                "zh": "兩邊同乘 $3n$：左邊 $m \\cdot 3n = 3mn$，分式項乘 $3n$ 得 $-(2-m)$，右邊 $\\dfrac{3}{n} \\cdot 3n = 9$。",
                 "en": "Multiply both sides by 3n: m·3n = 3mn, the fraction term becomes −(2−m), and (3/n)·3n = 9.",
                 "marking": "(1M)"
               },
@@ -896,7 +896,338 @@
               },
               "step": 3
             }
-          ]
+          ],
+          "coordAnim": {
+            "id": "sa-p1-q6",
+            "ariaLabel": {
+              "zh": "School A Q6 直角坐標平面逐步圖解",
+              "en": "School A Q6 interactive coordinate plane"
+            },
+            "bounds": {
+              "x": [
+                -5.5,
+                4.8
+              ],
+              "y": [
+                -3.2,
+                5.2
+              ]
+            },
+            "points": {
+              "O": [
+                0,
+                0
+              ],
+              "P": [
+                -2,
+                4
+              ],
+              "Q": [
+                3,
+                1
+              ],
+              "Pp": [
+                -4,
+                -2
+              ],
+              "Qp": [
+                3,
+                -1
+              ],
+              "Qpp": [
+                -3.4,
+                -1
+              ],
+              "K": [
+                -0.82353,
+                3.29412
+              ]
+            },
+            "labels": {
+              "O": "O(0, 0)",
+              "P": "P(-2, 4)",
+              "Q": "Q(3, 1)",
+              "Pp": "P'(-4, -2)",
+              "Qp": "Q'(3, -1)",
+              "Qpp": "Q''(-17/5, -1)",
+              "K": ""
+            },
+            "labelOffsets": {
+              "O": [
+                10,
+                14
+              ],
+              "P": [
+                -10,
+                -10
+              ],
+              "Q": [
+                10,
+                -8
+              ],
+              "Pp": [
+                -6,
+                16
+              ],
+              "Qp": [
+                10,
+                10
+              ],
+              "Qpp": [
+                -8,
+                -12
+              ],
+              "K": [
+                8,
+                -8
+              ]
+            },
+            "steps": [
+              {
+                "pill": {
+                  "zh": "總覽",
+                  "en": "All"
+                },
+                "partBadge": {
+                  "zh": "全題坐標地圖",
+                  "en": "Overview"
+                },
+                "title": {
+                  "zh": "同一個坐標平面串起旋轉、反射、平移與垂直",
+                  "en": "Rotation, reflection, translation, and perpendicularity on one plane"
+                },
+                "zh": "P(−2, 4) 逆時針轉 90° 到 P'(−4, −2)，Q(3, 1) 對 x 軸反射到 Q'(3, −1)，再水平平移至 Q''(−17/5, −1) 使 PQ ⊥ P'Q''。按「下一步」逐段亮起。",
+                "en": "P(−2, 4) rotates 90° anticlockwise to P'(−4, −2), Q(3, 1) reflects in the x-axis to Q'(3, −1), and Q' translates horizontally to Q''(−17/5, −1) so that PQ ⟂ P'Q''. Press Next to trace each step.",
+                "math": "P'(-4,-2),\\quad Q'(3,-1),\\quad Q''\\left(-\\tfrac{17}{5}, -1\\right)",
+                "visiblePts": [
+                  "O",
+                  "P",
+                  "Q",
+                  "Pp",
+                  "Qp",
+                  "Qpp"
+                ],
+                "knownPts": [
+                  "O",
+                  "P",
+                  "Q"
+                ],
+                "segments": [
+                  {
+                    "a": "P",
+                    "b": "Q",
+                    "kind": "known"
+                  },
+                  {
+                    "a": "Pp",
+                    "b": "Qpp",
+                    "kind": "known"
+                  },
+                  {
+                    "a": "Qpp",
+                    "b": "K",
+                    "kind": "context",
+                    "dashed": true
+                  }
+                ],
+                "rightAngles": [
+                  {
+                    "v": "K",
+                    "a": "P",
+                    "b": "Pp",
+                    "size": 0.42,
+                    "kind": "context"
+                  }
+                ]
+              },
+              {
+                "pill": "(a)",
+                "partBadge": {
+                  "zh": "(a) 旋轉得 P' 與反射得 Q'",
+                  "en": "(a) Find P' and Q'"
+                },
+                "title": {
+                  "zh": "亮起逆時針 90° 旋轉 P 至 P' 與沿 x 軸反射 Q 至 Q'",
+                  "en": "Highlight 90° anticlockwise rotation P to P' and reflection Q to Q'"
+                },
+                "zh": "P(−2, 4) 繞原點逆時針轉 90°（直角記號在 O），由 (x, y) 變為 (−y, x) 得 P'(−4, −2)；Q(3, 1) 對 x 軸反射（橙色箭咀）得 Q'(3, −1)。",
+                "en": "Rotating P(−2, 4) 90° anticlockwise about O (right angle at O) applies (x, y) to (−y, x), giving P'(−4, −2). Reflecting Q(3, 1) across the x-axis (orange arrow) gives Q'(3, −1).",
+                "math": "P' = (-4, -2),\\quad Q' = (3, -1)",
+                "visiblePts": [
+                  "O",
+                  "P",
+                  "Q",
+                  "Pp",
+                  "Qp"
+                ],
+                "knownPts": [
+                  "O",
+                  "P",
+                  "Q"
+                ],
+                "activePts": [
+                  "Pp",
+                  "Qp"
+                ],
+                "segments": [
+                  {
+                    "a": "O",
+                    "b": "P",
+                    "kind": "known",
+                    "ticks": 1
+                  },
+                  {
+                    "a": "O",
+                    "b": "Pp",
+                    "kind": "target",
+                    "ticks": 1
+                  }
+                ],
+                "arrows": [
+                  {
+                    "from": "Q",
+                    "to": "Qp",
+                    "kind": "target",
+                    "dashed": true,
+                    "label": "y → -y",
+                    "dx": 28,
+                    "dy": 0
+                  }
+                ],
+                "rightAngles": [
+                  {
+                    "v": "O",
+                    "a": "P",
+                    "b": "Pp",
+                    "size": 0.45,
+                    "kind": "target"
+                  }
+                ]
+              },
+              {
+                "pill": "(b)·1",
+                "partBadge": {
+                  "zh": "(b) 第 1 步 · 水平平移與斜率",
+                  "en": "(b) Step 1 · Translation & slopes"
+                },
+                "title": {
+                  "zh": "沿 y = −1 水平平移得 Q''(q, −1)，並求 PQ 斜率",
+                  "en": "Translate along y = −1 to Q''(q, −1) and find slope of PQ"
+                },
+                "zh": "Q'(3, −1) 水平平移時縱坐標保持 −1，設 Q''(q, −1)（橙色水平箭咀）。藍色線段 PQ 的斜率為 (1 − 4)/(3 − (−2)) = −3/5。",
+                "en": "Translating Q'(3, −1) horizontally preserves y = −1, so Q'' = (q, −1) along the orange arrow. The blue segment PQ has slope m_PQ = −3/5.",
+                "math": "Q'' = (q, -1),\\quad m_{PQ} = -\\frac{3}{5},\\quad m_{P'Q''} = \\frac{1}{q+4}",
+                "visiblePts": [
+                  "O",
+                  "P",
+                  "Q",
+                  "Pp",
+                  "Qp",
+                  "Qpp"
+                ],
+                "pointLabels": {
+                  "Qpp": "Q''(q, -1)"
+                },
+                "knownPts": [
+                  "P",
+                  "Q",
+                  "Pp",
+                  "Qp"
+                ],
+                "activePts": [
+                  "Qpp"
+                ],
+                "segments": [
+                  {
+                    "a": "P",
+                    "b": "Q",
+                    "kind": "known",
+                    "label": "m = -3/5",
+                    "dx": 14,
+                    "dy": -14
+                  },
+                  {
+                    "a": "Pp",
+                    "b": "Qpp",
+                    "kind": "target"
+                  }
+                ],
+                "arrows": [
+                  {
+                    "from": "Qp",
+                    "to": "Qpp",
+                    "kind": "target",
+                    "dashed": true,
+                    "label": "y = -1",
+                    "dx": 14,
+                    "dy": 14
+                  }
+                ]
+              },
+              {
+                "pill": "(b)·2",
+                "partBadge": {
+                  "zh": "(b) 第 2 步 · 垂直條件解 q",
+                  "en": "(b) Step 2 · Perpendicularity gives q"
+                },
+                "title": {
+                  "zh": "亮起 PQ ⊥ P'Q''，由斜率積 −1 解出 Q''(−17/5, −1)",
+                  "en": "Highlight PQ ⟂ P'Q'' and solve slope product = −1 for Q''"
+                },
+                "zh": "把 P'Q'' 延長至與 PQ 相交（橙色直角記號），由 m_PQ · m_P'Q'' = −1 列出 (−3/5) · 1/(q+4) = −1，解得 q = −17/5，落實 Q''(−17/5, −1)。",
+                "en": "Extending P'Q'' to meet PQ (orange right angle), m_PQ · m_P'Q'' = −1 gives (−3/5) · 1/(q+4) = −1, solving to q = −17/5 and Q''(−17/5, −1).",
+                "math": "-\\frac{3}{5} \\cdot \\frac{1}{q+4} = -1 \\;\\Rightarrow\\; q = -\\frac{17}{5}",
+                "visiblePts": [
+                  "O",
+                  "P",
+                  "Q",
+                  "Pp",
+                  "Qpp"
+                ],
+                "knownPts": [
+                  "P",
+                  "Q",
+                  "Pp"
+                ],
+                "activePts": [
+                  "Qpp"
+                ],
+                "segments": [
+                  {
+                    "a": "P",
+                    "b": "Q",
+                    "kind": "known",
+                    "label": "m = -3/5",
+                    "dx": 22,
+                    "dy": -12
+                  },
+                  {
+                    "a": "Pp",
+                    "b": "Qpp",
+                    "kind": "target"
+                  },
+                  {
+                    "a": "Qpp",
+                    "b": "K",
+                    "kind": "target",
+                    "dashed": true,
+                    "label": "m = 5/3",
+                    "dx": -34,
+                    "dy": 4
+                  }
+                ],
+                "rightAngles": [
+                  {
+                    "v": "K",
+                    "a": "P",
+                    "b": "Pp",
+                    "size": 0.45,
+                    "kind": "target"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "id": "sa-p1-q7",
@@ -937,8 +1268,8 @@
               "math": "2200",
               "input": "2200",
               "note": {
-                "zh": "(a) 成本（$）",
-                "en": "(a) cost ($)"
+                "zh": "(a) 成本（\\$）",
+                "en": "(a) cost (\\$)"
               }
             },
             {
@@ -1161,7 +1492,7 @@
                   "en": "(b) Step 1 · Count salaries of at least \\$40000"
                 },
                 "math": "\\text{at least } 40000 = 20 - 16 = 4",
-                "zh": "少於 $39999.5$（即低於 \\$40000）的累積頻數是 $16$，故至少 \\$40000 的人數 $= 20 - 16 = 4$（即 \\$40000–$49999$ 的 2 人加 $50000$–$59999$ 的 2 人）。",
+                "zh": "少於 $39999.5$（即低於 \\$40000）的累積頻數是 $16$，故至少 \\$40000 的人數 $= 20 - 16 = 4$（即 \\$40000–\\$49999 的 2 人加 $50000$–$59999$ 的 2 人）。",
                 "en": "The cumulative frequency below \\$40000 (below 39999.5) is 16, so those at least \\$40000 number 20 − 16 = 4 (2 + 2 in the last two classes).",
                 "marking": "(1M)"
               },
@@ -1189,7 +1520,7 @@
               {
                 "label": "至少 40000 誤當成 40000–49999 一組",
                 "labelEn": "Taking only the 40000–49999 class",
-                "zh": "至少 \\$40000 包含 \\$40000–$49999$（2 人）與 $50000$–$59999$（2 人）兩組，共 4 人，唔好只數一組。",
+                "zh": "至少 \\$40000 包含 \\$40000–\\$49999（2 人）與 $50000$–\\$59999（2 人）兩組，共 4 人，唔好只數一組。",
                 "en": "At least \\$40000 includes both the 40000–49999 class (2) and the 50000–59999 class (2): 4 people, not just one class."
               }
             ],
@@ -1340,7 +1671,7 @@
                 "en": "Match corresponding angles: ∠AEB ↔ ∠ADC and ∠BAE ↔ ∠CAD, giving △ABE ~ △ACD."
               },
               {
-                "label": "(b) 漏咗用公共角推 ∠AEF=90°",
+                "label": "(b) 漏咗由對角互補推 ∠AEF = 90°",
                 "labelEn": "(b) Skipping the step that ∠AEF = 90°",
                 "zh": "要先由「對角互補」加「$\\angle ADC=\\angle AEB$」推出 $\\angle AEF = 90^\\circ$，才能用直角三角形求角；直接寫 $\\angle BAE=36^\\circ$ 冇理由。",
                 "en": "Use opposite angles of the cyclic quadrilateral plus ∠ADC = ∠AEB to conclude ∠AEF = 90°; jumping straight to ∠BAE = 36° lacks justification."
@@ -1690,8 +2021,8 @@
                   "en": "(a) Step 2 · List all pairs"
                 },
                 "math": "(a, b) = (4, 7),\\ (5, 8),\\ (6, 9)",
-                "zh": "因 $a,b$ 是 0–9 的數位，且 $b = a + 3$，故 $a = 4, 5, 6$ 對應 $b = 7, 8, 9$，共三組。",
-                "en": "Since a, b are digits and b = a + 3, a = 4, 5, 6 give b = 7, 8, 9: three pairs.",
+                "zh": "由莖葉圖的升序排列可知 $3 \\le a \\le 6$ 且 $7 \\le b \\le 9$。配合 $b = a + 3$，由 $b \\ge 7$ 得 $a = b - 3 \\ge 4$，故 $a$ 只能是 $4, 5, 6$，對應 $(a, b) = (4, 7)、(5, 8)$ 或 $(6, 9)$。",
+                "en": "From the ascending order in the stem-and-leaf diagram, 3 ≤ a ≤ 6 and 7 ≤ b ≤ 9. Together with b = a + 3, the bound b ≥ 7 forces a = b − 3 ≥ 4, so a can only be 4, 5, or 6, giving (a, b) = (4, 7), (5, 8), or (6, 9).",
                 "marking": "(1A)(1A)"
               },
               {
@@ -1800,7 +2131,7 @@
             },
             {
               "en": "frustum $ABCDHEFG$",
-              "zh": "圓台體積 $=$ 大錐體 − 小錐體，小錐體體積比 $=(\\frac35)^3$"
+              "zh": "平截頭體體積 $=$ 大錐體 − 小錐體，小錐體體積比 $=(\\frac35)^3$"
             }
           ],
           "parts": [
@@ -1813,7 +2144,7 @@
             {
               "label": "(b)",
               "en": "It is also found that the height of $VABCD$ is 120 cm. Find the volume of the frustum $ABCDHEFG$.",
-              "zh": "另已知 $VABCD$ 的高是 120 cm。求圓台 $ABCDHEFG$ 的體積。",
+              "zh": "另已知 $VABCD$ 的高是 120 cm。求平截頭體 $ABCDHEFG$ 的體積。",
               "marks": 4
             }
           ],
@@ -1883,11 +2214,11 @@
               },
               {
                 "title": {
-                  "zh": "(b) 第 3 步 · 圓台體積 = 大錐 − 小錐",
+                  "zh": "(b) 第 3 步 · 平截頭體體積 = 大錐 − 小錐",
                   "en": "(b) Step 3 · Frustum = big pyramid − small pyramid"
                 },
                 "math": "V = \\tfrac{1}{3}(5000)(120)\\left[1 - \\left(\\tfrac{3}{5}\\right)^3\\right]\n= 200000 \\times \\tfrac{98}{125} = 156800 \\text{ cm}^3",
-                "zh": "大錐體體積 $= \\frac{1}{3} \\times 5000 \\times 120 = 200000$ cm³。小錐體與大錐體相似、線性比 $\\frac{3}{5}$，故體積比 $= (\\frac{3}{5})^3 = \\frac{27}{125}$。圓台體積 $= 200000 \\times (1 - \\frac{27}{125}) = 200000 \\times \\frac{98}{125} = 156800$ cm³。",
+                "zh": "大錐體體積 $= \\frac{1}{3} \\times 5000 \\times 120 = 200000$ cm³。小錐體與大錐體相似、線性比 $\\frac{3}{5}$，故體積比 $= (\\frac{3}{5})^3 = \\frac{27}{125}$。平截頭體體積 $= 200000 \\times (1 - \\frac{27}{125}) = 200000 \\times \\frac{98}{125} = 156800$ cm³。",
                 "en": "The big pyramid's volume is ⅓ × 5000 × 120 = 200000 cm³. The small pyramid is similar with linear ratio 3/5, so its volume ratio is (3/5)³ = 27/125. The frustum volume is 200000 × (1 − 27/125) = 156800 cm³.",
                 "marking": "(1M)(1A)",
                 "highlight": [
@@ -1905,12 +2236,12 @@
               {
                 "label": "(b) 忘了體積比是線性比的立方",
                 "labelEn": "(b) Forgetting the cube for volume ratio",
-                "zh": "小錐體積是大的 $(\\frac{3}{5})^3 = \\frac{27}{125}$，唔係 $\\frac{9}{25}$；漏了立方會令圓台體積錯。",
+                "zh": "小錐體積是大的 $(\\frac{3}{5})^3 = \\frac{27}{125}$，唔係 $\\frac{9}{25}$；漏了立方會令平截頭體體積錯。",
                 "en": "The small pyramid's volume is (3/5)³ = 27/125 of the big one, not 9/25; missing the cube breaks the frustum volume."
               }
             ],
             "tip": {
-              "zh": "相似體積：線性比 → 面積比平方 → 體積比立方。先由面積比反推線性比，再由勾股定理求底面積，最後用「大減小」求圓台。",
+              "zh": "相似體積：線性比 → 面積比平方 → 體積比立方。先由面積比反推線性比，再由勾股定理求底面積，最後用「大減小」求平截頭體。",
               "en": "For similar solids: linear ratio → area squared → volume cubed. Recover the linear ratio from the area ratio, find the base area by Pythagoras, then subtract the small pyramid."
             }
           },
@@ -1968,7 +2299,7 @@
             {
               "from": "(b)",
               "en": "Find the volume of the frustum $ABCDHEFG$.",
-              "zh": "求圓台 $ABCDHEFG$ 的體積。",
+              "zh": "求平截頭體 $ABCDHEFG$ 的體積。",
               "move": {
                 "zh": "大錐體積減小錐體積得 $156800$ cm³。",
                 "en": "Subtract the small pyramid from the big one to get 156800 cm³."
@@ -2247,8 +2578,8 @@
             },
             {
               "label": "(b)(i)",
-              "en": "By considering $\\triangle QAB$, or otherwise, find the distance from $Q$ to $L_1$.",
-              "zh": "考慮 $\\triangle QAB$，或其他方法，求由 $Q$ 到 $L_1$ 的距離。",
+              "en": "Let $Q$ and $A$ be the points where $\\Gamma$ and $L_1$ cut the y-axis respectively, and $B$ be the point where $L_1$ cuts the x-axis. By considering $\\triangle QAB$, or otherwise, find the distance from $Q$ to $L_1$.",
+              "zh": "設 $Q$ 與 $A$ 分別為 $\\Gamma$ 與 $L_1$ 與 y 軸的交點，且 $B$ 為 $L_1$ 與 x 軸的交點。考慮 $\\triangle QAB$，或其他方法，求由 $Q$ 到 $L_1$ 的距離。",
               "marks": 2
             },
             {
@@ -2439,6 +2770,16 @@
             },
             {
               "from": "(b)(i)",
+              "en": "Let $Q$ and $A$ be the points where $\\Gamma$ and $L_1$ cut the y-axis respectively, and $B$ be the point where $L_1$ cuts the x-axis.",
+              "zh": "設 Q 與 A 分別為 Γ 與 L₁ 與 y 軸的交點，B 為 L₁ 與 x 軸的交點。",
+              "move": {
+                "zh": "分別代 x = 0 與 y = 0 求出 Q(0, 1)、A(0, 8) 與 B(15, 0)。",
+                "en": "Substitute x = 0 and y = 0 to find Q(0, 1), A(0, 8), and B(15, 0)."
+              },
+              "step": 4
+            },
+            {
+              "from": "(b)(i)",
               "en": "By considering $\\triangle QAB$, or otherwise, find the distance from $Q$ to $L_1$.",
               "zh": "考慮 $\\triangle QAB$，或其他方法，求由 $Q$ 到 $L_1$ 的距離。",
               "move": {
@@ -2497,7 +2838,535 @@
               },
               "step": 5
             }
-          ]
+          ],
+          "coordAnim": {
+            "id": "sa-p1-q14",
+            "ariaLabel": {
+              "zh": "School A Q14 平行線軌跡與圓形面積圖解",
+              "en": "School A Q14 parallel lines, locus, and circle area"
+            },
+            "bounds": {
+              "x": [
+                -8.5,
+                17.5
+              ],
+              "y": [
+                -9.5,
+                10.5
+              ]
+            },
+            "points": {
+              "O": [
+                0,
+                0
+              ],
+              "A": [
+                0,
+                8
+              ],
+              "B": [
+                15,
+                0
+              ],
+              "Q": [
+                0,
+                1
+              ],
+              "D": [
+                0,
+                -6
+              ],
+              "L1L": [
+                -4,
+                10.13333
+              ],
+              "L1R": [
+                17,
+                -1.06667
+              ],
+              "GL": [
+                -7,
+                4.73333
+              ],
+              "GR": [
+                17,
+                -8.06667
+              ],
+              "L2L": [
+                -7,
+                -2.26667
+              ],
+              "L2R": [
+                7,
+                -9.73333
+              ],
+              "F1": [
+                2.90657,
+                6.44983
+              ],
+              "F2": [
+                -2.90657,
+                -4.44983
+              ]
+            },
+            "labels": {
+              "O": "O",
+              "A": "A(0, 8)",
+              "B": "B(15, 0)",
+              "Q": "Q(0, 1)",
+              "D": "(0, -6)",
+              "F1": "",
+              "F2": ""
+            },
+            "labelOffsets": {
+              "O": [
+                -10,
+                12
+              ],
+              "A": [
+                -10,
+                -8
+              ],
+              "B": [
+                6,
+                16
+              ],
+              "Q": [
+                -10,
+                4
+              ],
+              "D": [
+                10,
+                8
+              ],
+              "F1": [
+                8,
+                -8
+              ],
+              "F2": [
+                -10,
+                12
+              ]
+            },
+            "steps": [
+              {
+                "pill": {
+                  "zh": "總覽",
+                  "en": "All"
+                },
+                "partBadge": {
+                  "zh": "全題坐標地圖",
+                  "en": "Overview"
+                },
+                "title": {
+                  "zh": "三條平行線 L₁、Γ、L₂ 與以 Q 為圓心的圓 C",
+                  "en": "Three parallel lines L₁, Γ, L₂ and circle C centred at Q"
+                },
+                "zh": "軌跡 Γ 與 L₁、L₂ 均平行且位於兩線正中；再考慮 △QAB 求 Q 到 L₁（亦即到 L₂）的距離 105/17，從而檢驗圓 C 的最小面積。按「下一步」逐段亮起。",
+                "en": "Locus Γ is parallel to and midway between L₁ and L₂. Using △QAB gives the distance 105/17 from Q to L₁ (and equally to L₂), which bounds the minimum area of circle C. Press Next to trace each step.",
+                "math": "L_1 \\parallel \\Gamma \\parallel L_2,\\quad d(Q, L_1) = d(Q, L_2) = \\frac{105}{17}",
+                "visiblePts": [
+                  "O",
+                  "A",
+                  "B",
+                  "Q",
+                  "D"
+                ],
+                "knownPts": [
+                  "A",
+                  "B",
+                  "Q"
+                ],
+                "lines": [
+                  {
+                    "a": "A",
+                    "b": "B",
+                    "tMin": -0.25,
+                    "tMax": 1.15,
+                    "kind": "known",
+                    "label": "L₁",
+                    "labelPos": [
+                      11.5,
+                      3.2
+                    ]
+                  },
+                  {
+                    "a": "GL",
+                    "b": "GR",
+                    "tMin": 0,
+                    "tMax": 1,
+                    "kind": "known",
+                    "dashed": true,
+                    "label": "Γ",
+                    "labelPos": [
+                      11.5,
+                      -3.9
+                    ]
+                  },
+                  {
+                    "a": "L2L",
+                    "b": "L2R",
+                    "tMin": 0,
+                    "tMax": 1,
+                    "kind": "context",
+                    "label": "L₂",
+                    "labelPos": [
+                      -5.2,
+                      -1.8
+                    ]
+                  }
+                ],
+                "circles": [
+                  {
+                    "center": "Q",
+                    "r": 6.17647,
+                    "kind": "context",
+                    "dashed": true
+                  }
+                ]
+              },
+              {
+                "pill": "(a)",
+                "partBadge": {
+                  "zh": "(a) 平行關係與 L₂ 方程",
+                  "en": "(a) Parallelism and L₂"
+                },
+                "title": {
+                  "zh": "Γ 平行 L₁ 且居中，y 截距對稱下移 7 單位得 L₂",
+                  "en": "Γ // L₁ in the middle; shifting y-intercept down 7 gives L₂"
+                },
+                "zh": "L₁ 與 Γ 斜率皆為 −8/15，故 Γ 平行於 L₁ 與 L₂ 且位於正中。y 截距由 A(0, 8) 下移 7 到 Q(0, 1)，再下移 7 到 (0, −6)（橙色箭咀），得 L₂: 8x + 15y + 90 = 0。",
+                "en": "Both L₁ and Γ have slope −8/15, so Γ is parallel to and midway between L₁ and L₂. Moving the y-intercept down 7 from 8 to 1 and another 7 to −6 (orange arrows) yields L₂: 8x + 15y + 90 = 0.",
+                "math": "8 \\xrightarrow{-7} 1 \\xrightarrow{-7} -6 \\;\\Rightarrow\\; L_2: 8x + 15y + 90 = 0",
+                "visiblePts": [
+                  "O",
+                  "A",
+                  "Q",
+                  "D"
+                ],
+                "knownPts": [
+                  "A",
+                  "Q"
+                ],
+                "activePts": [
+                  "D"
+                ],
+                "lines": [
+                  {
+                    "a": "A",
+                    "b": "B",
+                    "tMin": -0.25,
+                    "tMax": 1.15,
+                    "kind": "known",
+                    "label": "L₁",
+                    "labelPos": [
+                      11.5,
+                      3.2
+                    ]
+                  },
+                  {
+                    "a": "GL",
+                    "b": "GR",
+                    "tMin": 0,
+                    "tMax": 1,
+                    "kind": "known",
+                    "dashed": true,
+                    "label": "Γ",
+                    "labelPos": [
+                      11.5,
+                      -3.9
+                    ]
+                  },
+                  {
+                    "a": "L2L",
+                    "b": "L2R",
+                    "tMin": 0,
+                    "tMax": 1,
+                    "kind": "target",
+                    "label": "L₂: 8x+15y+90=0",
+                    "labelPos": [
+                      3.5,
+                      -8.3
+                    ]
+                  }
+                ],
+                "arrows": [
+                  {
+                    "from": "A",
+                    "to": "Q",
+                    "kind": "known",
+                    "dashed": true,
+                    "label": "-7",
+                    "dx": 16,
+                    "dy": 0
+                  },
+                  {
+                    "from": "Q",
+                    "to": "D",
+                    "kind": "target",
+                    "dashed": true,
+                    "label": "-7",
+                    "dx": 16,
+                    "dy": 0
+                  }
+                ]
+              },
+              {
+                "pill": "(b)(i)·1",
+                "partBadge": {
+                  "zh": "(b)(i) 第 1 步 · △QAB 邊長與面積",
+                  "en": "(b)(i) Step 1 · △QAB sides & area"
+                },
+                "title": {
+                  "zh": "亮起 △QAB：底 QA = 7、水平高 OB = 15、斜邊 AB = 17",
+                  "en": "Highlight △QAB: base QA = 7, height OB = 15, side AB = 17"
+                },
+                "zh": "標出 A(0, 8)、Q(0, 1) 與 B(15, 0)。以 QA = 8 − 1 = 7 為底、水平距離 OB = 15 為高，得 △QAB 面積 = ½ × 7 × 15 = 105/2；再由畢氏定理得 AB = 17。",
+                "en": "Plot A(0, 8), Q(0, 1), and B(15, 0). Taking QA = 7 as base and horizontal distance OB = 15 as height gives area(△QAB) = 105/2, and Pythagoras on △OAB gives AB = 17.",
+                "math": "\\text{Area}(\\triangle QAB) = \\frac{1}{2}(7)(15) = \\frac{105}{2},\\quad AB = \\sqrt{8^2+15^2} = 17",
+                "visiblePts": [
+                  "O",
+                  "A",
+                  "B",
+                  "Q"
+                ],
+                "knownPts": [
+                  "O",
+                  "A",
+                  "B",
+                  "Q"
+                ],
+                "activePts": [
+                  "Q",
+                  "A",
+                  "B"
+                ],
+                "polygons": [
+                  {
+                    "verts": [
+                      "Q",
+                      "A",
+                      "B"
+                    ],
+                    "kind": "target",
+                    "fillOpacity": 0.14
+                  }
+                ],
+                "segments": [
+                  {
+                    "a": "Q",
+                    "b": "A",
+                    "kind": "target",
+                    "label": "QA = 7",
+                    "dx": -26,
+                    "dy": 0
+                  },
+                  {
+                    "a": "O",
+                    "b": "B",
+                    "kind": "known",
+                    "dashed": true,
+                    "label": "OB = 15",
+                    "dx": 0,
+                    "dy": 14
+                  },
+                  {
+                    "a": "A",
+                    "b": "B",
+                    "kind": "target",
+                    "label": "AB = 17",
+                    "dx": 22,
+                    "dy": -12
+                  },
+                  {
+                    "a": "Q",
+                    "b": "B",
+                    "kind": "known"
+                  }
+                ]
+              },
+              {
+                "pill": "(b)(i)·2",
+                "partBadge": {
+                  "zh": "(b)(i) 第 2 步 · 等面積法求距離 h",
+                  "en": "(b)(i) Step 2 · Equate areas for h"
+                },
+                "title": {
+                  "zh": "亮起 Q 到 L₁ 的垂線段 h，由等面積法求得 h = 105/17",
+                  "en": "Highlight perpendicular h from Q to L₁ to get h = 105/17"
+                },
+                "zh": "把 AB = 17 當成 △QAB 的底，對應的高正是 Q 到 L₁ 的垂直距離 h（橙色垂線段與直角記號）。令 ½(17)h = 105/2，解得 h = 105/17。",
+                "en": "Using AB = 17 as base of △QAB, the corresponding altitude is the perpendicular distance h from Q to L₁ (orange segment and right angle). Equating ½(17)h = 105/2 gives h = 105/17.",
+                "math": "\\frac{1}{2}(17)h = \\frac{105}{2} \\;\\Rightarrow\\; h = \\frac{105}{17} \\approx 6.18",
+                "visiblePts": [
+                  "A",
+                  "B",
+                  "Q",
+                  "F1"
+                ],
+                "knownPts": [
+                  "A",
+                  "B",
+                  "Q"
+                ],
+                "activePts": [
+                  "Q",
+                  "F1"
+                ],
+                "polygons": [
+                  {
+                    "verts": [
+                      "Q",
+                      "A",
+                      "B"
+                    ],
+                    "kind": "known",
+                    "fillOpacity": 0.08
+                  }
+                ],
+                "lines": [
+                  {
+                    "a": "A",
+                    "b": "B",
+                    "tMin": -0.25,
+                    "tMax": 1.15,
+                    "kind": "known",
+                    "label": "L₁",
+                    "labelPos": [
+                      11.5,
+                      3.2
+                    ]
+                  }
+                ],
+                "segments": [
+                  {
+                    "a": "Q",
+                    "b": "A",
+                    "kind": "context"
+                  },
+                  {
+                    "a": "Q",
+                    "b": "B",
+                    "kind": "context"
+                  },
+                  {
+                    "a": "A",
+                    "b": "B",
+                    "kind": "known"
+                  },
+                  {
+                    "a": "Q",
+                    "b": "F1",
+                    "kind": "target",
+                    "label": "h = 105/17",
+                    "dx": 34,
+                    "dy": 8
+                  }
+                ],
+                "rightAngles": [
+                  {
+                    "v": "F1",
+                    "a": "Q",
+                    "b": "B",
+                    "size": 0.9,
+                    "kind": "target"
+                  }
+                ]
+              },
+              {
+                "pill": "(b)(ii)",
+                "partBadge": {
+                  "zh": "(b)(ii) 圓 C 最小半徑與面積",
+                  "en": "(b)(ii) Minimum radius & area of C"
+                },
+                "title": {
+                  "zh": "圓 C 與 L₂ 相交必有 r ≥ 105/17，最小面積 119.85 > 119",
+                  "en": "Circle C meeting L₂ requires r ≥ 105/17, so area ≥ 119.85 > 119"
+                },
+                "zh": "因 Q 在 Γ 上，Q 到 L₂ 的距離也等於 105/17。圓 C 與 L₂ 相交時，半徑 r 至少為橙色垂線段 105/17，最小面積 π(105/17)² ≈ 119.85 > 119，故同意。",
+                "en": "Since Q lies on Γ, its distance to L₂ is also 105/17. For circle C centred at Q to intersect L₂, its radius r must be at least 105/17 (orange segment), giving area ≥ π(105/17)² ≈ 119.85 > 119. Agree.",
+                "math": "r \\ge \\frac{105}{17} \\;\\Rightarrow\\; \\text{Area} \\ge \\pi\\left(\\frac{105}{17}\\right)^2 \\approx 119.85 > 119",
+                "visiblePts": [
+                  "Q",
+                  "F2",
+                  "D"
+                ],
+                "knownPts": [
+                  "D"
+                ],
+                "activePts": [
+                  "Q",
+                  "F2"
+                ],
+                "lines": [
+                  {
+                    "a": "A",
+                    "b": "B",
+                    "tMin": -0.25,
+                    "tMax": 1.15,
+                    "kind": "context"
+                  },
+                  {
+                    "a": "GL",
+                    "b": "GR",
+                    "tMin": 0,
+                    "tMax": 1,
+                    "kind": "context",
+                    "dashed": true,
+                    "label": "Γ",
+                    "labelPos": [
+                      11.5,
+                      -3.9
+                    ]
+                  },
+                  {
+                    "a": "L2L",
+                    "b": "L2R",
+                    "tMin": 0,
+                    "tMax": 1,
+                    "kind": "known",
+                    "label": "L₂",
+                    "labelPos": [
+                      4.5,
+                      -8.4
+                    ]
+                  }
+                ],
+                "circles": [
+                  {
+                    "center": "Q",
+                    "r": 6.17647,
+                    "kind": "target",
+                    "fillOpacity": 0.11,
+                    "label": "C (r_min)",
+                    "labelPos": [
+                      6.8,
+                      5.5
+                    ]
+                  }
+                ],
+                "segments": [
+                  {
+                    "a": "Q",
+                    "b": "F2",
+                    "kind": "target",
+                    "label": "r ≥ 105/17",
+                    "dx": 40,
+                    "dy": -4
+                  }
+                ],
+                "rightAngles": [
+                  {
+                    "v": "F2",
+                    "a": "Q",
+                    "b": "D",
+                    "size": 0.9,
+                    "kind": "target"
+                  }
+                ]
+              }
+            ]
+          }
         }
       ]
     },
@@ -2757,8 +3626,8 @@
               }
             ],
             "tip": {
-              "zh": "指數、對數聯立方程：先把 $2^x 8^y$ 化成同底比較指數，把 $\\log + \\log$ 合成一個對數；得出兩條線性方程後代入消元。",
-              "en": "For exponential-logarithmic systems, rewrite 2^x·8^y with a common base and combine the logs; then substitute one linear equation into the other."
+              "zh": "指數、對數聯立方程：先把 $2^x 8^y$ 化成同底比較指數，把 $\\log + \\log$ 合成一個對數；得出線性方程與 $xy=10$ 後代入消元。",
+              "en": "For exponential-logarithmic systems, rewrite 2^x·8^y with a common base and combine the logs; then substitute the linear equation into the other equation."
             }
           }
         },
@@ -3110,7 +3979,7 @@
             ],
             "traps": [
               {
-                "label": "(c)(i) 誤以為 M 的離地高度等於 B 的高度",
+                "label": "(c)(i) 誤用原紙卡平面內的角作二面角",
                 "labelEn": "(c)(i) Confusing the dihedral angle with a right triangle in the card plane",
                 "zh": "二面角要在「垂直於 $AE$」的截面 $\\triangle BQP$ 中求（$\\angle BQP$），唔係直接用 $\\angle BAE = 74^\\circ$ 或 $\\angle ABE$。",
                 "en": "The dihedral angle is found in the cross-section △BQP perpendicular to AE (∠BQP), not ∠BAE = 74° or ∠ABE in the card plane."
@@ -4680,7 +5549,11 @@
                     "dx": 0,
                     "dy": -12
                   }
-                ]
+                ],
+                "pointLabels": {
+                  "A": "A(6k, 0)",
+                  "B": "B(-2k, 0)"
+                }
               },
               {
                 "pill": "(b)(i)·2",
@@ -4702,7 +5575,9 @@
                   "H"
                 ],
                 "pointLabels": {
-                  "C": "C(10, c)"
+                  "C": "C(10, c)",
+                  "A": "A(6k, 0)",
+                  "B": "B(-2k, 0)"
                 },
                 "knownPts": [
                   "A",
@@ -4746,13 +5621,15 @@
                   "A",
                   "B",
                   "C",
-                  "H"
+                  "H",
+                  "HA"
                 ],
                 "pointLabels": {
                   "A": "A(60, 0)",
                   "B": "B(-20, 0)",
                   "C": "C(10, 50)",
-                  "H": "H(10, 30)"
+                  "H": "H(10, 30)",
+                  "HA": "H_A"
                 },
                 "knownPts": [
                   "A",
@@ -4786,7 +5663,7 @@
                   },
                   {
                     "a": "A",
-                    "b": "H",
+                    "b": "HA",
                     "kind": "target",
                     "dashed": true,
                     "label": "AH ⊥ BC",
@@ -4796,10 +5673,10 @@
                 ],
                 "rightAngles": [
                   {
-                    "v": "H",
-                    "a": "C",
-                    "b": "A",
-                    "size": 2.5,
+                    "v": "HA",
+                    "a": "A",
+                    "b": "C",
+                    "size": 2.8,
                     "kind": "target"
                   }
                 ]

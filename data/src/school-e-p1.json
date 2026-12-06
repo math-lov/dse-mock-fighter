@@ -18,7 +18,7 @@
       "en": "Submit your answer before revealing the solution: type each numerical result into the answer check box and submit first, then uncover steps one at a time with 'Show hint' or peek at the final answer."
     },
     {
-      "zh": "善用兩張互動圖解：Q5 的數線圖解把「或（or）」的並集一步步畫出來；Q19 的 3D 平面拆解把摺紙後的立體圖逐塊平面抽出，配合 Q17、Q18 的坐標平面圖解理解正交中心與角平分線。",
+      "zh": "善用四張互動圖解：Q5 的數線圖解把「或（or）」的並集一步步畫出來；Q19 的 3D 平面拆解把摺紙後的立體圖逐塊平面抽出，配合 Q17、Q18 的坐標平面圖解理解正交中心與角平分線。",
       "en": "Use the interactive figures: Q5's number line builds the 'or' union step by step, Q19's 3D plane spotlight isolates each flat plane after folding, and the coordinate-plane figures on Q17 and Q18 show the orthocentre and angle bisector."
     },
     {
@@ -535,7 +535,7 @@
             {
               "from": "(a)",
               "en": "$12m^3 - 20m^2 n$",
-              "zh": "(a) 的二次式 $12m^3 - 20m^2 n$",
+              "zh": "(a) 的二項式 $12m^3 - 20m^2 n$",
               "move": {
                 "zh": "抽出公因式 $4m^2$",
                 "en": "Take out the common factor 4m²"
@@ -664,8 +664,8 @@
               {
                 "label": "(a) 「或」當成「且」",
                 "labelEn": "(a) Treating 'or' as 'and'",
-                "zh": "「且」要兩邊同時成立，答案會變成空集或 $x<7$ 以外的部分；「或」是並集，正確答案是 $x\\le7$。一字之差，答案完全不同。",
-                "en": "'And' needs both to hold, which would give a different (or empty) set; 'or' is the union, giving x ≤ 7."
+                "zh": "「或」取聯集（只要滿足其中一條便符合），答案是 $x \\le 7$（包含 $7$）；若誤當成「及」取交集，會得到 $x < 7$（排除了 $7$），令 (b) 誤答為 $7$。",
+                "en": "'Or' takes the union (x ≤ 7, which includes 7). Treating it as 'and' takes the intersection x < 7, excluding 7 and making part (b) wrong."
               },
               {
                 "label": "(a) 除以負數冇轉向",
@@ -710,7 +710,7 @@
                 "ref": ""
               },
               {
-                "zh": "合併同類項後第一條得 $x<7 \\ \\text{or}\\ x\\le7$；留意第二條除以負數 -3，不等號要轉向。",
+                "zh": "合併同類項後兩條分別得 $x<7 \\ \\text{or}\\ x\\le7$；留意第二條除以負數 -3，不等號要轉向。",
                 "en": "After collecting like terms the branches give $x<7 \\ \\text{or}\\ x\\le7$; the second was divided by the negative -3, so its sign reversed.",
                 "mathLines": [
                   "x<7 \\ \\text{or}\\ x\\le7"
@@ -970,7 +970,7 @@
                 "label": "利潤以標價為基數",
                 "labelEn": "Taking the profit as a percentage of the marked price",
                 "zh": "百分利潤的基數是「成本」，所以是 $(x-640)(1+25\\%)$；若寫成 $x(1+25\\%)$ 便會把基數弄錯，方程失去意義。",
-                "en": "Percentage profit is measured against the cost, so the cost is (x - 640)(1 + 25%); using x(1 + 25%) takes the wrong base."
+                "en": "Percentage profit is measured against the cost, so the selling price is (x - 640)(1 + 25%); using x(1 + 25%) takes the wrong base."
               },
               {
                 "label": "折扣當成減固定金額",
@@ -1253,7 +1253,7 @@
               "math": "\\angle ACO = 55^\\circ",
               "input": "55",
               "note": {
-                "zh": "(a) 圓周角",
+                "zh": "(a) 所求的角",
                 "en": "(a) the angle"
               }
             },
@@ -1352,8 +1352,8 @@
               }
             ],
             "tip": {
-              "zh": "圓形幾何先找「圓心角—圓周角」關係，遇到大於 $180^\\circ$ 的已知角要先取反角；再配合平行線的同旁內角把未知角拆開。",
-              "en": "In circle geometry, link the angle at the centre with the angle at the circumference; when a given angle exceeds 180°, take the reflex first, then use co-interior angles from the parallel chords."
+              "zh": "遇見「圓心角兩倍於圓周角」時，先確認圓周角對應的是優弧還是劣弧；若對應優弧，須以 $360^\\circ$ 減去已知劣弧圓心角得出反角（$> 180^\\circ$），再除以 $2$。",
+              "en": "Before applying 'angle at centre = 2 × angle at circumference', check whether the inscribed angle subtends the major arc; if so, subtract the given acute/obtuse central angle from 360° to get the reflex angle (> 180°) first."
             }
           },
           "figures": [
@@ -1860,7 +1860,7 @@
               "en": "Write down the $x$-intercept(s) of the graph of $y = -4f(x)$.",
               "zh": "寫出 $y = -4f(x)$ 的圖像的 $x$ 截距。",
               "move": {
-                "zh": "令 $y=0$ 並分解 $ -12x^2-20x$",
+                "zh": "令 $y=0$ 並分解 $-12x^2-20x$",
                 "en": "Set y = 0 and factorise -12x² - 20x"
               },
               "step": 4
@@ -2012,8 +2012,8 @@
                   "en": "(b)(ii) Use areas to find the perpendicular distance from C to AD"
                 },
                 "math": "AE = 120-84 = 36\nAD^2 = 36^2+63^2 = 5265\nAD = \\sqrt{5265}\n\\frac{h\\sqrt{5265}}{2} = \\frac{120(63)}{2}\n\\Rightarrow h = \\frac{840}{\\sqrt{65}}",
-                "zh": "$AE = 120-84 = 36$。$\\angle AED = 90^\\circ$（與 $\\angle CED$ 是對頂角），所以 $AD^2 = 36^2+63^2 = 5265$，$AD = \\sqrt{5265}$。設 $h$ 為 $C$ 到 $AD$ 的垂線長：$\\triangle ACD$ 的面積既可寫成 $\\frac{h\\cdot AD}{2}$，也可用底 $AC$ 與高 $\\frac{120(63)}{2}$，解得 $h = \\frac{840}{\\sqrt{65}}$。",
-                "en": "AE = 120 - 84 = 36. Since ∠AED is 90° (vertically opposite ∠CED), AD² = 36² + 63² = 5265 and AD = √5265. Writing the area of △ACD as ½·h·AD and also as ½·120·63 gives h = 840/√65.",
+                "zh": "$AE = 120-84 = 36$。$\\angle AED = 90^\\circ$（與 $\\angle CED$ 是直線上的鄰角），所以 $AD^2 = 36^2+63^2 = 5265$，$AD = \\sqrt{5265}$。設 $h$ 為 $C$ 到 $AD$ 的垂線長：$\\triangle ACD$ 的面積既可寫成 $\\frac{h\\cdot AD}{2}$，也可用底 $AC$ 與高 $\\frac{120(63)}{2}$，解得 $h = \\frac{840}{\\sqrt{65}}$。",
+                "en": "AE = 120 - 84 = 36. Since ∠AED is 90° (adjacent angles on straight line AEC with ∠CED), AD² = 36² + 63² = 5265 and AD = √5265. Writing the area of △ACD as ½·h·AD and also as ½·120·63 gives h = 840/√65.",
                 "marking": "(1M)",
                 "figure": "se-q11-height"
               },
@@ -2218,8 +2218,8 @@
                   "en": "(a) Step 3 · Solve to get the quotient 3x-2"
                 },
                 "math": "a = 3,\\ b = -2\n\\Rightarrow \\text{quotient} = 3x-2",
-                "zh": "兩式相加：$3a = 9$，所以 $a = 3$；代回 $2a+b=4$ 得 $b = -2$。商式是 $3x-2$，即 $p(x) = (4x^2-6x-7)(3x-2)$。",
-                "en": "Adding gives 3a = 9, so a = 3; then 2a + b = 4 gives b = -2. The quotient is 3x - 2, i.e. p(x) = (4x² - 6x - 7)(3x - 2).",
+                "zh": "兩式相減（(2) − (1)）：$3a = 9$，所以 $a = 3$；代回 $2a+b=4$ 得 $b = -2$。商式是 $3x-2$，即 $p(x) = (4x^2-6x-7)(3x-2)$。",
+                "en": "Subtracting (1) from (2) gives 3a = 9, so a = 3; then 2a + b = 4 gives b = -2. The quotient is 3x - 2, i.e. p(x) = (4x² - 6x - 7)(3x - 2).",
                 "marking": "(1A)",
                 "highlight": [
                   "3x-2"
@@ -2280,7 +2280,7 @@
               }
             ],
             "tip": {
-              "zh": "多項式除法先「數次數」定商式的次數，再用餘式定理建立方程；判斷有理根時，凡含 $\\sqrt{\\text{非完全平方}}$ 的根都屬無理數。",
+              "zh": "多項式除法先「數次數」定商式的次數，再用餘式定理建立方程；判斷有理根時，凡含 非完全平方數的平方根（如 $\\sqrt{37}$） 的根都屬無理數。",
               "en": "In polynomial division, match degrees first to set the quotient's degree, then use the remainder theorem. When judging rational roots, any root with a surd of a non-square is irrational."
             }
           },
@@ -2469,8 +2469,8 @@
                   "en": "(a) Step 4 · Find Q1, Q3 and the inter-quartile range"
                 },
                 "math": "Q_1 = 139,\\quad Q_3 = 152\n\\text{IQR} = 152-139 = 13 \\text{ cm}",
-                "zh": "16 個數據中，$Q_1$ 在第 $\\frac{16+1}{4} = 4.25$ 個位置，即 $139$；$Q_3$ 在第 $\\frac{3(16+1)}{4} = 12.75$ 個位置，即 $152$。四分位距 $= 152-139 = 13$ cm。",
-                "en": "For 16 values, Q₁ is at position (16 + 1)/4 = 4.25, i.e. 139, and Q₃ at 3(16 + 1)/4 = 12.75, i.e. 152. The inter-quartile range is 152 - 139 = 13 cm.",
+                "zh": "16 個數據按小至大排列，$Q_1$ 是前 8 項的中位數（第 4 與第 5 項的平均），即 $139$；$Q_3$ 是後 8 項的中位數（第 12 與第 13 項的平均），即 $152$。四分位距 $= 152 - 139 = 13$ cm。",
+                "en": "For 16 ordered values, Q₁ is the median of the lower 8 values (the mean of the 4th and 5th data), i.e. 139, and Q₃ is the median of the upper 8 values (the mean of the 12th and 13th data), i.e. 152. The inter-quartile range is 152 - 139 = 13 cm.",
                 "marking": "(1A)",
                 "highlight": [
                   "13 \\text{ cm}"
@@ -2536,8 +2536,8 @@
               {
                 "label": "(a) 分位位置錯",
                 "labelEn": "(a) Wrong quartile positions",
-                "zh": "16 個數據的 $Q_1$ 在第 4.25 個位置、$Q_3$ 在第 12.75 個位置；取第 4 與第 12 個數據便會錯。",
-                "en": "For 16 values Q₁ sits at position 4.25 and Q₃ at 12.75; simply taking the 4th and 12th values is wrong."
+                "zh": "16 個數據的 $Q_1$ 是第 4 與第 5 個數據的平均、$Q_3$ 是第 12 與第 13 個數據的平均；只取單一位置便容易出錯。",
+                "en": "For 16 values, Q₁ is the mean of the 4th and 5th data and Q₃ is the mean of the 12th and 13th data; taking only a single position leads to errors."
               },
               {
                 "label": "(b)(i) 只看中位數",
@@ -2661,7 +2661,7 @@
             },
             {
               "en": "Pythagoras for height",
-              "zh": "高、底半徑、斜高組成直角三角形：$h^2+l^2=r^2$ 的關係要分清"
+              "zh": "高、底半徑、斜高組成直角三角形：$h^2+r^2=l^2$ 的關係要分清"
             },
             {
               "en": "similar solids",
@@ -3003,8 +3003,8 @@
                   "zh": "(a) 先寫出總數與分子",
                   "en": "(a) Write the total and the favourable count"
                 },
-                "math": "\\frac{C_5^{17}C_5^1}{C_6^{22}}",
-                "zh": "22 隻杯中抽 6 隻，總數是 $C_6^{22}$。恰好 1 隻綠色：從 5 隻綠中抽 1 隻（$C_5^1$），再從 17 隻紅中抽 5 隻（$C_5^{17}$）。",
+                "math": "\\frac{C_5^{17}C_1^5}{C_6^{22}}",
+                "zh": "22 隻杯中抽 6 隻，總數是 $C_6^{22}$。恰好 1 隻綠色：從 5 隻綠中抽 1 隻（$C_1^5$），再從 17 隻紅中抽 5 隻（$C_5^{17}$）。",
                 "en": "There are 22 cups and 6 are drawn, giving C(22, 6) outcomes. Exactly one green means choosing 1 of the 5 green cups (C(5, 1)) and 5 of the 17 red cups (C(17, 5)).",
                 "marking": "(1M)"
               },
@@ -3061,8 +3061,8 @@
               {
                 "label": "(b) 直接加 5 紅與 6 紅",
                 "labelEn": "(b) Adding the 5-red and 6-red cases directly",
-                "zh": "直接算 $\\frac{C_5^5C_1^{17}+C_6^{17}}{C_6^{22}}$ 也可以，但要數清；用補集 $1-\\frac{260}{627}-\\frac{104}{627}$ 較快，別漏掉 0 綠的一項。",
-                "en": "Adding the 5-red and 6-red cases also works, but the complement 1 - 260/627 - 104/627 is quicker, provided the 0-green term is not omitted."
+                "zh": "用補集求「最多 4 隻紅杯」（即至少 2 隻綠杯）時，必須從 $1$ 同時減去「0 隻綠杯」$\\frac{C_6^{17}}{C_6^{22}}$ 和「1 隻綠杯」$\\frac{C_1^5 C_5^{17}}{C_6^{22}}$，切勿只減其中一項，或把 5 紅與 6 紅直接當成答案。",
+                "en": "Using the complement for 'at most 4 red cups' (at least 2 green), subtract both 0 green (C(17,6)/C(22,6)) and 1 green (C(5,1)C(17,5)/C(22,6)) from 1—do not drop either case or treat their sum as the final answer."
               }
             ],
             "tip": {
@@ -3096,7 +3096,7 @@
               "en": "the probability that exactly 1 green cup is drawn;",
               "zh": "恰好抽到 1 隻綠色杯的概率；",
               "move": {
-                "zh": "1 隻綠配 5 隻紅：$C_5^1C_5^{17}$",
+                "zh": "1 隻綠配 5 隻紅：$C_1^5C_5^{17}$",
                 "en": "One green with five red: C(5, 1)C(17, 5)"
               },
               "step": 2
@@ -3137,7 +3137,7 @@
               "zh": "把 $(0.9)^n$ 當成單一未知數解二次不等式"
             },
             {
-              "en": "log of a negative base",
+              "en": "dividing by a negative log",
               "zh": "除以負的 $\\log 0.9$ 時，不等號要轉向"
             }
           ],
@@ -3333,7 +3333,7 @@
             },
             {
               "en": "orthocentre",
-              "zh": "正交中心：三條高的交點，等腰三角形時在對稱軸上"
+              "zh": "垂心：三條高的交點，若一邊垂直於 x 軸，過對頂點的高線即水平線"
             },
             {
               "en": "UV is vertical",
@@ -3350,7 +3350,7 @@
             {
               "label": "(b)",
               "en": "On the same rectangular coordinate system, denote the vertex of the graph of $y = 13 - f(x)$ by $V$. Find the coordinates of the orthocentre of $\\triangle OUV$ in terms of $k$.",
-              "zh": "在同一直角坐標系上，記 $y = 13 - f(x)$ 的圖像的頂點為 $V$。以 $k$ 表示 $\\triangle OUV$ 的正交中心的坐標。",
+              "zh": "在同一直角坐標系上，記 $y = 13 - f(x)$ 的圖像的頂點為 $V$。以 $k$ 表示 $\\triangle OUV$ 的垂心的坐標。",
               "marks": 4
             }
           ],
@@ -3367,7 +3367,7 @@
               "math": "\\left(\\dfrac{46-3k}{k-2},\\ 0\\right)",
               "input": null,
               "note": {
-                "zh": "(b) 正交中心",
+                "zh": "(b) 垂心",
                 "en": "(b) orthocentre"
               }
             }
@@ -3409,11 +3409,11 @@
               },
               {
                 "title": {
-                  "zh": "(b) 第 2 步 · UV 鉛垂，正交中心在 x 軸",
+                  "zh": "(b) 第 2 步 · UV 鉛垂，垂心在 x 軸",
                   "en": "(b) Step 2 · UV is vertical, so the orthocentre lies on the x-axis"
                 },
                 "math": "U(k-2,\\ 7-k),\\ V(k-2,\\ k+6)\n\\Rightarrow UV \\text{ is vertical}\n\\Rightarrow H = (a,\\ 0)",
-                "zh": "$U$ 與 $V$ 的 $x$ 坐標都是 $k-2$，所以 $UV$ 是鉛垂線。正交中心在「過 $O$ 且垂直 $UV$」的線上，即水平的 $x$ 軸，故可設正交中心為 $(a,\\ 0)$。",
+                "zh": "$U$ 與 $V$ 的 $x$ 坐標都是 $k-2$，所以 $UV$ 是鉛垂線。垂心在「過 $O$ 且垂直 $UV$」的線上，即水平的 $x$ 軸，故可設垂心為 $(a,\\ 0)$。",
                 "en": "U and V share x = k - 2, so UV is vertical. The orthocentre lies on the line through O perpendicular to UV, which is the horizontal x-axis; write it as (a, 0).",
                 "marking": "(1M)"
               },
@@ -3423,17 +3423,17 @@
                   "en": "(b) Step 3 · Set the product of slopes to -1"
                 },
                 "math": "\\frac{k+6}{k-2}\\times\\frac{7-k}{k-2-a} = -1\n\\Rightarrow 42+k-k^2 = -k^2+4k-4+a(k-2)",
-                "zh": "由 $O$ 到 $V$ 的斜率 $\\frac{k+6}{k-2}$，與由 $U$ 到正交中心 $(a,0)$ 的斜率 $\\frac{7-k}{k-2-a}$，兩者垂直，乘積是 $-1$。交叉相乘後展開右邊。",
+                "zh": "由 $O$ 到 $V$ 的斜率 $\\frac{k+6}{k-2}$，與由 $U$ 到垂心 $(a,0)$ 的斜率 $\\frac{7-k}{k-2-a}$，兩者垂直，乘積是 $-1$。交叉相乘後展開右邊。",
                 "en": "The slope OV is (k + 6)/(k - 2) and the slope from U to (a, 0) is (7 - k)/(k - 2 - a). They are perpendicular, so their product is -1; cross-multiplying and expanding gives the equation.",
                 "marking": "(1M)"
               },
               {
                 "title": {
-                  "zh": "(b) 第 4 步 · 解出 a，寫出正交中心",
+                  "zh": "(b) 第 4 步 · 解出 a，寫出垂心",
                   "en": "(b) Step 4 · Solve for a and state the orthocentre"
                 },
                 "math": "a(k-2) = 46-3k\n\\Rightarrow a = \\frac{46-3k}{k-2}",
-                "zh": "化簡：$42+k = 4k-4+a(k-2)$，所以 $a(k-2) = 46-3k$，即 $a = \\frac{46-3k}{k-2}$。正交中心是 $\\left(\\dfrac{46-3k}{k-2},\\ 0\\right)$；因 $k<0$，$k\\neq2$，除式有意義。",
+                "zh": "化簡：$42+k = 4k-4+a(k-2)$，所以 $a(k-2) = 46-3k$，即 $a = \\frac{46-3k}{k-2}$。垂心是 $\\left(\\dfrac{46-3k}{k-2},\\ 0\\right)$；因 $k<0$，$k\\neq2$，除式有意義。",
                 "en": "Simplify: 42 + k = 4k - 4 + a(k - 2), so a(k - 2) = 46 - 3k and a = (46 - 3k)/(k - 2). The orthocentre is ((46 - 3k)/(k - 2), 0); since k < 0, k ≠ 2 and the division is valid.",
                 "marking": "(1A)",
                 "highlight": [
@@ -3461,9 +3461,9 @@
                 "en": "The vertex y of y = 13 - f(x) is 13 - (7 - k) = k + 6; copying 7 - k ignores the transformation."
               },
               {
-                "label": "(b) 正交中心當成外心",
+                "label": "(b) 垂心當成外心",
                 "labelEn": "(b) Confusing the orthocentre with the circumcentre",
-                "zh": "正交中心是三條「高」的交點，不是三邊垂直平分線（外心）或中線（重心）的交點。",
+                "zh": "垂心是三條「高」的交點，不是三邊垂直平分線（外心）或中線（重心）的交點。",
                 "en": "The orthocentre is where the three altitudes meet, not the perpendicular bisectors (circumcentre) or medians (centroid)."
               },
               {
@@ -3474,7 +3474,7 @@
               }
             ],
             "tip": {
-              "zh": "配方題先抽首項係數、加減半係數平方，再核對常數項；正交中心先找「最易看的鉛垂邊」，其對應的高是水平線，可立即寫出其中一個坐標。",
+              "zh": "配方題先抽首項係數、加減半係數平方，再核對常數項；垂心先找「最易看的鉛垂邊」，其對應的高是水平線，可立即寫出其中一個坐標。",
               "en": "In completing the square, factor out the leading coefficient, add and subtract the square of half the coefficient, then check the constant. For an orthocentre, find the most convenient vertical side: its altitude is horizontal, fixing one coordinate at once."
             }
           },
@@ -3625,10 +3625,10 @@
                   "en": "(b) The altitude from O is horizontal"
                 },
                 "title": {
-                  "zh": "$UV$ 鉛垂 ⇒ 由 $O$ 的高沿 $x$ 軸，正交中心在 $(a,0)$",
+                  "zh": "$UV$ 鉛垂 ⇒ 由 $O$ 的高沿 $x$ 軸，垂心在 $(a,0)$",
                   "en": "UV vertical ⇒ the altitude from O runs along the x-axis, so H = (a, 0)"
                 },
-                "zh": "正交中心要在三條高上。$UV$ 鉛垂，所以由 $O$ 出發、垂直於 $UV$ 的高就是水平的 $x$ 軸；正交中心必在 $x$ 軸上，可設為 $(a,0)$。",
+                "zh": "垂心要在三條高上。$UV$ 鉛垂，所以由 $O$ 出發、垂直於 $UV$ 的高就是水平的 $x$ 軸；垂心必在 $x$ 軸上，可設為 $(a,0)$。",
                 "en": "The orthocentre lies on all three altitudes. Since UV is vertical, the altitude from O perpendicular to UV is the horizontal x-axis, so the orthocentre is on the x-axis and can be written (a, 0).",
                 "math": "H = (a,\\ 0)",
                 "visiblePts": [
@@ -3665,7 +3665,7 @@
               {
                 "pill": "(b)",
                 "partBadge": {
-                  "zh": "(b) 斜率乘積 = −1，解出正交中心",
+                  "zh": "(b) 斜率乘積 = −1，解出垂心",
                   "en": "(b) Slope product = -1 gives the orthocentre"
                 },
                 "title": {
@@ -3781,9 +3781,9 @@
             {
               "from": "(b)",
               "en": "Find the coordinates of the orthocentre of $\\triangle OUV$ in terms of $k$.",
-              "zh": "以 $k$ 表示 $\\triangle OUV$ 的正交中心的坐標。",
+              "zh": "以 $k$ 表示 $\\triangle OUV$ 的垂心的坐標。",
               "move": {
-                "zh": "利用 $UV$ 鉛垂，設正交中心為 $(a,0)$ 再解",
+                "zh": "利用 $UV$ 鉛垂，設垂心為 $(a,0)$ 再解",
                 "en": "Use vertical UV to write the orthocentre as (a, 0) and solve"
               },
               "step": 6
@@ -4178,12 +4178,12 @@
                   "en": "(b)(ii) Slope of L₂ and the point E"
                 },
                 "title": {
-                  "zh": "$L_2 \\perp L_1$，斜率 $-\\dfrac{12}{5}$，交正 $y$ 軸於 $E(0,17)$",
-                  "en": "L₂ ⟂ L₁ has slope -12/5 and meets the positive y-axis at E(0, 17)"
+                  "zh": "$L_2 \\perp L_1$，斜率 $-\\dfrac{12}{5}$，設交正 $y$ 軸於 $E(0,k)$",
+                  "en": "L₂ ⟂ L₁ has slope -12/5 and meets the positive y-axis at E(0, k)"
                 },
-                "zh": "$L_1:5x-12y-134=0$ 的斜率是 $\\frac{5}{12}$，$L_2$ 與它垂直，斜率是 $-\\frac{12}{5}$，設 $y=-\\frac{12}{5}x+k$。$L_2$ 交正 $y$ 軸於 $E(0,17)$，即 $k=17$。",
-                "en": "L₁: 5x - 12y - 134 = 0 has slope 5/12, so the perpendicular L₂ has slope -12/5: y = -(12/5)x + k. It meets the positive y-axis at E(0, 17), so k = 17.",
-                "math": "m_{L_2} = -\\frac{12}{5},\\quad E(0,\\ 17)",
+                "zh": "$L_1:5x-12y-134=0$ 的斜率是 $\\frac{5}{12}$，$L_2$ 與它垂直，斜率是 $-\\frac{12}{5}$，設 $y=-\\frac{12}{5}x+k$（交正 $y$ 軸於 $E(0,k)$，$k > 0$）。",
+                "en": "L₁: 5x - 12y - 134 = 0 has slope 5/12, so the perpendicular L₂ has slope -12/5: y = -(12/5)x + k, meeting the positive y-axis at E(0, k) with k > 0.",
+                "math": "m_{L_2} = -\\frac{12}{5},\\quad L_2: y = -\\frac{12}{5}x + k,\\quad E(0,\\ k)",
                 "visiblePts": [
                   "O",
                   "G",
@@ -4239,7 +4239,10 @@
                     "b": "E",
                     "kind": "target"
                   }
-                ]
+                ],
+                "pointLabels": {
+                  "E": "E(0, k)"
+                }
               },
               {
                 "pill": "(b)(ii)",
@@ -4566,7 +4569,7 @@
             },
             {
               "en": "angle between a line and a plane",
-              "zh": "線面角：線與其投影的夾角，$\\sin\\theta = \\frac{\\text{垂直距離}}{\\text{斜邊}}$"
+              "zh": "線面角：線與其投影的夾角，$\\sin\\theta = \\frac{DG}{CD}$（垂直距離除以斜邊）"
             }
           ],
           "parts": [
@@ -4715,7 +4718,7 @@
                   "zh": "(b)(ii) 第 1 步 · 用地面三角形 ABD 寫出體積",
                   "en": "(b)(ii) Step 1 · Write the volume using the ground triangle ABD"
                 },
-                "math": "AE = 43\\cos44.82182106^\\circ \\approx 30.4965\nAF = \\sqrt{43^2-18.66124672^2} \\approx 38.7397\n\\angle FAE \\approx 38.06537678^\\circ \\Rightarrow \\angle BAD \\approx 76.13075357^\\circ\nV = \\frac{1}{3}\\left[\\frac{1}{2}(13)(13)\\sin 76.13075357^\\circ\\right](18.66124672)",
+                "math": "AE = 43\\cos44.82182106^\\circ \\approx 30.5\nAF = \\sqrt{43^2-18.66124672^2} \\approx 38.7396\n\\angle FAE \\approx 38.06537678^\\circ \\Rightarrow \\angle BAD \\approx 76.13075357^\\circ\nV = \\frac{1}{3}\\left[\\frac{1}{2}(13)(13)\\sin 76.13075357^\\circ\\right](18.66124672)",
                 "zh": "地面三角形 $ABD$ 的兩邊 $AB=AD=13$，夾角 $\\angle BAD$ 要由投影求出：$AE = 43\\cos44.82^\\circ$、$AF = \\sqrt{43^2-CF^2}$，得 $\\angle FAE \\approx 38.07^\\circ$，而 $AF$ 平分 $\\angle BAD$，故 $\\angle BAD \\approx 76.13^\\circ$。四面體體積 $= \\frac{1}{3}\\times\\frac{1}{2}(13)(13)\\sin76.13^\\circ\\times CF$。",
                 "en": "The ground triangle ABD has AB = AD = 13; its included angle ∠BAD comes from the projection: AE = 43 cos44.82°, AF = √(43² - CF²), giving ∠FAE ≈ 38.07°, and AF bisects ∠BAD, so ∠BAD ≈ 76.13°. The volume is ⅓ × ½(13)(13) sin76.13° × CF.",
                 "marking": "(1M)"
@@ -4750,7 +4753,7 @@
                 },
                 "math": "\\frac{1}{3}[ABC](DG) = V \\Rightarrow DG \\approx 7.770256521\n\\sin\\theta = \\frac{DG}{CD}",
                 "zh": "設 $G$ 為 $D$ 在平面 $ABC$ 上的投影。用同一個四面體體積反求：$\\frac{1}{3}[ABC](DG) = 510.3006652$，得 $DG \\approx 7.770256521$ cm。$CD$ 與平面 $ABC$ 的夾角 $\\theta$ 滿足 $\\sin\\theta = \\frac{DG}{CD} = \\frac{7.770256521}{35}$。",
-                "en": "Let G be the projection of D on plane ABC. Using the same volume, ⅓[ABC](DG) = 510.3 gives DG ≈ 7.770256521 cm. The angle θ between CD and plane ABC satisfies sinθ = DG/CD = 7.770256521/35.",
+                "en": "Let G be the projection of D on plane ABC. Using the same volume, ⅓[ABC](DG) = 510.3007… gives DG ≈ 7.770256521 cm. The angle θ between CD and plane ABC satisfies sinθ = DG/CD = 7.770256521/35.",
                 "marking": "(1M)"
               },
               {
@@ -4777,8 +4780,8 @@
               {
                 "label": "(a) 正弦定理比例放錯",
                 "labelEn": "(a) Mismatching the sine rule",
-                "zh": "$\\frac{BC}{\\sin\\angle CAB} = \\frac{AC}{\\sin\\angle ABC}$：$BC$ 對 $\\angle CAB$、$AC$ 對 $\\angle ABC$；倒轉會得 $\\angle CAB$ 的補角。",
-                "en": "BC pairs with ∠CAB and AC with ∠ABC; inverting the ratio gives the supplement of ∠CAB."
+                "zh": "用正弦定理求 $\\angle CAB$ 時不可把分子分母倒轉，否則得出 $\\sin\\angle CAB = \\frac{43\\sin 120^\\circ}{35} > 1$（無解）。",
+                "en": "Do not invert the sine rule ratio when finding ∠CAB, or you will get sin∠CAB = 43 sin 120° / 35 > 1 (no solution)."
               },
               {
                 "label": "(b)(i) 把 CE 當成高度",
@@ -4837,8 +4840,8 @@
                 18.661
               ],
               "D": [
-                3.104,
-                12.628,
+                3.116,
+                12.621,
                 0
               ],
               "E": [
@@ -4852,9 +4855,9 @@
                 0
               ],
               "G": [
-                3.104,
-                7.84,
-                6.128
+                3.116,
+                7.837,
+                6.123
               ]
             },
             "labels": {
@@ -5370,8 +5373,8 @@
                   "en": "(b)(iii) Active section △CDG"
                 },
                 "title": {
-                  "zh": "(b)(iii) 線面角 $\\theta$：$\\sin\\theta=\\frac{DG}{CD}\\approx 12.8^\\circ$",
-                  "en": "(b)(iii) Line-plane angle θ: sinθ = DG/CD ≈ 12.8°"
+                  "zh": "(b)(iii) 線面角 $\\theta$：$\\sin\\theta=\\frac{DG}{CD} \\Rightarrow \\theta\\approx 12.8^\\circ$",
+                  "en": "(b)(iii) Line-plane angle θ: sinθ = DG/CD ⇒ θ ≈ 12.8°"
                 },
                 "zh": "由體積反求 $D$ 到平面 $ABC$ 的距離 $DG\\approx 7.77$；$DG\\perp$ 平面，$CG$ 是 $CD$ 的投影，$\\angle DCG=\\theta$，$\\sin\\theta=\\frac{7.77}{35}$，$\\theta\\approx 12.8^\\circ>12^\\circ$。",
                 "en": "From the volume, DG ≈ 7.77 is the distance from D to plane ABC. With DG ⊥ plane, CG is the projection of CD and ∠DCG = θ, so sinθ = 7.77/35 and θ ≈ 12.83° > 12°.",

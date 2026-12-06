@@ -300,7 +300,7 @@
           "marks": 3,
           "difficulty": 2,
           "stem": {
-            "en": "A pack of sugar is termed *regular* if its weight is measured as $160$ g correct to the nearest $5$ g. Mr. Cheung claims that the total weight of $128$ *regular* packs of sugar can be measured as $20.1$ kg correct to the nearest $0.1$ kg. Is the claim correct? Explain your answer.",
+            "en": "A pack of sugar is termed regular if its weight is measured as $160$ g correct to the nearest $5$ g. Mr. Cheung claims that the total weight of $128$ regular packs of sugar can be measured as $20.1$ kg correct to the nearest $0.1$ kg. Is the claim correct? Explain your answer.",
             "zh": "若一包糖的重量量得為 $160$ g（準確至最近的 $5$ g），該包糖便稱為「合規格」。張先生聲稱 $128$ 包合規格糖的總重量可量得為 $20.1$ kg（準確至最近的 $0.1$ kg）。這個聲稱是否正確？試解釋你的答案。"
           },
           "keywords": [
@@ -316,7 +316,7 @@
           "parts": [
             {
               "label": "",
-              "en": "A pack of sugar is termed *regular* if its weight is measured as $160$ g correct to the nearest $5$ g. Mr. Cheung claims that the total weight of $128$ *regular* packs of sugar can be measured as $20.1$ kg correct to the nearest $0.1$ kg. Is the claim correct? Explain your answer.",
+              "en": "A pack of sugar is termed regular if its weight is measured as $160$ g correct to the nearest $5$ g. Mr. Cheung claims that the total weight of $128$ regular packs of sugar can be measured as $20.1$ kg correct to the nearest $0.1$ kg. Is the claim correct? Explain your answer.",
               "zh": "若一包糖的重量量得為 $160$ g（準確至最近的 $5$ g），該包糖便稱為「合規格」。張先生聲稱 $128$ 包合規格糖的總重量可量得為 $20.1$ kg（準確至最近的 $0.1$ kg）。這個聲稱是否正確？試解釋你的答案。",
               "marks": 3
             }
@@ -365,13 +365,13 @@
             ],
             "traps": [
               {
-                "label": "用 20.15 而非 20.05 作上限",
+                "label": "誤用 20.05（或 20.1）而非 20.15 作上限",
                 "labelEn": "Using the wrong bound for the range",
                 "zh": "要駁倒「可量得 $20.1$ kg」要睇上限：真實重量須在 $[20.05,20.15)$ 才成立；證得最少 $20.16>20.15$ 即可。",
                 "en": "To refute 'measurable as 20.1 kg', check the upper bound: it must lie in [20.05, 20.15). Showing the least is 20.16 > 20.15 suffices."
               },
               {
-                "label": "用最少重量去代表整包範圍",
+                "label": "直接用 160 g 而非下限 157.5 g 計算",
                 "labelEn": "Only testing one extreme instead of the range",
                 "zh": "只拿 $160\\times128$ 比較是錯的；應取「最少」$157.5$ g（每包的下限）來計算，先令總重盡量小，仍超出 $20.15$ 才能駁倒。",
                 "en": "Comparing 160 × 128 directly is wrong; take the least 157.5 g per pack so the total is as small as possible, and it still exceeds 20.15."
@@ -384,7 +384,7 @@
           },
           "parse": [
             {
-              "en": "A pack of sugar is termed *regular* if its weight is measured as $160$ g correct to the nearest $5$ g.",
+              "en": "A pack of sugar is termed regular if its weight is measured as $160$ g correct to the nearest $5$ g.",
               "zh": "若一包糖的重量量得為 $160$ g（準確至最近的 $5$ g），該包糖便稱為「合規格」。",
               "move": {
                 "en": "Deduce each regular pack's true weight lies in [157.5, 162.5) g.",
@@ -393,7 +393,7 @@
               "step": 1
             },
             {
-              "en": "Mr. Cheung claims that the total weight of $128$ *regular* packs of sugar can be measured as $20.1$ kg correct to the nearest $0.1$ kg.",
+              "en": "Mr. Cheung claims that the total weight of $128$ regular packs of sugar can be measured as $20.1$ kg correct to the nearest $0.1$ kg.",
               "zh": "張先生聲稱 $128$ 包合規格糖的總重量可量得為 $20.1$ kg（準確至最近的 $0.1$ kg）。",
               "move": {
                 "en": "Note the claimed total must lie in [20.05, 20.15) kg.",
@@ -1686,7 +1686,7 @@
             ],
             "traps": [
               {
-                "label": "(a) 標準差忘咗開方或誤用母體公式",
+                "label": "(a) 標準差忘咗開方或誤用樣本公式",
                 "labelEn": "(a) Forgetting the square root or using the wrong formula",
                 "zh": "方差是 $1.784375$，標準差要再開方才是 $1.34$；計「樣本標準差」（除 $n-1$）會錯。",
                 "en": "The variance is 1.784375, and the standard deviation needs the square root to give 1.34; using the sample formula (÷ n−1) is wrong here."
@@ -2272,8 +2272,8 @@
                   "en": "(b)(ii) Step 1 · The rhombus and its diagonals"
                 },
                 "math": "QARG \\text{ is a rhombus},\\quad MG = 15,\\quad MQ = \\sqrt{30^2 - 15^2} = 15\\sqrt{3}",
-                "zh": "$Q$、$R$ 是 $\\Gamma$ 與圓的交點，$G$ 與 $A$ 都在圓上，且 $\\Gamma$ 垂直平分 $AG$ 於中點 $M$，故 $QARG$ 是菱形。$AG=30$，$M$ 是中點，故 $MG=15$；半徑 $=30$，故 $MQ=\\sqrt{30^2-15^2}=15\\sqrt3$。",
-                "en": "Q and R lie on both Γ and the circle, G and A are on the circle, and Γ perpendicularly bisects AG at M, so QARG is a rhombus. AG = 30, so MG = 15; with radius 30, MQ = √(30² − 15²) = 15√3.",
+                "zh": "由於 $Q$ 與 $R$ 均在圓 $\\mathcal C$（圓心 $G$、半徑 $30$）上，故 $GQ = GR = 30$。又 $Q$、$R$ 在 $AG$ 的垂直平分線 $\\Gamma$ 上，故 $QA = QG = 30$ 及 $RA = RG = 30$。四邊 $QA = AR = RG = GQ = 30$ 全等，因此 $QARG$ 是菱形。",
+                "en": "Since Q and R lie on circle C (centre G, radius 30), GQ = GR = 30. They also lie on the perpendicular bisector Γ of AG, so QA = QG = 30 and RA = RG = 30. Because all four sides equal 30, QARG is a rhombus.",
                 "marking": "(1M)"
               },
               {
@@ -2323,7 +2323,7 @@
               ],
               "y": [
                 -20,
-                40
+                52
               ]
             },
             "points": {
@@ -3462,7 +3462,7 @@
                   "zh": "A(0,19)、B(0,4)、C(12,28)，由 AC=AB 得 A",
                   "en": "A(0,19), B(0,4), C(12,28); AC = AB fixes A"
                 },
-                "zh": "$B(0,4)$ 由 $L_2$ 得出；$AC=AB$ 給出 $(k-4)^2=12^2+(28-k)^2$，得 $A(0,19)$。$L_1$ 過 $A,C$：$y=\\frac34x+19$。（留意運算過程。）",
+                "zh": "由 $L_2$ 的截距得 $B(0,4)$；再由 $AC=AB$ 列出 $(k-4)^2=12^2+(28-k)^2$，解得 $A(0,19)$，故過 $A、C$ 的直線 $L_1$ 為 $y=\\frac34x+19$。",
                 "en": "B(0, 4) comes from L₂; AC = AB gives (k−4)² = 12² + (28−k)², so A(0, 19). L₁ through A and C is y = (3/4)x + 19.",
                 "math": "y=\\tfrac{3}{4}x+19",
                 "visiblePts": [
@@ -3598,7 +3598,7 @@
                   "zh": "在四個頂點代入 F，最大為 95",
                   "en": "Evaluate F at the four vertices; the maximum is 95"
                 },
-                "zh": "頂點 $(0,4)$、$(0,19)$、$(8,20)$、$(8,25)$ 代入 $F=-4x+5y$ 得 $20$、$95$、$68$、$93$；最大 $95$。（留意運算過程。）",
+                "zh": "將可行區域的四個頂點 $(0,4)$、$(0,19)$、$(8,20)$、$(8,25)$ 逐一代入目標函數 $F=-4x+5y$，得出 $20$、$95$、$68$、$93$，最大值為 $95$。",
                 "en": "At (0,4), (0,19), (8,20), (8,25), the values of F = −4x + 5y are 20, 95, 68, 93; the greatest is 95.",
                 "math": "F_{\\max}=95",
                 "visiblePts": [
@@ -3872,7 +3872,7 @@
                 "en": "u = 1 gives 2, 384, 4, which is not arithmetic (384−2 ≠ 4−384), so it must be rejected; answering with just one u skips this check."
               },
               {
-                "label": "(b)(ii) 用錯首項（1/x 而非 x）",
+                "label": "(b)(ii) 用錯首項（誤用 x 而非 1/x）",
                 "labelEn": "(b)(ii) Using x instead of 1/x as the first term",
                 "zh": "首項係 $\\frac1x=256$，唔係 $x=\\frac1{256}$；反轉咗首項與公差會令 $n$ 錯。",
                 "en": "The first term is 1/x = 256, not x = 1/256; swapping them changes the common difference and the resulting n."
@@ -4043,9 +4043,9 @@
                   "zh": "(b)(i) 第 3 步 · 求 DP 與 ∠CPD",
                   "en": "(b)(i) Step 3 · Find DP and ∠CPD"
                 },
-                "math": "DP = 24\\sin75^\\circ = 23.182\\ldots\n\\tan\\angle CPD = \\frac{10}{23.182\\ldots} \\Rightarrow \\angle CPD = 23.33^\\circ",
+                "math": "DP = 24\\sin75^\\circ = 23.182\\ldots\n\\tan\\angle CPD = \\frac{10}{23.182\\ldots} \\Rightarrow \\angle CPD = 23.33\\ldots^\\circ \\approx 23.3^\\circ",
                 "zh": "在直角三角形 $\\triangle ADP$ 中，$\\angle DAP=75^\\circ$，所以 $DP=AD\\sin75^\\circ=24\\sin75^\\circ=23.182\\ldots$。再由 $\\tan\\angle CPD=\\frac{CD}{DP}=\\frac{10}{23.182\\ldots}$，得 $\\angle CPD=23.3^\\circ$。",
-                "en": "In △ADP, ∠DAP = 75°, so DP = AD sin75° = 24 sin75° = 23.18. Then tan∠CPD = CD/DP = 10/23.18, giving ∠CPD = 23.3°.",
+                "en": "In △ADP, ∠DAP = 75°, so DP = AD sin75° = 24 sin75° = 23.18. Then tan∠CPD = CD/DP = 10 / (24 sin 75°), giving ∠CPD = 23.3°.",
                 "marking": "(1A)(1A)"
               },
               {
@@ -4054,9 +4054,9 @@
                   "zh": "(b)(ii) 求 BD 與 ∠CBD",
                   "en": "(b)(ii) Find BD and ∠CBD"
                 },
-                "math": "BD^2 = AD^2 + AB^2 - 2(AD)(AB)\\cos75^\\circ \\Rightarrow BD = 40.504\n\\tan\\angle CBD = \\frac{10}{40.504} \\Rightarrow \\angle CBD = 13.87^\\circ < 14^\\circ",
-                "zh": "在 $\\triangle ABD$ 用餘弦定理：$BD^2=24^2+39.425^2-2(24)(39.425)\\cos75^\\circ$，得 $BD=40.504$。$CB$ 與平面的夾角是 $\\angle CBD$，$\\tan\\angle CBD=\\frac{CD}{BD}=\\frac{10}{40.504}$，$\\angle CBD=13.9^\\circ<14^\\circ$，不超過。",
-                "en": "By the cosine rule in △ABD, BD² = 24² + 39.425² − 2(24)(39.425)cos75°, so BD = 40.504. The angle between CB and the plane is ∠CBD; tan∠CBD = CD/BD = 10/40.504 gives ∠CBD = 13.9° < 14°, so it does not exceed.",
+                "math": "BD = \\sqrt{AB^2 + 24^2 - 2(AB)(24)\\cos 75^\\circ} \\approx 40.5036\\text{ cm}\n\\tan\\angle CBD = \\frac{10}{BD} \\Rightarrow \\angle CBD \\approx 13.87\\ldots^\\circ \\approx 13.9^\\circ < 14^\\circ",
+                "zh": "在 $\\triangle ABD$ 用餘弦定理：$BD^2=24^2+AB^2-2(24)(39.425)\\cos75^\\circ$，得 $BD=40.5036\\ldots$。$CB$ 與平面的夾角是 $\\angle CBD$，$\\tan\\angle CBD=\\frac{CD}{BD}=\\frac{10}{40.5036\\ldots}$，$\\angle CBD=13.9^\\circ<14^\\circ$，不超過。",
+                "en": "By the cosine rule in △ABD, BD² = 24² + AB² − 2(24)(39.425)cos75°, so BD = 40.5036…. The angle between CB and the plane is ∠CBD; tan∠CBD = CD/BD = 10/40.5036… gives ∠CBD = 13.9° < 14°, so it does not exceed.",
                 "marking": "(1A)(1A)"
               }
             ],
@@ -4121,6 +4121,11 @@
                 6.2,
                 0,
                 0
+              ],
+              "C0": [
+                8.8,
+                32.84,
+                0
               ]
             },
             "labels": {
@@ -4129,7 +4134,8 @@
               "C": "C",
               "D": "D",
               "E": "E",
-              "P": "P"
+              "P": "P",
+              "C0": "C"
             },
             "labelOffsets": {
               "A": [
@@ -4252,8 +4258,18 @@
                 "knownEdges": [
                   {
                     "a": "A",
+                    "b": "D",
+                    "label": "24"
+                  },
+                  {
+                    "a": "C",
+                    "b": "D",
+                    "label": "10"
+                  },
+                  {
+                    "a": "A",
                     "b": "C",
-                    "label": "34"
+                    "label": "26"
                   }
                 ],
                 "targetEdges": [],
@@ -4275,7 +4291,7 @@
                   {
                     "v": "A",
                     "a": "B",
-                    "b": "C",
+                    "b": "D",
                     "text": "75°",
                     "kind": "known"
                   }
@@ -4302,18 +4318,18 @@
                   [
                     "A",
                     "B",
-                    "C"
+                    "C0"
                   ]
                 ],
                 "visiblePts": [
                   "A",
                   "B",
-                  "C"
+                  "C0"
                 ],
                 "knownEdges": [
                   {
                     "a": "A",
-                    "b": "C",
+                    "b": "C0",
                     "label": "34"
                   }
                 ],
@@ -4329,12 +4345,12 @@
                   {
                     "v": "A",
                     "a": "B",
-                    "b": "C",
+                    "b": "C0",
                     "text": "75°",
                     "kind": "known"
                   },
                   {
-                    "v": "C",
+                    "v": "C0",
                     "a": "A",
                     "b": "B",
                     "text": "58°",
@@ -4347,12 +4363,12 @@
                   "verts": [
                     "A",
                     "B",
-                    "C"
+                    "C0"
                   ],
                   "knownEdges": [
                     {
                       "a": "A",
-                      "b": "C",
+                      "b": "C0",
                       "label": "34"
                     }
                   ],
@@ -4367,11 +4383,11 @@
                     {
                       "v": "A",
                       "a": "B",
-                      "b": "C",
+                      "b": "C0",
                       "text": "75°"
                     },
                     {
-                      "v": "C",
+                      "v": "C0",
                       "a": "A",
                       "b": "B",
                       "text": "58°"
@@ -4380,7 +4396,7 @@
                   "showVerts": [
                     "A",
                     "B",
-                    "C"
+                    "C0"
                   ]
                 }
               },
@@ -4967,8 +4983,8 @@
                   "en": "(d)(i) Step 2 · Solve for t"
                 },
                 "math": "\\frac{21}{t+20} = \\frac{75}{t^2+36} \\Rightarrow 21t^2-75t-744=0 \\Rightarrow t=8",
-                "zh": "由 $\\frac{21}{t+20}=\\frac{75}{t^2+36}$ 交叉相乘得 $21t^2-75t-744=0$，因式分解為 $(7t+31)(t-8)=0$，取正根 $t=8$（$t=-\\frac{31}{7}$ 捨去）。",
-                "en": "21/(t+20) = 75/(t²+36) gives 21t² − 75t − 744 = 0 = (7t+31)(t−8), so t = 8 (t = −31/7 is rejected).",
+                "zh": "由 $\\frac{21}{t+20}=\\frac{75}{t^2+36}$ 交叉相乘得 $21t^2-75t-744=0$，兩邊除以 $3$ 得 $7t^2-25t-248=0$，因式分解為 $(7t+31)(t-8)=0$，取正根 $t=8$（$t=-\\frac{31}{7}$ 捨去）。",
+                "en": "21/(t+20) = 75/(t²+36) gives 21t² − 75t − 744 = 0, so dividing by 3 gives 7t² − 25t − 248 = (7t+31)(t−8) = 0, so t = 8 (t = −31/7 is rejected).",
                 "marking": "(1A)(1A)",
                 "highlight": [
                   "8"
@@ -4991,9 +5007,9 @@
                   "zh": "(d)(ii) 第 2 步 · 外接圓半徑 R 並比較",
                   "en": "(d)(ii) Step 2 · Circumradius R and compare"
                 },
-                "math": "\\angle QAB = 90^\\circ \\Rightarrow R = \\frac{QB}{2} = \\frac{\\sqrt{100^2+75^2}}{2} = \\frac{125}{2} = 62.5 > 4(15) = 60",
-                "zh": "$\\vec{QA}=(28,21)$、$\\vec{AB}=(72,-96)$，點積 $=0$，故 $\\angle QAB=90^\\circ$，外接圓直徑是斜邊 $QB$。$QB=\\sqrt{100^2+75^2}=125$，$R=\\frac{125}{2}=62.5>60$，聲稱正確。",
-                "en": "QA·AB = (28)(72) + (21)(−96) = 0, so ∠QAB = 90° and the circumdiameter is the hypotenuse QB. With QB = √(100² + 75²) = 125, R = 125/2 = 62.5 > 60; the claim is correct.",
+                "math": "m_{QA} = \\frac{96 - 75}{8 - (-20)} = \\frac{21}{28} = \\frac{3}{4}\nm_{AB} = \\frac{0 - 96}{80 - 8} = \\frac{-96}{72} = -\\frac{4}{3}\nm_{QA} \\times m_{AB} = \\frac{3}{4} \\times \\left(-\\frac{4}{3}\\right) = -1 \\Rightarrow \\angle QAB = 90^\\circ",
+                "zh": "由於 $Q(-20, 75)$、$A(8, 96)$ 及 $B(80, 0)$，計算兩線段斜率得 $m_{QA} = \\frac{3}{4}$ 與 $m_{AB} = -\\frac{4}{3}$。兩者相乘等於 $-1$，故 $QA \\perp AB$，即 $\\angle QAB = 90^\\circ$，由半圓上的圓周角逆定理知 $QB$ 是外接圓直徑（$Q$ 在外接圓上）。",
+                "en": "With Q(−20, 75), A(8, 96), and B(80, 0), the slopes are m_QA = 3/4 and m_AB = −4/3. Their product is −1, so QA ⟂ AB (∠QAB = 90°). By the converse of angle in a semicircle, QB is a diameter of the circumcircle of △QAB, confirming that Q lies on the circle.",
                 "marking": "(1A)"
               }
             ],
@@ -5019,8 +5035,8 @@
               {
                 "label": "(d)(ii) 漏咗驗證 ∠QAB = 90°",
                 "labelEn": "(d)(ii) Not verifying ∠QAB = 90°",
-                "zh": "$R=\\frac{QB}{2}$ 只喺 $\\triangle QAB$ 直角（$\\angle QAB=90^\\circ$）時成立，要先由點積 $=0$ 證明。",
-                "en": "R = QB/2 holds only because △QAB is right-angled at A (∠QAB = 90°), which must first be shown via the zero dot product."
+                "zh": "證明四點共圓或點在圓上時，切忌用目測或近似小數；應以精確分數計算斜率積 $m_{QA} \\times m_{AB} = -1$（或檢查圓心距離等於半徑）。",
+                "en": "When proving a point lies on a circle, avoid rough decimals or visual guesses; compute the exact slope product m_QA × m_AB = −1 (or verify that the distance to the circumcentre equals the radius)."
               }
             ],
             "tip": {
@@ -5040,7 +5056,7 @@
                 100
               ],
               "y": [
-                -20,
+                -28,
                 110
               ]
             },
@@ -5170,7 +5186,7 @@
                   "zh": "m = 4 ⟹ P(5, 75)、Q(−20, 75)",
                   "en": "m = 4 ⟹ P(5, 75), Q(−20, 75)"
                 },
-                "zh": "等比公比 $-4$：$\\frac{22m-8}{-8m+12}=-4$，解得 $m=4$，故 $P(5,75)$、$Q(-20,75)$。（留意運算過程。）",
+                "zh": "利用等比數列的公比 $-4$ 建立方程 $\\frac{22m-8}{-8m+12}=-4$，化簡解得 $m=4$，代回坐標即得 $P(5,75)$ 與 $Q(-20,75)$。",
                 "en": "With common ratio −4: (22m−8)/(−8m+12) = −4, so m = 4 and P(5, 75), Q(−20, 75).",
                 "math": "P(5, 75),\\ Q(-20, 75)",
                 "visiblePts": [
@@ -5197,7 +5213,7 @@
                   "zh": "QP 平分 ∠AQB，解得 t = 8",
                   "en": "QP bisects ∠AQB, giving t = 8"
                 },
-                "zh": "$P$ 是內心 ⟹ $QP$ 平分 $\\angle AQB$。$\\frac{21}{t+20}=\\frac{75}{t^2+36}$，得 $t=8$，即 $A(8,96)$、$B(80,0)$。（留意運算過程。）",
+                "zh": "因 $P$ 是內心，線段 $QP$ 平分 $\\angle AQB$；由斜率關係 $\\frac{21}{t+20}=\\frac{75}{t^2+36}$ 解得 $t=8$，定出 $A(8,96)$ 與 $B(80,0)$。",
                 "en": "Since P is the in-centre, QP bisects ∠AQB. From 21/(t+20) = 75/(t²+36), t = 8, so A(8, 96) and B(80, 0).",
                 "math": "A(8, 96),\\ B(80, 0)",
                 "visiblePts": [
