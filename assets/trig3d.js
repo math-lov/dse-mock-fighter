@@ -23,18 +23,34 @@
     return n;
   }
 
+  function autoInline(node) {
+    if (!node) return node;
+    node.setAttribute("data-tex-inline", "1");
+    if (global.renderMathInElement) {
+      try {
+        global.renderMathInElement(node, {
+          delimiters: [{ left: "$", right: "$", display: false }],
+          ignoredClasses: ["cur"],
+          throwOnError: false,
+          strict: false
+        });
+      } catch (e) { /* fall back to text */ }
+    }
+    return node;
+  }
+
   function biSpan(zh, en) {
     var box = dom("span", "bi");
     box.appendChild(dom("span", "l-zh", zh || ""));
     box.appendChild(dom("span", "l-en", en || ""));
-    return box;
+    return autoInline(box);
   }
 
   function biDiv(zh, en, cls) {
     var box = dom("div", "bi" + (cls ? " " + cls : ""));
     box.appendChild(dom("div", "l-zh", zh || ""));
     box.appendChild(dom("div", "l-en", en || ""));
-    return box;
+    return autoInline(box);
   }
 
   function setBtnArrow(btn, zh, en, arrow, side) {
@@ -89,7 +105,7 @@
   /* ── Left Panel: Rotatable 3D Plane-Spotlight SVG ─────────────────────── */
   function render3DSvg(svg, spec, stepIdx, camState) {
     while (svg.firstChild) svg.removeChild(svg.firstChild);
-    var W = 600, H = 390;
+    var W = 580, H = 335;
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
 
     var steps = spec.steps || [];
@@ -110,7 +126,7 @@
     });
     var spanX = (maxX - minX) || 1;
     var spanY = (maxY - minY) || 1;
-    var sc = Math.min((W - 52) / spanX, (H - 48) / spanY) * zoom;
+    var sc = Math.min((W - 52) / spanX, (H - 68) / spanY) * zoom;
     var cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
 
     function to2D(pt3) {
@@ -456,7 +472,7 @@
 
   function render2DSvg(svg, spec, p2d) {
     while (svg.firstChild) svg.removeChild(svg.firstChild);
-    var W = 420, H = 290;
+    var W = 420, H = 245;
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     if (p2d.mode === "pair" && Array.isArray(p2d.tris) && p2d.tris.length >= 2) {
       draw2DTriangleInto(svg, spec, p2d.tris[0], { x: 4, y: 6, w: 204, h: H - 12 });
@@ -575,6 +591,7 @@
     var total = spec.steps.length - 1;
 
     var root = dom("div", "t3d-split");
+    root.setAttribute("tabindex", "0");
 
     /* Top Dual Visual Stage: Left = 3D Spotlight, Right = Extracted 2D Plane */
     var visuals = dom("div", "t3d-visuals");
@@ -582,10 +599,10 @@
     var p3d = dom("div", "t3d-panel t3d-panel-3d");
     var hd3 = dom("div", "t3d-panel-head");
     hd3.appendChild(biSpan("3D 立體亮面（可拖動旋轉）", "3D Spotlight (drag to orbit)"));
+    hd3.appendChild(makeOrbitBar(spec, cam, function () { render3DSvg(svg3, spec, stepIdx, cam); }));
     var svg3 = svgEl("svg", { class: "t3d-svg t3d-svg-3d" });
     p3d.appendChild(hd3);
     p3d.appendChild(svg3);
-    p3d.appendChild(makeOrbitBar(spec, cam, function () { render3DSvg(svg3, spec, stepIdx, cam); }));
 
     var p2d = dom("div", "t3d-panel t3d-panel-2d");
     var hd2 = dom("div", "t3d-panel-head");
@@ -599,18 +616,12 @@
     visuals.appendChild(p2d);
     root.appendChild(visuals);
 
-    /* Bottom Reading & Step Control Panel */
+    /* Docked Action Toolbar + Reading Panel right beneath the two figures */
     var read = dom("div", "t3d-panel-read");
+    var dock = dom("div", "t3d-dock");
     var metaRow = dom("div", "t3d-meta");
     var planeBadge = dom("span", "t3d-badge");
     var counter = dom("span", "t3d-counter");
-    var prog = dom("div", "t3d-prog");
-    var progFill = dom("div", "t3d-prog-fill");
-    prog.appendChild(progFill);
-    metaRow.appendChild(planeBadge);
-    metaRow.appendChild(counter);
-    metaRow.appendChild(prog);
-
     var strip = dom("div", "t3d-strip");
     var pills = spec.steps.map(function (st, idx) {
       var pill = dom("button", "t3d-pill", String(idx));
@@ -620,10 +631,9 @@
       strip.appendChild(pill);
       return pill;
     });
-
-    var titleEl = dom("div", "t3d-title");
-    var capEl = dom("div", "t3d-cap");
-    var mathEl = dom("div", "t3d-math");
+    metaRow.appendChild(planeBadge);
+    metaRow.appendChild(counter);
+    metaRow.appendChild(strip);
 
     var ctrl = dom("div", "t3d-ctrl");
     var backBtn = dom("button", "btn btn-sm btn-ghost");
@@ -647,14 +657,40 @@
     ctrl.appendChild(restartBtn);
     ctrl.appendChild(nextBtn);
 
-    read.appendChild(metaRow);
-    read.appendChild(strip);
-    read.appendChild(titleEl);
-    read.appendChild(capEl);
-    read.appendChild(mathEl);
-    read.appendChild(ctrl);
+    var prog = dom("div", "t3d-prog");
+    var progFill = dom("div", "t3d-prog-fill");
+    prog.appendChild(progFill);
+
+    var dockRow = dom("div", "t3d-dock-row");
+    dockRow.appendChild(metaRow);
+    dockRow.appendChild(ctrl);
+    dock.appendChild(dockRow);
+    dock.appendChild(prog);
+
+    var readBody = dom("div", "t3d-read-body");
+    var titleEl = dom("div", "t3d-title");
+    var capEl = dom("div", "t3d-cap");
+    var mathEl = dom("div", "t3d-math");
+    readBody.appendChild(titleEl);
+    readBody.appendChild(capEl);
+    readBody.appendChild(mathEl);
+
+    read.appendChild(dock);
+    read.appendChild(readBody);
     root.appendChild(read);
     host.appendChild(root);
+
+    root.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" && stepIdx < total) {
+        e.preventDefault();
+        stepIdx++;
+        paint();
+      } else if (e.key === "ArrowLeft" && stepIdx > 0) {
+        e.preventDefault();
+        stepIdx--;
+        paint();
+      }
+    });
 
     attachOrbit(svg3, cam, function () { render3DSvg(svg3, spec, stepIdx, cam); });
 
